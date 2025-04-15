@@ -8,10 +8,11 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-        <Text style={{ fontSize: 50, fontWeight: 'bold', color: 'white'}}>Login</Text>
-        <Text style={{ fontSize: 25, fontWeight: 'bold', color: 'white'}}>Owned amount of ducks {clickAmount}</Text>
+        <Text style={{ fontSize: 50, fontWeight: 'bold', color: 'white', marginBottom: 50}}>Login</Text>
+        <Text style={{ fontSize: 25, fontWeight: 'bold', color: 'white', marginBottom: 20}}>Owned amount of ducks {clickAmount}</Text>
         <View style={{ width: 400, height: 100, backgroundColor:'white'}}>
         <Button title='Press me' onPress={() => setClickAmount (clickAmount + 1) } />
+        <TextInput style={{ marginLeft: 30, marginRight: 30, padding: 8, backgroundColor: 'lightgray'}} />
         </View>
     </View>
   );
