@@ -1,11 +1,18 @@
 import { Text, View, StyleSheet, Image, Button, TextInput, ScrollView } from "react-native";
-import React from "react";
+import React, { useState } from "react";
+
+const clickAmount = 0;
 
 export default function Index() {
+  const [clickAmount, setClickAmount] = useState(0);
+
   return (
     <View style={styles.container}>
         <Text style={{ fontSize: 50, fontWeight: 'bold', color: 'white'}}>Login</Text>
-        <View style={{ width: 400, height: 700, backgroundColor:'white'}}/>
+        <Text style={{ fontSize: 25, fontWeight: 'bold', color: 'white'}}>Owned amount of ducks {clickAmount}</Text>
+        <View style={{ width: 400, height: 100, backgroundColor:'white'}}>
+        <Button title='Press me' onPress={() => setClickAmount (clickAmount + 1) } />
+        </View>
     </View>
   );
 }
