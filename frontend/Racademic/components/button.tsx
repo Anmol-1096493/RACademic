@@ -1,35 +1,39 @@
 import React from 'react';
-import { Button, View, StyleSheet } from 'react-native';
+import { Text, Pressable, StyleSheet } from 'react-native';
 
-const BasicButton = ({
+export default function BasicButton ({
     text,
     onPress = () => console.log("button pressed"),
     containerStyle = {},
-    coloredContainerStyle = {}
-}) => {
+}) {
   return (
-      <View style={[styles.buttonContainer, containerStyle]}>
-      <View style={[styles.coloredContainer, coloredContainerStyle]}>
-        <Button
-          title={text}
-          color='white'
+      <Pressable
           onPress={onPress}
-        />
-      </View>
-    </View>
+          style={({ pressed }) => [
+              styles.base,
+              pressed && styles.pressed,
+              containerStyle,
+              ]}
+          >
+          <Text style={styles.label}>{text}</Text>
+      </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
-  buttonContainer: {
-    margin: 20,
-    alignItems: 'center'
-  },
-  coloredContainer: {
-    backgroundColor: '#003340',
-    padding: 10,
+  base: {
+    backgroundColor: "#d3104c",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
     borderRadius: 8,
-  }
-})
-
-export default BasicButton;
+    alignItems: "center",
+  },
+  pressed: {
+    opacity: 0.8,
+  },
+  label: {
+    color: "white",
+    fontWeight: "600",
+    fontSize: 16,
+  },
+});
