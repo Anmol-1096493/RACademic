@@ -5,7 +5,9 @@ export default function HomeScreen() {
   return (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <Text style={{ fontSize: 24, marginBottom: 16 }}>Welcome 👋</Text>
-      <Link href="/register" style={{ color: "blue", fontSize: 18 }}>
+
+        {/* Link naar registreren pagina */}
+        <Link href="/register" style={{ color: "blue", fontSize: 18 }}>
         Go to Register
       </Link>
     </View>
