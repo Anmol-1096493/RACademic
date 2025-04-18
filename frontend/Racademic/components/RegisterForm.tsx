@@ -1,0 +1,84 @@
+import React, { useState } from "react";
+import { View, TextInput, Text, Alert, StyleSheet } from "react-native";
+import BasicButton from "@/components/button";
+
+
+export default function RegisterForm() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const validateEmail = (value: string) =>
+    /^\S+@hr\.nl$/i.test(value.trim()); // e-mailadres moet eindigen met @hr.nl
+
+  // Na het klikken op submit wordt er gecontroleerd op onderstaande.
+  const onSubmit = () => {
+    if (!email || !password || !confirmPassword) {
+      Alert.alert("Missende gegevens", "E-mailadres en wachtwoord nodig");
+      return;
+    }
+    if (!validateEmail(email)) {
+      Alert.alert("Ongeldig e-mailadres", "voorbeeld: vried@hr.nl");
+      return;
+    }
+    if (password !== confirmPassword) {
+      Alert.alert("Wachtwoorden komen niet overeen")
+    }
+    Alert.alert("Success", "je bent nu geregistreerd!");
+
+    // Na een succesvolle submit worden de velden gereset.
+    setEmail("");
+    setPassword("");
+    setConfirmPassword("");
+  };
+
+  return (
+    <View style={styles.wrapper}>
+      <Text>E-mailadres</Text>
+      <TextInput
+        placeholder="E-mailadres"
+        autoCapitalize="none"
+        keyboardType="email-address"
+        value={email}
+        onChangeText={setEmail}
+        style={styles.input}
+      />
+      <Text>Wachtwoord</Text>
+      <TextInput
+        placeholder="Wachtwoord"
+        secureTextEntry
+        value={password}
+        onChangeText={setPassword}
+        style={styles.input}
+      />
+      <Text>Bevestig wachtwoord</Text>
+      <TextInput
+        placeholder="Bevestig wachtwoord"
+        secureTextEntry
+        value={confirmPassword}
+        onChangeText={setConfirmPassword}
+        style={styles.input}
+      />
+
+      <BasicButton text="Registreren" onPress={onSubmit}/>
+    </View>
+  );
+}
+
+// Styling van de inputvelden en pagina
+const styles = StyleSheet.create({
+  wrapper: {
+    flex: 1,
+    backgroundColor: "#f7efe3",
+    padding: 24,
+    gap: 6,
+    justifyContent: "center",
+  },
+  input: {
+    backgroundColor: "white",
+    borderColor: "gray",
+    borderWidth: 0,
+    padding: 12,
+    borderRadius: 6,
+    marginBottom: 8,
+  }
+})
