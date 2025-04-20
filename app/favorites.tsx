@@ -50,6 +50,17 @@ export default function FavoritesScreen() {
             ))}
           </View>
 
+          <View style={styles.footer}>
+            <View style={styles.stats}>
+              <Ionicons name="eye-outline" size={16} />
+              <Text style={styles.statText}>{item.views}</Text>
+              <Ionicons name="heart-outline" size={16} style={{ marginLeft: 10 }} />
+              <Text style={styles.statText}>{item.likes}</Text>
+            </View>
+            <TouchableOpacity>
+              <Ionicons name="heart" size={20} color="crimson" />
+            </TouchableOpacity>
+          </View>
 
 
 
