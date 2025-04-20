@@ -5,20 +5,23 @@ import {
     ScrollView,
     KeyboardAvoidingView,
     Text,
-    Alert,
     StyleSheet,
-    Platform,
     TouchableWithoutFeedback,
+    Alert,
+    Platform,
     Keyboard
 } from "react-native";
-import BasicButton from "@/components/button";
+import BasicButton from "@/components/Button";
+import {Feather} from "@expo/vector-icons";
 
-export default function RegisterForm() {
+export default function Register() {
     const [displaynaam] = useState("");
     const placeholderColor = "#888";
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const PasswordVisibility = () => setShowPassword(prev => !prev);
     const validateEmail = (value: string) =>
         /^\S+@hr\.nl$/i.test(value.trim()); // e-mailadres moet eindigen met @hr.nl
 
@@ -76,14 +79,24 @@ export default function RegisterForm() {
                         style={styles.input}
                     />
                     <Text>Wachtwoord</Text>
-                    <TextInput
-                        placeholder="Wachtwoord"
-                        placeholderTextColor={placeholderColor}
-                        secureTextEntry
-                        value={password}
-                        onChangeText={setPassword}
-                        style={styles.input}
-                    />
+                    <View style={styles.passwordContainer}>
+                        <TextInput
+                            placeholder="Wachtwoord"
+                            placeholderTextColor={placeholderColor}
+                            secureTextEntry={!showPassword}
+                            value={password}
+                            onChangeText={setPassword}
+                            style={styles.passwordInput}
+                        />
+                        <TouchableWithoutFeedback onPress={PasswordVisibility}>
+                            <Feather
+                                name={showPassword ? "eye" : "eye-off"}
+                                size={20}
+                                color="#888"
+                                style={styles.eyeIcon}
+                            />
+                        </TouchableWithoutFeedback>
+                    </View>
                     <Text>Bevestig wachtwoord</Text>
                     <TextInput
                         placeholder="Bevestig wachtwoord"
@@ -93,7 +106,6 @@ export default function RegisterForm() {
                         onChangeText={setConfirmPassword}
                         style={styles.input}
                     />
-
                     <BasicButton text="Aanmelden" onPress={onSubmit}/>
                 </ScrollView>
             </TouchableWithoutFeedback>
@@ -120,5 +132,20 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
-    }
+    },
+    passwordContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: "white",
+        borderRadius: 6,
+        marginBottom: 16,
+        paddingHorizontal: 12,
+    },
+    passwordInput: {
+        flex: 1,
+        paddingVertical: 12,
+    },
+    eyeIcon: {
+        padding: 8,
+    },
 })

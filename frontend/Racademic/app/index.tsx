@@ -7,10 +7,10 @@ export default function HomeScreen() {
             <Text style={{fontSize: 24, marginBottom: 16}}>Welcome 👋</Text>
 
             {/* Link naar registreren pagina */}
-            <Link href="/register" style={{color: "blue", fontSize: 18}}>
+            <Link href="/Register" style={{color: "blue", fontSize: 18}}>
                 Go to Register
             </Link>
-            <Link href="/favorites" style={{color: "blue", fontSize: 18}}>
+            <Link href="/Favorites" style={{color: "blue", fontSize: 18}}>
                 Go to Favorites
             </Link>
         </View>
