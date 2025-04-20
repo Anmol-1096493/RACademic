@@ -42,6 +42,14 @@ export default function FavoritesScreen() {
           <Text style={styles.postTitle}>{item.title}</Text>
           <Text style={styles.description}>{item.description}</Text>
 
+           <View style={styles.tagsContainer}>
+            {item.tags.map((tag) => (
+              <View key={tag} style={styles.tag}>
+                <Text style={styles.tagText}>{tag}</Text>
+              </View>
+            ))}
+          </View>
+
 
 
 
