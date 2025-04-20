@@ -49,10 +49,12 @@ export default function RegisterForm() {
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             keyboardVerticalOffset={60}
         >
-            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+            <TouchableWithoutFeedback
+                onPress={Keyboard.dismiss} //Toetsenbord gaat weg als je buiten inputveld klikt
+            >
                 <ScrollView
                     contentContainerStyle={styles.wrapper}
-                    keyboardShouldPersistTaps="handled" //Toetsenbord gaat weg als je wegklikt
+                    keyboardShouldPersistTaps="handled" //Toetsenbord gaat weg als je klikt op een ander element
                 >
                     <Text>Profielnaam</Text>
                     <TextInput
