@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, ScrollView, StyleSheet,  } from "react-native";
+import { View, Text, ScrollView, StyleSheet,TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function FavoritesScreen() {
@@ -29,7 +29,7 @@ export default function FavoritesScreen() {
 
       return (
     <View style={styles.container}>
-    <Text style={styles.title}>Mijn Favoriete Bronnen</Text>>
+    <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
 
         <ScrollView style={{ marginTop: 10 }}>
       {favorites.map((item) => (
@@ -76,38 +76,72 @@ export default function FavoritesScreen() {
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
+  container: {
     flex: 1,
-    backgroundColor: "red",
-    padding: 24,
+    backgroundColor: "#d3104c",
+    paddingTop: 60,
+    paddingHorizontal: 20,
   },
-
-    titel: {
-    fontSize: 24,
+  title: {
+    color: "white",
+    fontSize: 28,
     fontWeight: "bold",
-    marginBottom: 20,
   },
-
-  post: {
-    backgroundColor: "white",
-    padding: 16,
-    borderRadius: 10,
-    marginBottom: 16,
+  card: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    padding: 15,
+    marginVertical: 10,
   },
-
-    postTitel: {
-    fontSize: 18,
+  cardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  user: {
     fontWeight: "bold",
-    marginBottom: 4,
   },
-
-  postInfo: {
-    fontSize: 14,
-    color: "gray",
+  time: {
+    fontSize: 12,
+    color: "#999",
   },
-
-  postBeschrijving: {
+  postTitle: {
+    fontWeight: "bold",
+    fontSize: 16,
     marginTop: 10,
-    fontSize: 14,
+  },
+  description: {
+    marginTop: 6,
+    color: "#444",
+  },
+  tagsContainer: {
+    flexDirection: "row",
+    marginTop: 10,
+    flexWrap: "wrap",
+  },
+  tag: {
+    backgroundColor: "#f1eaea",
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    marginRight: 6,
+    marginTop: 4,
+  },
+  tagText: {
+    fontSize: 12,
+    color: "#444",
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 12,
+    alignItems: "center",
+  },
+  stats: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  statText: {
+    marginLeft: 4,
+    marginRight: 8,
   },
 });
