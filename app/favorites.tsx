@@ -1,0 +1,147 @@
+import React from "react";
+import { View, Text, ScrollView, StyleSheet,TouchableOpacity } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+
+export default function FavoritesScreen() {
+
+    const favorites = [
+  {
+    id: "1",
+    user: "Jan Test",
+    time: "5 min ago",
+    title: "How to Install Linux?",
+    description: "A guide on how to install Linux on your computer.",
+    tags: ["linux", "installation"],
+    views: 150,
+    likes: 45,
+  },
+  {
+    id: "2",
+    user: "Jule Test",
+    time: "10 min ago",
+    title: "What is React Native?",
+    description: "An explanation of what React Native is.",
+    tags: ["react", "native"],
+    views: 200,
+    likes: 60,
+  },
+];
+
+      return (
+    <View style={styles.container}>
+    <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
+
+        <ScrollView style={{ marginTop: 10 }}>
+      {favorites.map((item) => (
+        <View key={item.id} style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.user}>{item.user}</Text>
+            <Text style={styles.time}>{item.time}</Text>
+          </View>
+
+          <Text style={styles.postTitle}>{item.title}</Text>
+          <Text style={styles.description}>{item.description}</Text>
+
+           <View style={styles.tagsContainer}>
+            {item.tags.map((tag) => (
+              <View key={tag} style={styles.tag}>
+                <Text style={styles.tagText}>{tag}</Text>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.footer}>
+            <View style={styles.stats}>
+              <Ionicons name="eye-outline" size={16} />
+              <Text style={styles.statText}>{item.views}</Text>
+              <Ionicons name="heart-outline" size={16} style={{ marginLeft: 10 }} />
+              <Text style={styles.statText}>{item.likes}</Text>
+            </View>
+            <TouchableOpacity>
+              <Ionicons name="heart" size={20} color="crimson" />
+            </TouchableOpacity>
+          </View>
+
+
+
+
+        </View>
+        ))}
+        </ScrollView>
+
+    </View>
+
+  );
+
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#d3104c",
+    paddingTop: 60,
+    paddingHorizontal: 20,
+  },
+  title: {
+    color: "white",
+    fontSize: 28,
+    fontWeight: "bold",
+  },
+  card: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    padding: 15,
+    marginVertical: 10,
+  },
+  cardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  user: {
+    fontWeight: "bold",
+  },
+  time: {
+    fontSize: 12,
+    color: "#999",
+  },
+  postTitle: {
+    fontWeight: "bold",
+    fontSize: 16,
+    marginTop: 10,
+  },
+  description: {
+    marginTop: 6,
+    color: "#444",
+  },
+  tagsContainer: {
+    flexDirection: "row",
+    marginTop: 10,
+    flexWrap: "wrap",
+  },
+  tag: {
+    backgroundColor: "#f1eaea",
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    marginRight: 6,
+    marginTop: 4,
+  },
+  tagText: {
+    fontSize: 12,
+    color: "#444",
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 12,
+    alignItems: "center",
+  },
+  stats: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  statText: {
+    marginLeft: 4,
+    marginRight: 8,
+  },
+});
