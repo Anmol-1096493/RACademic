@@ -27,8 +27,8 @@ export default function FavoritesScreen() {
 ];
 
       return (
-    <View style={styles.wrapper}>
-      <Text style={styles.titel}>Mijn Favorieten</Text>
+    <View style={styles.container}>
+    <Text style={styles.title}>Mijn Favoriete Bronnen</Text>>
 
         <ScrollView>
         {favorieten.map((item) => (
