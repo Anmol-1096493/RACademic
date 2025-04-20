@@ -56,9 +56,27 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginBottom: 20,
   },
+
   post: {
     backgroundColor: "white",
     padding: 16,
     borderRadius: 10,
     marginBottom: 16,
   },
+
+    postTitel: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 4,
+  },
+
+  postInfo: {
+    fontSize: 14,
+    color: "gray",
+  },
+
+  postBeschrijving: {
+    marginTop: 10,
+    fontSize: 14,
+  },
+});
