@@ -65,7 +65,7 @@ export default function FavoritesScreen() {
 
 
 
-          </View>
+        </View>
         ))}
         </ScrollView>
 
