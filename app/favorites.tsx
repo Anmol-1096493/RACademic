@@ -50,3 +50,15 @@ const styles = StyleSheet.create({
     backgroundColor: "red",
     padding: 24,
   },
+
+    titel: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  post: {
+    backgroundColor: "white",
+    padding: 16,
+    borderRadius: 10,
+    marginBottom: 16,
+  },
