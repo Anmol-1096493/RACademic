@@ -23,4 +23,9 @@ export default function FavorietenScreen() {
 
 ];
 
+      return (
+    <View style={styles.wrapper}>
+      <Text style={styles.titel}>Mijn Favorieten</Text>
+  );
+
 }
