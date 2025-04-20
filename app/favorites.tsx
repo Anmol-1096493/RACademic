@@ -1,26 +1,29 @@
 import React from "react";
 import { View, Text, ScrollView, StyleSheet,  } from "react-native";
 
-export default function FavorietenScreen() {
+export default function FavoritesScreen() {
 
-    const favorieten = [
-
+    const favorites = [
   {
     id: "1",
-    titel: "Hoe installeer je Linux?",
-    gebruiker: "Jan Test",
-    tijd: "5 minuten geleden",
-    beschrijving: "Uitleg over hoe je Linux instaleert op je computer.",
+    user: "Jan Test",
+    time: "5 min ago",
+    title: "How to Install Linux?",
+    description: "A guide on how to install Linux on your computer.",
+    tags: ["linux", "installation"],
+    views: 150,
+    likes: 45,
   },
-
   {
     id: "2",
-    titel: "Wat is React Native?",
-    gebruiker: "Jule test",
-    tijd: "10 minuten geleden",
-    beschrijving: "Uitleg over wat react native is.",
+    user: "Jule Test",
+    time: "10 min ago",
+    title: "What is React Native?",
+    description: "An explanation of what React Native is.",
+    tags: ["react", "native"],
+    views: 200,
+    likes: 60,
   },
-
 ];
 
       return (
