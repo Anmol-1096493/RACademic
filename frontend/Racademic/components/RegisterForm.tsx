@@ -1,5 +1,16 @@
 import React, {useState} from "react";
-import {View, TextInput, ScrollView, KeyboardAvoidingView, Text, Alert, StyleSheet, Platform} from "react-native";
+import {
+    View,
+    TextInput,
+    ScrollView,
+    KeyboardAvoidingView,
+    Text,
+    Alert,
+    StyleSheet,
+    Platform,
+    TouchableWithoutFeedback,
+    Keyboard
+} from "react-native";
 import BasicButton from "@/components/button";
 
 export default function RegisterForm() {
@@ -34,15 +45,15 @@ export default function RegisterForm() {
 
     return (
         <KeyboardAvoidingView
-            style={{flex: 1}}
+            style={styles.container}
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             keyboardVerticalOffset={60}
         >
-            <ScrollView
-                contentContainerStyle={styles.wrapper}
-                keyboardShouldPersistTaps="handled" //Toetsenbord gaat weg als je wegklikt
-            >
-                <View style={styles.wrapper}>
+            <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                <ScrollView
+                    contentContainerStyle={styles.wrapper}
+                    keyboardShouldPersistTaps="handled" //Toetsenbord gaat weg als je wegklikt
+                >
                     <Text>Profielnaam</Text>
                     <TextInput
                         placeholder="Profielnaam"
@@ -82,8 +93,8 @@ export default function RegisterForm() {
                     />
 
                     <BasicButton text="Aanmelden" onPress={onSubmit}/>
-                </View>
-            </ScrollView>
+                </ScrollView>
+            </TouchableWithoutFeedback>
         </KeyboardAvoidingView>
     );
 }
@@ -104,5 +115,8 @@ const styles = StyleSheet.create({
         padding: 12,
         borderRadius: 6,
         marginBottom: 16,
+    },
+    container: {
+        flex: 1,
     }
 })
