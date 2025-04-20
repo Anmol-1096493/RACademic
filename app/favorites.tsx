@@ -31,13 +31,21 @@ export default function FavoritesScreen() {
     <View style={styles.container}>
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>>
 
-        <ScrollView>
-        {favorieten.map((item) => (
-          <View key={item.id} style={styles.post}>
-            <Text style={styles.postTitel}>{item.titel}</Text>
-            <Text style={styles.postInfo}>Door: {item.gebruiker}</Text>
-            <Text style={styles.postInfo}>Tijd: {item.tijd}</Text>
-            <Text style={styles.postBeschrijving}>{item.beschrijving}</Text>
+        <ScrollView style={{ marginTop: 10 }}>
+      {favorites.map((item) => (
+        <View key={item.id} style={styles.card}>
+          <View style={styles.cardHeader}>
+            <Text style={styles.user}>{item.user}</Text>
+            <Text style={styles.time}>{item.time}</Text>
+          </View>
+
+          <Text style={styles.postTitle}>{item.title}</Text>
+          <Text style={styles.description}>{item.description}</Text>
+
+
+
+
+
           </View>
         ))}
         </ScrollView>
