@@ -26,6 +26,20 @@ export default function FavorietenScreen() {
       return (
     <View style={styles.wrapper}>
       <Text style={styles.titel}>Mijn Favorieten</Text>
+
+        <ScrollView>
+        {favorieten.map((item) => (
+          <View key={item.id} style={styles.post}>
+            <Text style={styles.postTitel}>{item.titel}</Text>
+            <Text style={styles.postInfo}>Door: {item.gebruiker}</Text>
+            <Text style={styles.postInfo}>Tijd: {item.tijd}</Text>
+            <Text style={styles.postBeschrijving}>{item.beschrijving}</Text>
+          </View>
+        ))}
+        </ScrollView>
+
+    </View>
+
   );
 
 }
