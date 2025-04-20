@@ -43,3 +43,10 @@ export default function FavorietenScreen() {
   );
 
 }
+
+const styles = StyleSheet.create({
+  wrapper: {
+    flex: 1,
+    backgroundColor: "red",
+    padding: 24,
+  },
