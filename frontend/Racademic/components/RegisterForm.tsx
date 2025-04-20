@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {View, TextInput, Text, Alert, StyleSheet} from "react-native";
+import {View, TextInput, ScrollView, KeyboardAvoidingView, Text, Alert, StyleSheet, Platform} from "react-native";
 import BasicButton from "@/components/button";
 
 export default function RegisterForm() {
@@ -33,54 +33,65 @@ export default function RegisterForm() {
     };
 
     return (
-        <View style={styles.wrapper}>
-            <Text>Profielnaam</Text>
-            <TextInput
-                placeholder="Profielnaam"
-                placeholderTextColor={placeholderColor}
-                autoCapitalize="none"
-                value={displaynaam}
-                onChangeText={setEmail}
-                style={styles.input}
-            />
-            <Text>E-mailadres</Text>
-            <TextInput
-                placeholder="E-mailadres"
-                placeholderTextColor={placeholderColor}
-                autoCapitalize="none"
-                keyboardType="email-address"
-                value={email}
-                onChangeText={setEmail}
-                style={styles.input}
-            />
-            <Text>Wachtwoord</Text>
-            <TextInput
-                placeholder="Wachtwoord"
-                placeholderTextColor={placeholderColor}
-                secureTextEntry
-                value={password}
-                onChangeText={setPassword}
-                style={styles.input}
-            />
-            <Text>Bevestig wachtwoord</Text>
-            <TextInput
-                placeholder="Bevestig wachtwoord"
-                placeholderTextColor={placeholderColor}
-                secureTextEntry
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                style={styles.input}
-            />
+        <KeyboardAvoidingView
+            style={{flex: 1}}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            keyboardVerticalOffset={60}
+        >
+            <ScrollView
+                contentContainerStyle={styles.wrapper}
+                keyboardShouldPersistTaps="handled" //Toetsenbord gaat weg als je wegklikt
+            >
+                <View style={styles.wrapper}>
+                    <Text>Profielnaam</Text>
+                    <TextInput
+                        placeholder="Profielnaam"
+                        placeholderTextColor={placeholderColor}
+                        autoCapitalize="none"
+                        value={displaynaam}
+                        onChangeText={setEmail}
+                        style={styles.input}
+                    />
+                    <Text>E-mailadres</Text>
+                    <TextInput
+                        placeholder="E-mailadres"
+                        placeholderTextColor={placeholderColor}
+                        autoCapitalize="none"
+                        keyboardType="email-address"
+                        value={email}
+                        onChangeText={setEmail}
+                        style={styles.input}
+                    />
+                    <Text>Wachtwoord</Text>
+                    <TextInput
+                        placeholder="Wachtwoord"
+                        placeholderTextColor={placeholderColor}
+                        secureTextEntry
+                        value={password}
+                        onChangeText={setPassword}
+                        style={styles.input}
+                    />
+                    <Text>Bevestig wachtwoord</Text>
+                    <TextInput
+                        placeholder="Bevestig wachtwoord"
+                        placeholderTextColor={placeholderColor}
+                        secureTextEntry
+                        value={confirmPassword}
+                        onChangeText={setConfirmPassword}
+                        style={styles.input}
+                    />
 
-            <BasicButton text="Aanmelden" onPress={onSubmit}/>
-        </View>
+                    <BasicButton text="Aanmelden" onPress={onSubmit}/>
+                </View>
+            </ScrollView>
+        </KeyboardAvoidingView>
     );
 }
 
 // Styling van de inputvelden en pagina
 const styles = StyleSheet.create({
     wrapper: {
-        flex: 1,
+        flexGrow: 1,
         backgroundColor: "#f7efe3",
         padding: 24,
         gap: 6,
@@ -92,6 +103,6 @@ const styles = StyleSheet.create({
         borderWidth: 0,
         padding: 12,
         borderRadius: 6,
-        marginBottom: 8,
+        marginBottom: 16,
     }
 })
