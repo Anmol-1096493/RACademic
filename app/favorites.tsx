@@ -13,6 +13,14 @@ export default function FavorietenScreen() {
     beschrijving: "Uitleg over hoe je Linux instaleert op je computer.",
   },
 
+  {
+    id: "2",
+    titel: "Wat is React Native?",
+    gebruiker: "Jule test",
+    tijd: "10 minuten geleden",
+    beschrijving: "Uitleg over wat react native is.",
+  },
+
 ];
 
 }
