@@ -13,6 +13,11 @@ export default function HomeScreen() {
 
 
   return (
+    <KeyboardAvoidingView style={styles.container}
+                          behavior={Platform.OS === "ios" ? "padding" : "height"}
+                          keyboardVerticalOffset={60} >
+    </KeyboardAvoidingView>
+
     <View style={styles.topSection}>
         <Image source={require("@/images/logo.png")} style={styles.logo} />
         <Text style={styles.title}>Get started now</Text>
