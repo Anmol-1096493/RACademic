@@ -38,6 +38,11 @@ export default function HomeScreen() {
         </View>
     </View>
 
+    <Text style={styles.label}>Email</Text>
+    <TextInput
+        value={email}
+        onChangeText={setEmail}
+
         {/* Link naar registreren pagina */}
         <Link href="/register" style={{ color: "blue", fontSize: 18 }}>
         Go to Register
