@@ -29,6 +29,17 @@ export default function Register() {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const PasswordVisibility = () => setShowPassword(prev => !prev);
     const ConfirmVisibility = () => setShowConfirmPassword(prev => !prev)
+    const [upper, setUpper] = useState(false);
+    const [lower, setLower] = useState(false);
+    const [number, setNumber] = useState(false);
+    const [special, setSpecial] = useState(false);
+    const onPasswordChange = (text: string) => {
+        setPassword(text);
+        setUpper(/[A-Z]/.test(text));
+        setLower(/[a-z]/.test(text));
+        setNumber(/\d/.test(text));
+        setSpecial(/[!@#$%^&*(),.?":{}|<>]/.test(text));
+    }
 
     // e-mailadres moet eindigen met @hr.nl
     const validateEmail = (value: string) =>
@@ -57,6 +68,10 @@ export default function Register() {
         setEmail("");
         setPassword("");
         setConfirmPassword("");
+        setUpper(false);
+        setLower(false);
+        setNumber(false);
+        setSpecial(false);
     };
 
     return (
@@ -98,7 +113,7 @@ export default function Register() {
                             placeholderTextColor={placeholderColor}
                             secureTextEntry={!showPassword}
                             value={password}
-                            onChangeText={setPassword}
+                            onChangeText={onPasswordChange}
                             style={styles.passwordInput}
                         />
                         <TouchableOpacity onPress={PasswordVisibility}>
@@ -110,12 +125,18 @@ export default function Register() {
                             />
                         </TouchableOpacity>
                     </View>
+                    <View style={styles.feedbackContainer}>
+                        {!lower && <Text style={lower ? styles.ok : styles.notOk}>• Één kleine letter</Text>}
+                        {!upper && <Text style={upper ? styles.ok : styles.notOk}>• Één hoofdletter</Text>}
+                        {!number && <Text style={number ? styles.ok : styles.notOk}>• Één getal</Text>}
+                        {!special && <Text style={special ? styles.ok : styles.notOk}>• Één karakter</Text>}
+                    </View>
                     <Text>Bevestig wachtwoord</Text>
                     <View style={styles.passwordContainer}>
                         <TextInput
                             placeholder="Bevestig wachtwoord"
                             placeholderTextColor={placeholderColor}
-                            secureTextEntry = {!showConfirmPassword}
+                            secureTextEntry={!showConfirmPassword}
                             value={confirmPassword}
                             onChangeText={setConfirmPassword}
                             style={styles.passwordInput}
@@ -161,7 +182,6 @@ const styles = StyleSheet.create({
         alignItems: "center",
         backgroundColor: "white",
         borderRadius: 6,
-        marginBottom: 16,
         paddingHorizontal: 12,
     },
     passwordInput: {
@@ -170,5 +190,16 @@ const styles = StyleSheet.create({
     },
     eyeIcon: {
         padding: 8,
+    },
+    feedbackContainer: {
+        margin: 5,
+    },
+    ok: {
+        color: "green",
+        fontSize: 12,
+    },
+    notOk: {
+        color: "red",
+        fontSize: 12,
     },
 })
