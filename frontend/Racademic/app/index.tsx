@@ -65,7 +65,9 @@ export default function HomeScreen() {
                 <Text style={styles.checkboxLabel}>Onthoud mij</Text>
             </CheckBox>
         </View>
-
+        <TouchableOpacity>
+            <Text style={styles.forgot}>Wachtwoord vergeten</Text>
+        </TouchableOpacity>
     </View>
 
 
