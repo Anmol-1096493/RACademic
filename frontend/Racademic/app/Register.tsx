@@ -14,10 +14,11 @@ import {
 } from "react-native";
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
+import {validatePassword} from "@/utils/PasswordValidation";
 
 export default function Register() {
     // Formulier state
-    const [displaynaam] = useState("");
+    const [displaynaam, setDisplaynaam] = useState("");
     const placeholderColor = "#888";
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -41,6 +42,10 @@ export default function Register() {
         }
         if (!validateEmail(email)) {
             Alert.alert("Ongeldig e-mailadres", "voorbeeld: vried@hr.nl");
+            return;
+        }
+        if (!validatePassword(password)) {
+            Alert.alert("Ongeldig wachtwoord", "Het wachtwoord moet bestaan uit: minimaal 1 kleine letter, 1 hoofdletter en 1 karakter")
             return;
         }
         if (password !== confirmPassword) {
@@ -73,7 +78,7 @@ export default function Register() {
                         placeholderTextColor={placeholderColor}
                         autoCapitalize="none"
                         value={displaynaam}
-                        onChangeText={setEmail}
+                        onChangeText={setDisplaynaam}
                         style={styles.input}
                     />
                     <Text>E-mailadres</Text>
