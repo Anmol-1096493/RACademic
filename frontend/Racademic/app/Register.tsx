@@ -7,6 +7,7 @@ import {
     Text,
     StyleSheet,
     TouchableWithoutFeedback,
+    TouchableOpacity,
     Alert,
     Platform,
     Keyboard
@@ -15,15 +16,22 @@ import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
 
 export default function Register() {
+    // Formulier state
     const [displaynaam] = useState("");
     const placeholderColor = "#888";
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+
+    // Wachtwoord oog-icon en state
     const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const PasswordVisibility = () => setShowPassword(prev => !prev);
+    const ConfirmVisibility = () => setShowConfirmPassword(prev => !prev)
+
+    // e-mailadres moet eindigen met @hr.nl
     const validateEmail = (value: string) =>
-        /^\S+@hr\.nl$/i.test(value.trim()); // e-mailadres moet eindigen met @hr.nl
+        /^\S+@hr\.nl$/i.test(value.trim());
 
     // Na het klikken op submit wordt er gecontroleerd op onderstaande.
     const onSubmit = () => {
@@ -88,24 +96,34 @@ export default function Register() {
                             onChangeText={setPassword}
                             style={styles.passwordInput}
                         />
-                        <TouchableWithoutFeedback onPress={PasswordVisibility}>
+                        <TouchableOpacity onPress={PasswordVisibility}>
                             <Feather
                                 name={showPassword ? "eye" : "eye-off"}
                                 size={20}
                                 color="#888"
                                 style={styles.eyeIcon}
                             />
-                        </TouchableWithoutFeedback>
+                        </TouchableOpacity>
                     </View>
                     <Text>Bevestig wachtwoord</Text>
-                    <TextInput
-                        placeholder="Bevestig wachtwoord"
-                        placeholderTextColor={placeholderColor}
-                        secureTextEntry
-                        value={confirmPassword}
-                        onChangeText={setConfirmPassword}
-                        style={styles.input}
-                    />
+                    <View style={styles.passwordContainer}>
+                        <TextInput
+                            placeholder="Bevestig wachtwoord"
+                            placeholderTextColor={placeholderColor}
+                            secureTextEntry = {!showConfirmPassword}
+                            value={confirmPassword}
+                            onChangeText={setConfirmPassword}
+                            style={styles.passwordInput}
+                        />
+                        <TouchableOpacity onPress={ConfirmVisibility}>
+                            <Feather
+                                name={showConfirmPassword ? "eye" : "eye-off"}
+                                size={20}
+                                color="#888"
+                                style={styles.eyeIcon}
+                            />
+                        </TouchableOpacity>
+                    </View>
                     <BasicButton text="Aanmelden" onPress={onSubmit}/>
                 </ScrollView>
             </TouchableWithoutFeedback>
