@@ -38,6 +38,7 @@ export default function HomeScreen() {
         </View>
     </View>
 
+    /* EMAIL */
     <Text style={styles.label}>Email</Text>
     <TextInput
         value={email}
@@ -45,6 +46,16 @@ export default function HomeScreen() {
         placeholder="Email"
         style={styles.input}
         keyboardType="email-address"
+    />
+
+    /* WACHTWOORD */
+    <Text style={styles.label}>Wachtwoord</Text>
+    <TextInput
+        value={password}
+        onChangeText={setPassword}
+        placeholder="Wachtwoord"
+        style={styles.input}
+        secureTextEntry=
     />
 
         {/* Link naar registreren pagina */}
