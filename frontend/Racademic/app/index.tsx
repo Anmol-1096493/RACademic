@@ -13,6 +13,12 @@ export default function HomeScreen() {
     const [password, setPassword] = useState("");
     const [rememberMe, setRememberMe] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
+    const handleLogin = () => {
+    if (!validateEmail(email)) {
+      Alert.alert("Ongeldig e-mailadres", "Gebruik een e-mailadres dat eindigt op @hr.nl");
+      return;
+    }
 
     /*  BOVENSTE GEDEELTE */
     return (
