@@ -60,6 +60,8 @@ export default function HomeScreen() {
                     placeholder="Email"
                     style={styles.input}
                     keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
                 />
 
                 /* WACHTWOORD */
@@ -70,6 +72,8 @@ export default function HomeScreen() {
                     placeholder="Wachtwoord"
                     style={styles.input}
                     secureTextEntry={!showPassword}
+                    autoCapitalize="none"
+                    autoCorrect={false}
                 />
 
                 /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
