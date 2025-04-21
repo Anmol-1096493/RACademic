@@ -1,14 +1,27 @@
 import React from 'react';
 import { Text, Pressable, StyleSheet } from 'react-native';
 
+type BasicButtonProps = {
+    text: string;
+    onPress?: () => void;
+    containerStyle?: object;
+    accessibilityLabel?: string;
+    accessibilityHint?: string;
+};
+
 export default function BasicButton ({
     text,
     onPress = () => console.log("button pressed"),
     containerStyle = {},
-}) {
+    accessibilityLabel,
+    accessibilityHint,
+}: BasicButtonProps) {
   return (
       <Pressable
           onPress={onPress}
+          accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel}
+          accessibilityHint={accessibilityHint}
           style={({ pressed }) => [
               styles.base,
               pressed && styles.pressed,
