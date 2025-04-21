@@ -73,9 +73,13 @@ export default function HomeScreen() {
                </View>
 
                 /* LOGIN KNOP */
-                <BasicButton style={styles.button} onPress={() => {}}>
-                    <Text style={styles.loginText}>Log in</Text>
-                </BasicButton>
+                <BasicButton
+                    text="Log in"
+                    onPress={() => {
+
+                    }}
+                    containerStyle={styles.loginButton}
+                    />
             </View>
         </KeyboardAvoidingView>
     );
@@ -168,5 +172,9 @@ const styles = StyleSheet.create({
         color: "white",
         fontWeight: "bold",
         fontSize: 16,
+    },
+    loginButton: {
+        marginTop: 20,
+        backgroundColor: "#007AFF",
     },
 });
