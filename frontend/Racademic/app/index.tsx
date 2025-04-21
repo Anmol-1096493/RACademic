@@ -13,8 +13,11 @@ export default function HomeScreen() {
 
 
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text style={{ fontSize: 24, marginBottom: 16 }}>Welcome 👋</Text>
+    <View style={styles.topSection}>
+        <Image source={require("@/images/logo.png")} style={styles.logo} />
+        <Text style={styles.title}>Get started now</Text>
+        <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
+    </View>
 
         {/* Link naar registreren pagina */}
         <Link href="/register" style={{ color: "blue", fontSize: 18 }}>
