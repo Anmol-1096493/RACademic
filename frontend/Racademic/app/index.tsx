@@ -58,6 +58,17 @@ export default function HomeScreen() {
         secureTextEntry=
     />
 
+    /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
+    <View style={styles.options}>
+        <View style={styles.checkboxContainer}>
+            <CheckBox value={rememberMe} onValueChange={setRememberMe}>
+                <Text style={styles.checkboxLabel}>Onthoud mij</Text>
+            </CheckBox>
+        </View>
+
+    </View>
+
+
         {/* Link naar registreren pagina */}
         <Link href="/register" style={{ color: "blue", fontSize: 18 }}>
         Go to Register
