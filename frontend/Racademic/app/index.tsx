@@ -76,3 +76,11 @@ export default function HomeScreen() {
 </KeyboardAvoidingView>
 );
 }
+
+const styles = StyleSheet.create({
+    container {
+        flex: 1,
+        backgroundColor: "#F7EEDF",
+    },
+
+})
