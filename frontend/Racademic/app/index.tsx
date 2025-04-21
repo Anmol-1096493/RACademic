@@ -42,6 +42,10 @@ export default function HomeScreen() {
     <TextInput
         value={email}
         onChangeText={setEmail}
+        placeholder="Email"
+        style={styles.input}
+        keyboardType="email-address"
+    />
 
         {/* Link naar registreren pagina */}
         <Link href="/register" style={{ color: "blue", fontSize: 18 }}>
