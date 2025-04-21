@@ -6,6 +6,12 @@ import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
 
 export default function HomeScreen() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [rememberMe, setRememberMe] = useState(false);
+    const [showPassword, setShowPassword] = (false);
+
+
   return (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <Text style={{ fontSize: 24, marginBottom: 16 }}>Welcome 👋</Text>
