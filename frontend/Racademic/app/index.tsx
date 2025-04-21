@@ -4,6 +4,7 @@ import { View, TextInput, ScrollView, KeyboardAvoidingView,
     Alert, Platform, Keyboard } from "react-native";
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
+import React, { useState } from "react";
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -11,7 +12,7 @@ export default function HomeScreen() {
     const [rememberMe, setRememberMe] = useState(false);
     const [showPassword, setShowPassword] = (false);
 
-
+    /*  BOVENSTE GEDEELTE */
   return (
     <KeyboardAvoidingView style={styles.container}
                           behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -22,6 +23,19 @@ export default function HomeScreen() {
         <Image source={require("@/images/logo.png")} style={styles.logo} />
         <Text style={styles.title}>Get started now</Text>
         <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
+    </View>
+
+    /*  LOGIN FORM */
+
+    <View style={styles.form}>
+        <View style={styles.toggleButtons}>
+          <TouchableOpacity style={styles.activeTab}>
+              <Text style={styles.tabText}>Log in</Text>
+          </TouchableOpacity>
+            <TouchableOpacity style={styles.inactiveTab}>
+                <Text style={styles.tabText}>Aanmelden</Text>
+            </TouchableOpacity>
+        </View>
     </View>
 
         {/* Link naar registreren pagina */}
