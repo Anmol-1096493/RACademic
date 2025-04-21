@@ -82,5 +82,12 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: "#F7EEDF",
     },
+    topSection {
+        backgroundColor: "#B61B4A",
+        paddingTop: 100,
+        paddingBottom: 40,
+        alignItems: "center",
+    },
+
 
 })
