@@ -5,12 +5,13 @@ import { View, TextInput, ScrollView, KeyboardAvoidingView,
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, { useState } from "react";
+import { CheckBox } from 'react-native';
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [rememberMe, setRememberMe] = useState(false);
-    const [showPassword, setShowPassword] = (false);
+    const [showPassword, setShowPassword] = useState(false);
 
     /*  BOVENSTE GEDEELTE */
   return (
@@ -53,7 +54,7 @@ export default function HomeScreen() {
         onChangeText={setPassword}
         placeholder="Wachtwoord"
         style={styles.input}
-        secureTextEntry=
+        secureTextEntry={!showPassword}
     />
 
     /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
@@ -69,25 +70,98 @@ export default function HomeScreen() {
     </View>
 
     /* LOGIN KNOP */
-    <TouchableOpacity style={styles.button}>
+    <TouchableOpacity style={styles.BasicButton}>
         <Text style={styles.loginText}>Log in</Text>
     </TouchableOpacity>
   </View>
 </KeyboardAvoidingView>
-);
-}
+);}
 
+
+/* STYLE */
 const styles = StyleSheet.create({
-    container {
+    container: {
         flex: 1,
         backgroundColor: "#F7EEDF",
     },
-    topSection {
+    topSection: {
         backgroundColor: "#B61B4A",
         paddingTop: 100,
         paddingBottom: 40,
         alignItems: "center",
     },
-
-
-})
+    logo: {
+        color: "white",
+        fontSize: 20,
+        fontWeight: "bold",
+        textAlign: "center",
+        marginBottom: 20,
+    },
+    title: {
+        fontSize: 28,
+        fontWeight: "bold",
+        color: "white",
+    },
+    subtitle: {
+        color: "white",
+        marginTop: 10,
+        textAlign: "center",
+    },
+    form: {
+        padding: 20,
+    },
+        toggleButtons: {
+        flexDirection: "row",
+        marginBottom: 20,
+        backgroundColor: "#F0EDE4",
+        borderRadius: 10,
+        overflow: "hidden",
+    },
+    activeTab: {
+        backgroundColor: "white",
+        flex: 1,
+        padding: 10,
+        alignItems: "center",
+    },
+    inactiveTab: {
+        backgroundColor: "#F0EDE4",
+        flex: 1,
+        padding: 10,
+        alignItems: "center",
+    },
+    tabText: {
+        fontWeight: "bold",
+    },
+    label: {
+        marginTop: 10,
+        marginBottom: 5,
+        color: "#333",
+    },
+    input: {
+        backgroundColor: "white",
+        padding: 10,
+        borderRadius: 10,
+    },
+    optionsRow: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginVertical: 10,
+    },
+    checkboxContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+    },
+    checkboxLabel: {
+        marginLeft: 5,
+    },
+    forgot: {
+        color: "#333",
+        fontWeight: "bold",
+    },
+    loginText: {
+        color: "white",
+        fontWeight: "bold",
+        fontSize: 16,
+    },
+});
