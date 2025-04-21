@@ -19,6 +19,15 @@ export default function HomeScreen() {
       Alert.alert("Ongeldig e-mailadres", "Gebruik een e-mailadres dat eindigt op @hr.nl");
       return;
     }
+    if (!password) {
+      Alert.alert("Wachtwoord vereist", "Voer je wachtwoord in.");
+      return;
+    }
+    Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
+    setEmail("");
+    setPassword("");
+  };
+
 
     /*  BOVENSTE GEDEELTE */
     return (
