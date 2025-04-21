@@ -5,7 +5,7 @@ import { View, TextInput, ScrollView, KeyboardAvoidingView,
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, { useState } from "react";
-import { CheckBox } from 'react-native';
+
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -57,16 +57,19 @@ export default function HomeScreen() {
                 />
 
                 /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
-                <View style={styles.options}>
-                    <View style={styles.checkboxContainer}>
-                        <CheckBox value={rememberMe} onValueChange={setRememberMe}>
-                            <Text style={styles.checkboxLabel}>Onthoud mij</Text>
-                        </CheckBox>
-                    </View>
-                    <TouchableOpacity>
-                        <Text style={styles.forgot}>Wachtwoord vergeten</Text>
+                <View style={styles.optionsRow}>
+                    <TouchableOpacity
+                        style={styles.checkboxContainer}
+                        onPress={() => setRememberMe(!rememberMe)}
+                    >
+                        {rememberMe ? (
+                            <Feather name="check-square" size={24} color="black" />
+                        ) : (
+                            <Feather name="square" size={24} color="black" />
+                        )}
+                        <Text style={styles.checkboxLabel}>Onthoud mij</Text>
                     </TouchableOpacity>
-                </View>
+               </View>
 
                 /* LOGIN KNOP */
                 <BasicButton style={styles.button} onPress={() => {}}>
