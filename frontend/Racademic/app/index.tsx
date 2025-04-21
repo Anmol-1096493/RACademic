@@ -1,18 +1,199 @@
-import {Link} from "expo-router";
-import {View, Text} from "react-native";
+import { Link } from "expo-router";
+import { View, TextInput, ScrollView, KeyboardAvoidingView,
+    Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
+    Alert, Platform, Keyboard } from "react-native";
+import BasicButton from "@/components/button";
+import {Feather} from "@expo/vector-icons";
+import React, { useState } from "react";
+import { Image } from "react-native";
+
 
 export default function HomeScreen() {
-    return (
-        <View style={{flex: 1, justifyContent: "center", alignItems: "center"}}>
-            <Text style={{fontSize: 24, marginBottom: 16}}>Welcome 👋</Text>
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [rememberMe, setRememberMe] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
+    const handleLogin = () => {
+    if (!validateEmail(email)) {
+      Alert.alert("Ongeldig e-mailadres", "Gebruik een e-mailadres dat eindigt op @hr.nl");
+      return;
+    }
+    if (!password) {
+      Alert.alert("Wachtwoord vereist", "Voer je wachtwoord in.");
+      return;
+    }
+    Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
+    setEmail("");
+    setPassword("");
+  };
 
-            {/* Link naar registreren pagina */}
-            <Link href="/Register" style={{color: "blue", fontSize: 18}}>
-                Go to Register
-            </Link>
-            <Link href="/Favorites" style={{color: "blue", fontSize: 18}}>
-                Go to Favorites
-            </Link>
-        </View>
+
+    /*  BOVENSTE GEDEELTE */
+    return (
+        <KeyboardAvoidingView style={styles.container}
+                          behavior={Platform.OS === "ios" ? "padding" : "height"}
+                          keyboardVerticalOffset={60} >
+
+            <View style={styles.topSection}>
+                <Image source={require("@/images/logo.png")} style={styles.logo} />
+                <Text style={styles.title}>Get started now</Text>
+                <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
+            </View>
+
+            /*  LOGIN FORM */
+            <View style={styles.form}>
+                <View style={styles.toggleButtons}>
+                    <TouchableOpacity style={styles.activeTab}>
+                        <Text style={styles.tabText}>Log in</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.inactiveTab}>
+                        <Text style={styles.tabText}>Aanmelden</Text>
+                    </TouchableOpacity>
+                </View>
+
+                /* EMAIL */
+                <Text style={styles.label}>Email</Text>
+                <TextInput
+                    value={email}
+                    onChangeText={setEmail}
+                    placeholder="Email"
+                    style={styles.input}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                />
+
+                /* WACHTWOORD */
+                <Text style={styles.label}>Wachtwoord</Text>
+                <TextInput
+                    value={password}
+                    onChangeText={setPassword}
+                    placeholder="Wachtwoord"
+                    style={styles.input}
+                    secureTextEntry={!showPassword}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                />
+
+                /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
+                <View style={styles.optionsRow}>
+                    <TouchableOpacity
+                        style={styles.checkboxContainer}
+                        onPress={() => setRememberMe(!rememberMe)}
+                    >
+                        {rememberMe ? (
+                            <Feather name="check-square" size={24} color="black" />
+                        ) : (
+                            <Feather name="square" size={24} color="black" />
+                        )}
+                        <Text style={styles.checkboxLabel}>Onthoud mij</Text>
+                    </TouchableOpacity>
+               </View>
+
+                /* LOGIN KNOP */
+                <BasicButton
+                    text="Log in"
+                    onPress={() => {
+
+                    }}
+                    containerStyle={styles.loginButton}
+                    />
+            </View>
+        </KeyboardAvoidingView>
     );
 }
+
+/* STYLE */
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: "#F7EEDF",
+    },
+    topSection: {
+        backgroundColor: "#B61B4A",
+        paddingTop: 100,
+        paddingBottom: 40,
+        alignItems: "center",
+    },
+    logo: {
+        color: "white",
+        fontSize: 20,
+        fontWeight: "bold",
+        textAlign: "center",
+        marginBottom: 20,
+    },
+    title: {
+        fontSize: 28,
+        fontWeight: "bold",
+        color: "white",
+    },
+    subtitle: {
+        color: "white",
+        marginTop: 10,
+        textAlign: "center",
+    },
+    form: {
+        padding: 20,
+    },
+        toggleButtons: {
+        flexDirection: "row",
+        marginBottom: 20,
+        backgroundColor: "#F0EDE4",
+        borderRadius: 10,
+        overflow: "hidden",
+    },
+    activeTab: {
+        backgroundColor: "white",
+        flex: 1,
+        padding: 10,
+        alignItems: "center",
+    },
+    inactiveTab: {
+        backgroundColor: "#F0EDE4",
+        flex: 1,
+        padding: 10,
+        alignItems: "center",
+    },
+    tabText: {
+        fontWeight: "bold",
+    },
+    label: {
+        marginTop: 10,
+        marginBottom: 5,
+        color: "#333",
+    },
+    input: {
+        backgroundColor: "white",
+        padding: 10,
+        borderRadius: 10,
+    },
+    optionsRow: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginVertical: 10,
+    },
+    checkboxContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginBottom: 10,
+    },
+    checkboxLabel: {
+        marginLeft: 8,
+        fontSize: 16,
+    },
+    forgot: {
+        color: "#333",
+        fontWeight: "bold",
+    },
+    loginText: {
+        color: "white",
+        fontWeight: "bold",
+        fontSize: 16,
+    },
+    loginButton: {
+        marginTop: 20,
+        backgroundColor: "#007AFF",
+    },
+});
