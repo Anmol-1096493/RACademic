@@ -14,7 +14,6 @@ import {
 } from "react-native";
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
-import {validatePassword} from "@/utils/PasswordValidation";
 
 export default function Register() {
     // Formulier state
@@ -33,6 +32,7 @@ export default function Register() {
     const [lower, setLower] = useState(false);
     const [number, setNumber] = useState(false);
     const [special, setSpecial] = useState(false);
+    const feedbackVisible = !(upper && lower && number && special);
     const onPasswordChange = (text: string) => {
         setPassword(text);
         setUpper(/[A-Z]/.test(text));
@@ -47,24 +47,26 @@ export default function Register() {
 
     // Na het klikken op submit wordt er gecontroleerd op onderstaande.
     const onSubmit = () => {
-        if (!email || !password || !confirmPassword) {
-            Alert.alert("Missende gegevens", "E-mailadres en wachtwoord nodig");
+        if ( !displaynaam.trim() || !email || !password || !confirmPassword) {
+            Alert.alert("Missende gegevens", "Profielnaam, e-mailadres en wachtwoord verplicht");
             return;
         }
         if (!validateEmail(email)) {
             Alert.alert("Ongeldig e-mailadres", "voorbeeld: vried@hr.nl");
             return;
         }
-        if (!validatePassword(password)) {
-            Alert.alert("Ongeldig wachtwoord", "Het wachtwoord moet bestaan uit: minimaal 1 kleine letter, 1 hoofdletter en 1 karakter")
+        if (feedbackVisible) {
+            Alert.alert("Ongeldig wachtwoord", "Het wachtwoord moet voldoen aan alle eisen")
             return;
         }
         if (password !== confirmPassword) {
             Alert.alert("Wachtwoorden komen niet overeen")
+            return;
         }
         Alert.alert("Success", "je bent nu geregistreerd!");
 
         // Na een succesvolle submit worden de velden gereset.
+        setDisplaynaam("")
         setEmail("");
         setPassword("");
         setConfirmPassword("");
@@ -96,6 +98,7 @@ export default function Register() {
                         onChangeText={setDisplaynaam}
                         style={styles.input}
                     />
+
                     <Text>E-mailadres</Text>
                     <TextInput
                         placeholder="E-mailadres"
@@ -106,6 +109,7 @@ export default function Register() {
                         onChangeText={setEmail}
                         style={styles.input}
                     />
+
                     <Text>Wachtwoord</Text>
                     <View style={styles.passwordContainer}>
                         <TextInput
@@ -125,36 +129,40 @@ export default function Register() {
                             />
                         </TouchableOpacity>
                     </View>
-                    <View style={styles.feedbackContainer}>
-                        {!lower && <Text style={lower ? styles.ok : styles.notOk}>• Één kleine letter</Text>}
-                        {!upper && <Text style={upper ? styles.ok : styles.notOk}>• Één hoofdletter</Text>}
-                        {!number && <Text style={number ? styles.ok : styles.notOk}>• Één getal</Text>}
-                        {!special && <Text style={special ? styles.ok : styles.notOk}>• Één karakter</Text>}
-                    </View>
-                    <Text>Bevestig wachtwoord</Text>
-                    <View style={styles.passwordContainer}>
-                        <TextInput
-                            placeholder="Bevestig wachtwoord"
-                            placeholderTextColor={placeholderColor}
-                            secureTextEntry={!showConfirmPassword}
-                            value={confirmPassword}
-                            onChangeText={setConfirmPassword}
-                            style={styles.passwordInput}
+                    {feedbackVisible ? (
+                        <View style={styles.feedbackContainer}>
+                            <Text style={lower ? styles.ok : styles.notOk}>• Één kleine letter</Text>
+                            <Text style={upper ? styles.ok : styles.notOk}>• Één hoofdletter</Text>
+                            <Text style={number ? styles.ok : styles.notOk}>• Één getal</Text>
+                            <Text style={special ? styles.ok : styles.notOk}>• Één karakter</Text>
+                        </View>
+                    ) : (<View style={{height: 11}} />)}
+
+                <Text>Bevestig wachtwoord</Text>
+                <View style={styles.passwordContainer}>
+                    <TextInput
+                        placeholder="Bevestig wachtwoord"
+                        placeholderTextColor={placeholderColor}
+                        secureTextEntry={!showConfirmPassword}
+                        value={confirmPassword}
+                        onChangeText={setConfirmPassword}
+                        style={styles.passwordInput}
+                    />
+                    <TouchableOpacity onPress={ConfirmVisibility}>
+                        <Feather
+                            name={showConfirmPassword ? "eye" : "eye-off"}
+                            size={20}
+                            color="#888"
+                            style={styles.eyeIcon}
                         />
-                        <TouchableOpacity onPress={ConfirmVisibility}>
-                            <Feather
-                                name={showConfirmPassword ? "eye" : "eye-off"}
-                                size={20}
-                                color="#888"
-                                style={styles.eyeIcon}
-                            />
-                        </TouchableOpacity>
-                    </View>
-                    <BasicButton text="Aanmelden" onPress={onSubmit}/>
-                </ScrollView>
-            </TouchableWithoutFeedback>
-        </KeyboardAvoidingView>
-    );
+                    </TouchableOpacity>
+                </View>
+                <BasicButton text="Aanmelden" onPress={onSubmit}/>
+            </ScrollView>
+        </TouchableWithoutFeedback>
+</KeyboardAvoidingView>
+)
+    ;
 }
 
 // Styling van de inputvelden en pagina
@@ -192,14 +200,17 @@ const styles = StyleSheet.create({
         padding: 8,
     },
     feedbackContainer: {
-        margin: 5,
+        flexDirection: "row",
+        flexWrap: "wrap",
     },
     ok: {
         color: "green",
         fontSize: 12,
+        width: "50%",
     },
     notOk: {
         color: "red",
         fontSize: 12,
+        width: "50%",
     },
 })
