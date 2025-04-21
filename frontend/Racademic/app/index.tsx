@@ -1,5 +1,9 @@
 import { Link } from "expo-router";
-import { View, Text } from "react-native";
+import { View, TextInput, ScrollView, KeyboardAvoidingView,
+    Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
+    Alert, Platform, Keyboard } from "react-native";
+import BasicButton from "@/components/Button";
+import {Feather} from "@expo/vector-icons";
 
 export default function HomeScreen() {
   return (
