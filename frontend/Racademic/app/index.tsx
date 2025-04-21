@@ -14,69 +14,68 @@ export default function HomeScreen() {
     const [showPassword, setShowPassword] = useState(false);
 
     /*  BOVENSTE GEDEELTE */
-  return (
-    <KeyboardAvoidingView style={styles.container}
+    return (
+        <KeyboardAvoidingView style={styles.container}
                           behavior={Platform.OS === "ios" ? "padding" : "height"}
                           keyboardVerticalOffset={60} >
 
-    <View style={styles.topSection}>
-        <Image source={require("@/images/logo.png")} style={styles.logo} />
-        <Text style={styles.title}>Get started now</Text>
-        <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
-    </View>
+            <View style={styles.topSection}>
+                <Image source={require("@/images/logo.png")} style={styles.logo} />
+                <Text style={styles.title}>Get started now</Text>
+                <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
+            </View>
 
-    /*  LOGIN FORM */
+            /*  LOGIN FORM */
+            <View style={styles.form}>
+                <View style={styles.toggleButtons}>
+                    <TouchableOpacity style={styles.activeTab}>
+                        <Text style={styles.tabText}>Log in</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.inactiveTab}>
+                        <Text style={styles.tabText}>Aanmelden</Text>
+                    </TouchableOpacity>
+                </View>
 
-    <View style={styles.form}>
-        <View style={styles.toggleButtons}>
-          <TouchableOpacity style={styles.activeTab}>
-              <Text style={styles.tabText}>Log in</Text>
-          </TouchableOpacity>
-            <TouchableOpacity style={styles.inactiveTab}>
-                <Text style={styles.tabText}>Aanmelden</Text>
-            </TouchableOpacity>
-        </View>
+                /* EMAIL */
+                <Text style={styles.label}>Email</Text>
+                <TextInput
+                    value={email}
+                    onChangeText={setEmail}
+                    placeholder="Email"
+                    style={styles.input}
+                    keyboardType="email-address"
+                />
 
-    /* EMAIL */
-    <Text style={styles.label}>Email</Text>
-    <TextInput
-        value={email}
-        onChangeText={setEmail}
-        placeholder="Email"
-        style={styles.input}
-        keyboardType="email-address"
-    />
+                /* WACHTWOORD */
+                <Text style={styles.label}>Wachtwoord</Text>
+                <TextInput
+                    value={password}
+                    onChangeText={setPassword}
+                    placeholder="Wachtwoord"
+                    style={styles.input}
+                    secureTextEntry={!showPassword}
+                />
 
-    /* WACHTWOORD */
-    <Text style={styles.label}>Wachtwoord</Text>
-    <TextInput
-        value={password}
-        onChangeText={setPassword}
-        placeholder="Wachtwoord"
-        style={styles.input}
-        secureTextEntry={!showPassword}
-    />
+                /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
+                <View style={styles.options}>
+                    <View style={styles.checkboxContainer}>
+                        <CheckBox value={rememberMe} onValueChange={setRememberMe}>
+                            <Text style={styles.checkboxLabel}>Onthoud mij</Text>
+                        </CheckBox>
+                    </View>
+                    <TouchableOpacity>
+                        <Text style={styles.forgot}>Wachtwoord vergeten</Text>
+                    </TouchableOpacity>
+                </View>
 
-    /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
-    <View style={styles.options}>
-        <View style={styles.checkboxContainer}>
-            <CheckBox value={rememberMe} onValueChange={setRememberMe}>
-                <Text style={styles.checkboxLabel}>Onthoud mij</Text>
-            </CheckBox>
-        </View>
-        <TouchableOpacity>
-            <Text style={styles.forgot}>Wachtwoord vergeten</Text>
-        </TouchableOpacity>
-    </View>
-
-    /* LOGIN KNOP */
-    <TouchableOpacity style={styles.BasicButton}>
-        <Text style={styles.loginText}>Log in</Text>
-    </TouchableOpacity>
-  </View>
-</KeyboardAvoidingView>
-);}
-
+                /* LOGIN KNOP */
+                <BasicButton style={styles.button} onPress={() => {}}>
+                    <Text style={styles.loginText}>Log in</Text>
+                </BasicButton>
+            </View>
+        </KeyboardAvoidingView>
+    );
+}
 
 /* STYLE */
 const styles = StyleSheet.create({
