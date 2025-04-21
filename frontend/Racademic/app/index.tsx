@@ -17,7 +17,6 @@ export default function HomeScreen() {
     <KeyboardAvoidingView style={styles.container}
                           behavior={Platform.OS === "ios" ? "padding" : "height"}
                           keyboardVerticalOffset={60} >
-    </KeyboardAvoidingView>
 
     <View style={styles.topSection}>
         <Image source={require("@/images/logo.png")} style={styles.logo} />
@@ -36,7 +35,6 @@ export default function HomeScreen() {
                 <Text style={styles.tabText}>Aanmelden</Text>
             </TouchableOpacity>
         </View>
-    </View>
 
     /* EMAIL */
     <Text style={styles.label}>Email</Text>
@@ -70,11 +68,11 @@ export default function HomeScreen() {
         </TouchableOpacity>
     </View>
 
-
-        {/* Link naar registreren pagina */}
-        <Link href="/register" style={{ color: "blue", fontSize: 18 }}>
-        Go to Register
-      </Link>
-    </View>
-  );
+    /* LOGIN KNOP */
+    <TouchableOpacity style={styles.button}>
+        <Text style={styles.loginText}>Log in</Text>
+    </TouchableOpacity>
+  </View>
+</KeyboardAvoidingView>
+);
 }
