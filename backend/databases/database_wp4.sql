@@ -1,8 +1,8 @@
 --
--- PostgreSQL database dump
+-- PostgreSQL databases dump
 --
 
--- Dumped from database version 17.4
+-- Dumped from databases version 17.4
 -- Dumped by pg_dump version 17.4
 
 -- Started on 2025-04-14 12:51:25 CEST
@@ -663,6 +663,6 @@ ALTER TABLE ONLY public.favorieten
 -- Completed on 2025-04-14 12:51:26 CEST
 
 --
--- PostgreSQL database dump complete
+-- PostgreSQL databases dump complete
 --
 

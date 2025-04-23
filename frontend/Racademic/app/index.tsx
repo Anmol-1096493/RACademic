@@ -9,7 +9,6 @@ import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
 import {Image} from "react-native";
 
-
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -29,7 +28,6 @@ export default function HomeScreen() {
         setEmail("");
         setPassword("");
     };
-
 
     return (
         <KeyboardAvoidingView style={styles.container}
@@ -94,12 +92,11 @@ export default function HomeScreen() {
                 </View>
                 <Link href="/Favorites" style={{color: "blue", fontSize: 18}}>
                     Go to Favorites
-                </Link>
+                </Link> {/* Tijdelijk voor Artur om zijn pagina te zien, later weghalen als pagina compleet is*/}
 
                 <BasicButton
                     text="Log in"
                     onPress={handleLogin}
-                    containerStyle={styles.loginButton}
                 />
             </View>
         </KeyboardAvoidingView>
