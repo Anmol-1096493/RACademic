@@ -4,7 +4,7 @@ import {
     Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
     Alert, Platform, Keyboard, Linking
 } from "react-native";
-import BasicButton from "@/components/Button";
+import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
 import {Image} from "react-native";
