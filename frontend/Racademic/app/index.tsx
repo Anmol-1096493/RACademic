@@ -92,7 +92,9 @@ export default function HomeScreen() {
                         <Text style={styles.checkboxLabel}>Onthoud mij</Text>
                     </TouchableOpacity>
                 </View>
-
+                <Link href="/Favorites" style={{color: "blue", fontSize: 18}}>
+                    Go to Favorites
+                </Link>
 
                 <BasicButton
                     text="Log in"
