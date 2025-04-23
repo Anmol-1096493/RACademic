@@ -71,7 +71,6 @@ export default function HomeScreen() {
                     placeholder="Wachtwoord"
                     style={styles.input}
                     secureTextEntry={!showPassword}
-                    secureTextEntry={!showPassword}
                     autoCapitalize="none"
                     autoCorrect={false}
                 />
