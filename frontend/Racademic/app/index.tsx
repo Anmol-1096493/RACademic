@@ -1,11 +1,13 @@
-import { Link } from "expo-router";
-import { View, TextInput, ScrollView, KeyboardAvoidingView,
+import {Link} from "expo-router";
+import {
+    View, TextInput, ScrollView, KeyboardAvoidingView,
     Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
-    Alert, Platform, Keyboard } from "react-native";
+    Alert, Platform, Keyboard, Linking
+} from "react-native";
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
-import React, { useState } from "react";
-import { Image } from "react-native";
+import React, {useState} from "react";
+import {Image} from "react-native";
 
 
 export default function HomeScreen() {
@@ -15,44 +17,43 @@ export default function HomeScreen() {
     const [showPassword, setShowPassword] = useState(false);
     const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
     const handleLogin = () => {
-    if (!validateEmail(email)) {
-      Alert.alert("Ongeldig e-mailadres", "Gebruik een e-mailadres dat eindigt op @hr.nl");
-      return;
-    }
-    if (!password) {
-      Alert.alert("Wachtwoord vereist", "Voer je wachtwoord in.");
-      return;
-    }
-    Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
-    setEmail("");
-    setPassword("");
-  };
+        if (!validateEmail(email)) {
+            Alert.alert("Ongeldig e-mailadres", "Gebruik een e-mailadres dat eindigt op @hr.nl");
+            return;
+        }
+        if (!password) {
+            Alert.alert("Wachtwoord vereist", "Voer je wachtwoord in.");
+            return;
+        }
+        Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
+        setEmail("");
+        setPassword("");
+    };
 
 
-    /*  BOVENSTE GEDEELTE */
     return (
         <KeyboardAvoidingView style={styles.container}
-                          behavior={Platform.OS === "ios" ? "padding" : "height"}
-                          keyboardVerticalOffset={60} >
+                              behavior={Platform.OS === "ios" ? "padding" : "height"}
+                              keyboardVerticalOffset={60}>
 
             <View style={styles.topSection}>
-                <Image source={require("@/images/logo.png")} style={styles.logo} />
+                {/*<Image source={require("../Racademic/assets/images/react-logo.png")} style={styles.logo}/> */}
                 <Text style={styles.title}>Get started now</Text>
                 <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
             </View>
 
-            /*  LOGIN FORM */
             <View style={styles.form}>
                 <View style={styles.toggleButtons}>
                     <TouchableOpacity style={styles.activeTab}>
                         <Text style={styles.tabText}>Log in</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.inactiveTab}>
-                        <Text style={styles.tabText}>Aanmelden</Text>
-                    </TouchableOpacity>
+                    <Link href="/Register" asChild>
+                        <TouchableOpacity style={styles.inactiveTab}>
+                            <Text style={styles.tabText}>Aanmelden</Text>
+                        </TouchableOpacity>
+                    </Link>
                 </View>
 
-                /* EMAIL */
                 <Text style={styles.label}>Email</Text>
                 <TextInput
                     value={email}
@@ -64,7 +65,7 @@ export default function HomeScreen() {
                     autoCorrect={false}
                 />
 
-                /* WACHTWOORD */
+
                 <Text style={styles.label}>Wachtwoord</Text>
                 <TextInput
                     value={password}
@@ -72,39 +73,37 @@ export default function HomeScreen() {
                     placeholder="Wachtwoord"
                     style={styles.input}
                     secureTextEntry={!showPassword}
+                    secureTextEntry={!showPassword}
                     autoCapitalize="none"
                     autoCorrect={false}
                 />
 
-                /* ONTHOUD MIJ EN WACHTWOORD VERGETEN */
+
                 <View style={styles.optionsRow}>
                     <TouchableOpacity
                         style={styles.checkboxContainer}
                         onPress={() => setRememberMe(!rememberMe)}
                     >
                         {rememberMe ? (
-                            <Feather name="check-square" size={24} color="black" />
+                            <Feather name="check-square" size={24} color="black"/>
                         ) : (
-                            <Feather name="square" size={24} color="black" />
+                            <Feather name="square" size={24} color="black"/>
                         )}
                         <Text style={styles.checkboxLabel}>Onthoud mij</Text>
                     </TouchableOpacity>
-               </View>
+                </View>
 
-                /* LOGIN KNOP */
+
                 <BasicButton
                     text="Log in"
-                    onPress={() => {
-
-                    }}
+                    onPress={handleLogin}
                     containerStyle={styles.loginButton}
-                    />
+                />
             </View>
         </KeyboardAvoidingView>
     );
 }
 
-/* STYLE */
 const styles = StyleSheet.create({
     container: {
         flex: 1,
@@ -136,7 +135,7 @@ const styles = StyleSheet.create({
     form: {
         padding: 20,
     },
-        toggleButtons: {
+    toggleButtons: {
         flexDirection: "row",
         marginBottom: 20,
         backgroundColor: "#F0EDE4",
