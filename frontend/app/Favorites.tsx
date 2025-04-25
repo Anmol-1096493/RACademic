@@ -101,6 +101,15 @@ export default function FavoritesScreen() {
       onChangeText={setSearchQuery}
     />
 
+    <TouchableOpacity
+      style={styles.dropdownButton}
+      onPress={() => setShowDropdown(prev => !prev)}
+    >
+      <Text style={styles.dropdownButtonText}>
+        {selectedTag ? `Tag: ${selectedTag}` : "Zoek op tag"}
+      </Text>
+    </TouchableOpacity>
+
 
 
         <ScrollView style={{ marginTop: 10 }}>
