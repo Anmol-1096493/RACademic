@@ -55,9 +55,22 @@ export default function FavoritesScreen() {
 
     const increasedDislike = (id: string) => {
       setFavorites((prev) =>
-        prev.map((item) =>
-          item.id === id ? { ...item, dislikes: item.dislikes + 1 } : item
-        )
+        prev.map((item) => {
+          if (item.id !== id) return item;
+
+          if (item.userReaction === "dislike") {
+            return { ...item, dislikes: item.dislikes - 1, userReaction: null };
+          } else if (item.userReaction === "like") {
+            return {
+              ...item,
+              dislikes: item.dislikes + 1,
+              likes: item.likes - 1,
+              userReaction: "dislike",
+            };
+          } else {
+            return { ...item, dislikes: item.dislikes + 1, userReaction: "dislike" };
+          }
+        })
       );
     };
 
