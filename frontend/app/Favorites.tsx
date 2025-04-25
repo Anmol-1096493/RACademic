@@ -34,6 +34,9 @@ export default function FavoritesScreen() {
       setFavorites((prev) =>
         prev.map((item) => {
           if (item.id !== id) return item;
+
+          if (item.userReaction === "like") {
+            return { ...item, likes: item.likes - 1, userReaction: null };
         )
       );
     };
