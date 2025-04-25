@@ -105,9 +105,7 @@ export default function FavoritesScreen() {
       style={styles.dropdownButton}
       onPress={() => setShowDropdown(prev => !prev)}
     >
-      <Text style={styles.dropdownButtonText}>
-        {selectedTag ? `Tag: ${selectedTag}` : "Zoek op tag"}
-      </Text>
+      <Ionicons name="filter" size={20} color="#333" />
     </TouchableOpacity>
 
     {showDropdown && (
