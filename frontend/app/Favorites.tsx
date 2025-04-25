@@ -15,6 +15,7 @@ export default function FavoritesScreen() {
     tags: ["linux", "installation"],
     likes: 150,
     dislikes: 5,
+    userReaction: null,
   },
   {
     id: "2",
@@ -25,6 +26,7 @@ export default function FavoritesScreen() {
     tags: ["react", "native"],
     likes: 200,
     dislikes: 2,
+    userReaction: null,
   },
 ]);
 
