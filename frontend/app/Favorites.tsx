@@ -298,5 +298,11 @@ dropdownItemText: {
   color: "#444",
 },
 
+searchRow: {
+  flexDirection: "row",
+  alignItems: "center",
+  gap: 10,
+},
+
 
 });
