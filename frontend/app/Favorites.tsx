@@ -100,7 +100,11 @@ export default function FavoritesScreen() {
 
 
         <ScrollView style={{ marginTop: 10 }}>
-      {favorites.map((item) => (
+      {favorites.filter(item =>
+      (item.title + item.description + item.tags.join(" "))
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase())
+      ).map((item) => (
         <View key={item.id} style={styles.card}>
           <View style={styles.cardHeader}>
             <Text style={styles.user}>{item.user}</Text>
