@@ -32,8 +32,8 @@ export default function FavoritesScreen() {
 
     const increasedLike = (id: string) => {
       setFavorites((prev) =>
-        prev.map((item) =>
-          item.id === id ? { ...item, likes: item.likes + 1 } : item
+        prev.map((item) => {
+          if (item.id !== id) return item;
         )
       );
     };
