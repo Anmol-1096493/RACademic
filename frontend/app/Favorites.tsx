@@ -112,6 +112,18 @@ export default function FavoritesScreen() {
 
     {showDropdown && (
     <View style={styles.dropdown}>
+      {allTags.map(tag => (
+      <TouchableOpacity
+        key={tag}
+        style={styles.dropdownItem}
+        onPress={() => {
+          setSelectedTag(tag === selectedTag ? null : tag);
+          setShowDropdown(false);
+        }}
+      >
+        <Text style={styles.dropdownItemText}>{tag}</Text>
+      </TouchableOpacity>
+    ))}
 
 
         <ScrollView style={{ marginTop: 10 }}>
