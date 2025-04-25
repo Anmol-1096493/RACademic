@@ -318,5 +318,26 @@ searchRow: {
   gap: 10,
 },
 
+  selectedTagsContainer: {
+  flexDirection: "row",
+  flexWrap: "wrap",
+  marginTop: 10,
+  gap: 6,
+},
+
+selectedTag: {
+  backgroundColor: "#fff",
+  paddingHorizontal: 10,
+  paddingVertical: 6,
+  borderRadius: 20,
+  borderWidth: 1,
+  borderColor: "#ccc",
+},
+
+selectedTagText: {
+  fontSize: 13,
+  color: "#333",
+},
+
 
 });
