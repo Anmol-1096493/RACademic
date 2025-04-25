@@ -110,6 +110,8 @@ export default function FavoritesScreen() {
       </Text>
     </TouchableOpacity>
 
+    {showDropdown && (
+    <View style={styles.dropdown}>
 
 
         <ScrollView style={{ marginTop: 10 }}>
