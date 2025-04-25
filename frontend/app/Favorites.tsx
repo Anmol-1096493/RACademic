@@ -90,6 +90,14 @@ export default function FavoritesScreen() {
       return (
     <View style={styles.container}>
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
+    <TextInput
+      style={styles.searchBar}
+      placeholder="Zoek op titel, beschrijving of tags..."
+      value={searchQuery}
+      onChangeText={setSearchQuery}
+    />
+
+
 
         <ScrollView style={{ marginTop: 10 }}>
       {favorites.map((item) => (
