@@ -223,6 +223,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginRight: 16,
-},
+  },
+  searchBar: {
+  backgroundColor: "#fff",
+  borderRadius: 10,
+  padding: 10,
+  marginTop: 15,
+  },
 
 });
