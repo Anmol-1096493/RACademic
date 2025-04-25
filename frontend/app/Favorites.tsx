@@ -17,12 +17,6 @@ interface FavoriteItem {
 }
 
 export default function FavoritesScreen() {
-    const [searchQuery, setSearchQuery] = useState("");
-    const [selectedTag, setSelectedTag] = useState<string | null>(null);
-    const [showDropdown, setShowDropdown] = useState(false);
-    const allTags = Array.from(
-      new Set(favorites.flatMap(item => item.tags))
-    );
     const [favorites, setFavorites] = useState<FavoriteItem[]> ([
   {
     id: "1",
@@ -47,6 +41,13 @@ export default function FavoritesScreen() {
     userReaction: null,
   },
 ]);
+
+    const [searchQuery, setSearchQuery] = useState("");
+    const [selectedTag, setSelectedTag] = useState<string | null>(null);
+    const [showDropdown, setShowDropdown] = useState(false);
+    const allTags = Array.from(
+      new Set(favorites.flatMap(item => item.tags))
+    );
 
     const increasedLike = (id: string) => {
       setFavorites((prev) =>
