@@ -28,6 +28,15 @@ export default function FavoritesScreen() {
   },
 ]);
 
+    const increasedLike = (id) => {
+      setFavorites((prev) =>
+        prev.map((item) =>
+          item.id === id ? { ...item, likes: item.likes + 1 } : item
+        )
+      );
+    };
+
+
       return (
     <View style={styles.container}>
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
