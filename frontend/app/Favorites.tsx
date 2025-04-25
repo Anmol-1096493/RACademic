@@ -75,6 +75,11 @@ export default function FavoritesScreen() {
                 <Text style={styles.statText}>{item.likes}</Text>
               </TouchableOpacity>
 
+              <TouchableOpacity onPress={() => increasedDislike(item.id)} style={styles.iconButton}>
+                <Ionicons name="thumbs-down-outline" size={20} color="red" />
+                <Text style={styles.statText}>{item.dislikes}</Text>
+              </TouchableOpacity>
+
             </View>
             <TouchableOpacity>
               <Ionicons name="heart" size={20} color="crimson" />
