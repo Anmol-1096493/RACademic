@@ -100,7 +100,7 @@ export default function FavoritesScreen() {
           <View style={styles.footer}>
             <View style={styles.stats}>
               <TouchableOpacity onPress={() => increasedLike(item.id)} style={styles.iconButton}>
-                <Ionicons name="thumbs-up-outline" size={20} color="green" />
+                <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
                 <Text style={styles.statText}>{item.likes}</Text>
               </TouchableOpacity>
 
