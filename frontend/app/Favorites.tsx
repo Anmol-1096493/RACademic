@@ -17,6 +17,7 @@ interface FavoriteItem {
 }
 
 export default function FavoritesScreen() {
+    const [searchQuery, setSearchQuery] = useState("");
     const [favorites, setFavorites] = useState<FavoriteItem[]> ([
   {
     id: "1",
