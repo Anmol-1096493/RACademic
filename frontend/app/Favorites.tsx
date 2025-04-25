@@ -37,6 +37,14 @@ export default function FavoritesScreen() {
     };
 
 
+    const increasedDislike = (id) => {
+      setFavorites((prev) =>
+        prev.map((item) =>
+          item.id === id ? { ...item, dislikes: item.dislikes + 1 } : item
+        )
+      );
+    };
+
       return (
     <View style={styles.container}>
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
