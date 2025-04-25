@@ -146,7 +146,7 @@ export default function FavoritesScreen() {
           .toLowerCase()
           .includes(searchQuery.toLowerCase())
         )
-          .filter(item => !selectedTag || item.tags.includes(selectedTag))
+          .filter(item =>selectedTags.length === 0 || selectedTags.every(tag => item.tags.includes(tag)))
           .map((item) => (
         <View key={item.id} style={styles.card}>
           <View style={styles.cardHeader}>
