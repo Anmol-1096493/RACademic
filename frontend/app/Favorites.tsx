@@ -36,7 +36,7 @@ export default function FavoritesScreen() {
           if (item.id !== id) return item;
 
           if (item.userReaction === "like") {
-            return { ...item, likes: item.likes - 1, userReaction: null };
+            return {...item, likes: item.likes - 1, userReaction: null};
           } else if (item.userReaction === "dislike") {
             return {
               ...item,
@@ -44,9 +44,11 @@ export default function FavoritesScreen() {
               dislikes: item.dislikes - 1,
               userReaction: "like",
             };
+          } else {
+            return {...item, likes: item.likes + 1, userReaction: "like"};
+          }
 
-
-        )
+        })
       );
     };
 
