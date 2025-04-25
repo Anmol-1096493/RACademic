@@ -111,6 +111,20 @@ export default function FavoritesScreen() {
         </TouchableOpacity>
     </View>
 
+    {selectedTags.length > 0 && (
+      <View style={styles.selectedTagsContainer}>
+        {selectedTags.map(tag => (
+          <TouchableOpacity
+            key={tag}
+            onPress={() => setSelectedTags(selectedTags.filter(t => t !== tag))}
+            style={styles.selectedTag}
+          >
+            <Text style={styles.selectedTagText}>{tag} ✕</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    )}
+
     {showDropdown && (
     <View style={styles.dropdown}>
 
