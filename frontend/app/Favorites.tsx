@@ -97,7 +97,7 @@ export default function FavoritesScreen() {
 
     <View style={styles.searchRow}>
         <TextInput
-          style={styles.searchBar}
+          style={[styles.searchBar, { flex: 1 }]}
           placeholder="Zoek op titel, beschrijving of tags..."
           value={searchQuery}
           onChangeText={setSearchQuery}
