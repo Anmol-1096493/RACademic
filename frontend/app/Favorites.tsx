@@ -113,21 +113,22 @@ export default function FavoritesScreen() {
     {showDropdown && (
     <View style={styles.dropdown}>
       {allTags.map(tag => (
-      <TouchableOpacity
-        key={tag}
-        style={styles.dropdownItem}
-        onPress={() => {
-          setSelectedTag(tag === selectedTag ? null : tag);
-          setShowDropdown(false);
-        }}
-      >
-        <Text style={styles.dropdownItemText}>{tag}</Text>
-      </TouchableOpacity>
-    ))}
+        <TouchableOpacity
+          key={tag}
+          style={styles.dropdownItem}
+          onPress={() => {
+            setSelectedTag(tag === selectedTag ? null : tag);
+            setShowDropdown(false);
+          }}
+        >
+          <Text style={styles.dropdownItemText}>{tag}</Text>
+        </TouchableOpacity>
+      ))}
+  </View>
+)}
 
-
-        <ScrollView style={{ marginTop: 10 }}>
-      {favorites.filter(item =>
+      <ScrollView style={{ marginTop: 10 }}>
+        {favorites.filter(item =>
         (item.title + item.description + item.tags.join(" "))
           .toLowerCase()
           .includes(searchQuery.toLowerCase())
@@ -175,9 +176,9 @@ export default function FavoritesScreen() {
 
     </View>
 
-  );
+    );
 
-}
+    }
 
 const styles = StyleSheet.create({
   container: {
