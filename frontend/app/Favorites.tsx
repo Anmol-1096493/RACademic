@@ -43,7 +43,7 @@ export default function FavoritesScreen() {
 ]);
 
     const [searchQuery, setSearchQuery] = useState("");
-    const [selectedTag, setSelectedTag] = useState<string | null>(null);
+    const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [showDropdown, setShowDropdown] = useState(false);
     const allTags = Array.from(new Set(favorites.flatMap(item => item.tags)));
 
