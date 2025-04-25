@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 export default function FavoritesScreen() {
 
-    const [favorites, setFavorites] = useState = ([
+    const [favorites, setFavorites] = useState ([
   {
     id: "1",
     user: "Jan Test",
@@ -28,7 +28,7 @@ export default function FavoritesScreen() {
   },
 ]);
 
-    const increasedLike = (id) => {
+    const increasedLike = (id: string) => {
       setFavorites((prev) =>
         prev.map((item) =>
           item.id === id ? { ...item, likes: item.likes + 1 } : item
@@ -37,7 +37,7 @@ export default function FavoritesScreen() {
     };
 
 
-    const increasedDislike = (id) => {
+    const increasedDislike = (id: string) => {
       setFavorites((prev) =>
         prev.map((item) =>
           item.id === id ? { ...item, dislikes: item.dislikes + 1 } : item
