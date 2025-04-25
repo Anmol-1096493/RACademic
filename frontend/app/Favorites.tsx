@@ -86,9 +86,6 @@ export default function FavoritesScreen() {
             </TouchableOpacity>
           </View>
 
-
-
-
         </View>
         ))}
         </ScrollView>
@@ -168,4 +165,10 @@ const styles = StyleSheet.create({
     marginLeft: 4,
     marginRight: 8,
   },
+  iconButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginRight: 16,
+},
+
 });
