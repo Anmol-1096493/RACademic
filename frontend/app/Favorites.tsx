@@ -3,7 +3,6 @@ import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput } from "
 import { Ionicons } from "@expo/vector-icons";
 
 
-
 interface FavoriteItem {
   id: string;
   user: string;
