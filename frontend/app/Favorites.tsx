@@ -37,6 +37,15 @@ export default function FavoritesScreen() {
 
           if (item.userReaction === "like") {
             return { ...item, likes: item.likes - 1, userReaction: null };
+          } else if (item.userReaction === "dislike") {
+            return {
+              ...item,
+              likes: item.likes + 1,
+              dislikes: item.dislikes - 1,
+              userReaction: "like",
+            };
+
+
         )
       );
     };
