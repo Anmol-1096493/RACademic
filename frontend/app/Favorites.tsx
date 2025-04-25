@@ -260,4 +260,29 @@ const styles = StyleSheet.create({
   marginTop: 15,
   },
 
+  dropdownButton: {
+  backgroundColor: "#fff",
+  padding: 10,
+  borderRadius: 10,
+  marginTop: 10,
+},
+dropdownButtonText: {
+  fontWeight: "bold",
+  color: "#333",
+},
+dropdown: {
+  backgroundColor: "#fff",
+  marginTop: 5,
+  borderRadius: 10,
+  paddingVertical: 5,
+  paddingHorizontal: 10,
+},
+dropdownItem: {
+  paddingVertical: 8,
+},
+dropdownItemText: {
+  color: "#444",
+},
+
+
 });
