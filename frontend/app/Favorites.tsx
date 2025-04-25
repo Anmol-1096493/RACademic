@@ -13,8 +13,8 @@ export default function FavoritesScreen() {
     title: "How to Install Linux?",
     description: "A guide on how to install Linux on your computer.",
     tags: ["linux", "installation"],
-    views: 150,
-    likes: 45,
+    likes: 150,
+    dislikes: 5,
   },
   {
     id: "2",
@@ -23,8 +23,8 @@ export default function FavoritesScreen() {
     title: "What is React Native?",
     description: "An explanation of what React Native is.",
     tags: ["react", "native"],
-    views: 200,
-    likes: 60,
+    likes: 200,
+    dislikes: 2,
   },
 ]);
 
