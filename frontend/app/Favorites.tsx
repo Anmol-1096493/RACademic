@@ -94,19 +94,22 @@ export default function FavoritesScreen() {
       return (
     <View style={styles.container}>
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
-    <TextInput
-      style={styles.searchBar}
-      placeholder="Zoek op titel, beschrijving of tags..."
-      value={searchQuery}
-      onChangeText={setSearchQuery}
-    />
 
-    <TouchableOpacity
-      style={styles.dropdownButton}
-      onPress={() => setShowDropdown(prev => !prev)}
-    >
-      <Ionicons name="filter" size={20} color="#333" />
-    </TouchableOpacity>
+    <View style={styles.searchRow}>
+        <TextInput
+          style={styles.searchBar}
+          placeholder="Zoek op titel, beschrijving of tags..."
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+        />
+
+        <TouchableOpacity
+          style={styles.dropdownButton}
+          onPress={() => setShowDropdown(prev => !prev)}
+        >
+          <Ionicons name="filter" size={20} color="#333" />
+        </TouchableOpacity>
+    </View>
 
     {showDropdown && (
     <View style={styles.dropdown}>
