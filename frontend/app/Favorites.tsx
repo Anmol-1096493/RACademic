@@ -3,9 +3,21 @@ import { View, Text, ScrollView, StyleSheet,TouchableOpacity } from "react-nativ
 import { Ionicons } from "@expo/vector-icons";
 
 
-export default function FavoritesScreen() {
 
-    const [favorites, setFavorites] = useState ([
+interface FavoriteItem {
+  id: string;
+  user: string;
+  time: string;
+  title: string;
+  description: string;
+  tags: string[];
+  likes: number;
+  dislikes: number;
+  userReaction: "like" | "dislike" | null;
+}
+
+export default function FavoritesScreen() {
+    const [favorites, setFavorites] = useState<FavoriteItem[]> ([
   {
     id: "1",
     user: "Jan Test",
