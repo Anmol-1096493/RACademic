@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 export default function FavoritesScreen() {
 
-    const favorites = [
+    const [favorites, setFavorites] = useState = ([
   {
     id: "1",
     user: "Jan Test",
@@ -26,7 +26,7 @@ export default function FavoritesScreen() {
     views: 200,
     likes: 60,
   },
-];
+]);
 
       return (
     <View style={styles.container}>
