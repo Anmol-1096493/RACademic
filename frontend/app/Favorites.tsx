@@ -19,6 +19,9 @@ interface FavoriteItem {
 export default function FavoritesScreen() {
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
+    const allTags = Array.from(
+      new Set(favorites.flatMap(item => item.tags))
+    );
     const [favorites, setFavorites] = useState<FavoriteItem[]> ([
   {
     id: "1",
