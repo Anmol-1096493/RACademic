@@ -113,18 +113,30 @@ export default function FavoritesScreen() {
 
     {showDropdown && (
     <View style={styles.dropdown}>
+
+       <ScrollView style={{ maxHeight: 150 }}>
       {allTags.map(tag => (
         <TouchableOpacity
           key={tag}
-          style={styles.dropdownItem}
+          style={[
+            styles.dropdownItem,
+            selectedTags.includes(tag) && { backgroundColor: "#ddd", borderRadius: 6 },
+          ]}
           onPress={() => {
-            setSelectedTag(tag === selectedTag ? null : tag);
-            setShowDropdown(false);
+            if (selectedTags.includes(tag)) {
+              setSelectedTags(selectedTags.filter(t => t !== tag));
+            } else {
+              setSelectedTags([...selectedTags, tag]);
+            }
           }}
         >
-          <Text style={styles.dropdownItemText}>{tag}</Text>
+          <Text style={styles.dropdownItemText}>
+            {selectedTags.includes(tag) ? "✓ " : ""}
+            {tag}
+          </Text>
         </TouchableOpacity>
       ))}
+    </ScrollView>
   </View>
 )}
 
