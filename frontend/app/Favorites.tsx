@@ -70,10 +70,11 @@ export default function FavoritesScreen() {
 
           <View style={styles.footer}>
             <View style={styles.stats}>
-              <Ionicons name="eye-outline" size={16} />
-              <Text style={styles.statText}>{item.views}</Text>
-              <Ionicons name="heart-outline" size={16} style={{ marginLeft: 10 }} />
-              <Text style={styles.statText}>{item.likes}</Text>
+              <TouchableOpacity onPress={() => increasedLike(item.id)} style={styles.iconButton}>
+                <Ionicons name="thumbs-up-outline" size={20} color="green" />
+                <Text style={styles.statText}>{item.likes}</Text>
+              </TouchableOpacity>
+
             </View>
             <TouchableOpacity>
               <Ionicons name="heart" size={20} color="crimson" />
