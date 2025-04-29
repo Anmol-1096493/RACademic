@@ -6,6 +6,7 @@ export default function RootLayout() {
             <Stack.Screen name="index" options={{title: "Home"}}/>
             <Stack.Screen name="Register" options={{title: "Aanmelden"}}/>
             <Stack.Screen name="Favorites" options={{title: "Favorieten"}}/>
+            <Stack.Screen name="SourcesScreen" options={{title: "Bronnenoverzicht"}}/>
         </Stack>
     );
 }
