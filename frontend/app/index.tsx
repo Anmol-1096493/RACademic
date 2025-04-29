@@ -91,7 +91,13 @@ export default function HomeScreen() {
                 </View>
                 <Link href="/Favorites" style={{color: "blue", fontSize: 18}}>
                     Go to Favorites
-                </Link> {/* Tijdelijk voor Artur om zijn pagina te zien, later weghalen als pagina compleet is*/}
+                </Link>{/* Tijdelijk voor Artur om zijn pagina te zien, later weghalen als pagina compleet is*/}
+
+                <Link href="/SourcesScreen" asChild>
+                    <TouchableOpacity>
+                        <Text>Ga naar bronnen</Text>
+                    </TouchableOpacity>
+                </Link> {/* Tijdelijk voor Anmol om zijn pagina te zien, later weghalen als pagina compleet is*/}
 
                 <BasicButton
                     text="Log in"
