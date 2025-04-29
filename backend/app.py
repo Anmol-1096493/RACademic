@@ -1,15 +1,53 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, Blueprint
 from backend.databases.db import init_db, db
 from models.gebruiker import Gebruiker
 import os
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash
+from backend.databases.db import db
+from models.bron import Bron
+from datetime import datetime
 
-load_dotenv()
+sources_bp = Blueprint('sources', __name__)
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
+load_dotenv()
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
+
+@sources_bp.route('/sources', methods=['GET'])
+def get_sources():
+    bronnen = Bron.query.all()
+    result = []
+    for b in bronnen:
+        result.append({
+            "id": b.id,
+            "user": b.gebruiker_displaynaam,
+            "time": b.timestamp.strftime("%H:%M"),
+            "title": b.titel,
+            "description": b.omschrijving,
+            "tags": b.tags.split(","),
+            "likes": b.likes,
+            "dislikes": b.dislikes,
+            "userReaction": None  # Later kun je dit koppelen aan login
+        })
+    return jsonify(result), 200
+
+@sources_bp.route('/sources', methods=['POST'])
+def add_source():
+    data = request.get_json()
+    bron = Bron(
+        gebruiker_displaynaam=data.get('user'),
+        titel=data.get('title'),
+        omschrijving=data.get('description'),
+        tags=",".join(data.get('tags', [])),
+        likes=0,
+        dislikes=0,
+        timestamp=datetime.utcnow()
+    )
+    db.session.add(bron)
+    db.session.commit()
+    return jsonify({"message": "Bron succesvol toegevoegd"}), 201
 
 @app.route('/register', methods=['POST'])
 def create_user():
