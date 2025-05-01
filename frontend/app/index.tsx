@@ -40,7 +40,7 @@ export default function HomeScreen() {
                         end={{ x: 1, y: 1 }}
                         style={styles.container}
             >
-                {/*<Image source={require("../Racademic/assets/images/react-logo.png")} style={styles.logo}/> */}
+                <Image source={require("../assets/images/logo.png")} style={styles.logo} />
                 <Text style={styles.title}>Get started now</Text>
                 <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
             </LinearGradient>
@@ -124,10 +124,10 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     logo: {
-        color: "white",
-        fontSize: 20,
-        fontWeight: "bold",
-        textAlign: "center",
+        width: 150,
+        height: 150,
+        resizeMode: 'contain',
+        alignSelf: 'center',
         marginBottom: 20,
     },
     title: {
