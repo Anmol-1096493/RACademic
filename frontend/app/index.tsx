@@ -34,8 +34,6 @@ export default function HomeScreen() {
         <KeyboardAvoidingView style={styles.container}
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
-
-
             <LinearGradient
                         colors={["#B41E4B", "#D3104C", "#F53C46"]}
                         start={{ x: 0, y: 0 }}
@@ -136,6 +134,8 @@ const styles = StyleSheet.create({
         fontSize: 28,
         fontWeight: "bold",
         color: "white",
+        textAlign: "center",
+        marginTop: 100,
     },
     subtitle: {
         color: "white",
