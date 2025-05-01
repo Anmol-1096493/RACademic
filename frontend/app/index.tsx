@@ -8,6 +8,7 @@ import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
 import {Image} from "react-native";
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -30,6 +31,12 @@ export default function HomeScreen() {
     };
 
     return (
+        <LinearGradient
+                        colors={["#B41E4B", "#D3104C", "#F53C46"]}
+                        start={{ x: 100, y: 100 }}
+                        end={{ x: 100, y: 100 }}
+                        style={styles.container}
+        >
         <KeyboardAvoidingView style={styles.container}
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
@@ -105,6 +112,7 @@ export default function HomeScreen() {
                 />
             </View>
         </KeyboardAvoidingView>
+        </LinearGradient>
     );
 }
 
