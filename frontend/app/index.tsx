@@ -31,21 +31,21 @@ export default function HomeScreen() {
     };
 
     return (
-        <LinearGradient
-                        colors={["#B41E4B", "#D3104C", "#F53C46"]}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.container}
-        >
         <KeyboardAvoidingView style={styles.container}
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
 
-            <View style={styles.topSection}>
+
+            <LinearGradient
+                        colors={["#B41E4B", "#D3104C", "#F53C46"]}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                        style={styles.container}
+            >
                 {/*<Image source={require("../Racademic/assets/images/react-logo.png")} style={styles.logo}/> */}
                 <Text style={styles.title}>Get started now</Text>
                 <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
-            </View>
+            </LinearGradient>
 
             <View style={styles.form}>
                 <View style={styles.toggleButtons}>
@@ -112,7 +112,6 @@ export default function HomeScreen() {
                 />
             </View>
         </KeyboardAvoidingView>
-        </LinearGradient>
     );
 }
 
