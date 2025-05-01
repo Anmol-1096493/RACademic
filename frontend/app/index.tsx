@@ -38,7 +38,7 @@ export default function HomeScreen() {
                         colors={["#B41E4B", "#D3104C", "#F53C46"]}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
-                        style={styles.container}
+                        style={styles.topSection}
             >
                 <Image source={require("../assets/images/logo.png")} style={styles.logo} />
                 <Text style={styles.title}>Get started now</Text>
@@ -119,9 +119,10 @@ const styles = StyleSheet.create({
         backgroundColor: "#F7EEDF",
     },
     topSection: {
-        paddingTop: 40,
-        paddingBottom: 40,
+        paddingTop: 5,
+        paddingBottom: 5,
         alignItems: "center",
+        justifyContent: "center",
     },
     logo: {
         width: 150,
@@ -144,7 +145,9 @@ const styles = StyleSheet.create({
         marginBottom: 50,
     },
     form: {
+        flex: 1,
         padding: 20,
+        backgroundColor: "#F7EEDF",
     },
     toggleButtons: {
         flexDirection: "row",
