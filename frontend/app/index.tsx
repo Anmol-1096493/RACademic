@@ -37,7 +37,7 @@ export default function HomeScreen() {
             <LinearGradient
                         colors={["#B41E4B", "#D3104C", "#F53C46"]}
                         start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
+                        end={{ x: 0, y: 1 }}
                         style={styles.topSection}
             >
                 <Image source={require("../assets/images/logo.png")} style={styles.logo} />
