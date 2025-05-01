@@ -119,13 +119,13 @@ const styles = StyleSheet.create({
         backgroundColor: "#F7EEDF",
     },
     topSection: {
-        paddingTop: 100,
+        paddingTop: 40,
         paddingBottom: 40,
         alignItems: "center",
     },
     logo: {
-        width: 300,
-        height: 300,
+        width: 150,
+        height: 150,
         resizeMode: 'contain',
         alignSelf: 'center',
         marginBottom: 20,
@@ -135,12 +135,13 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         color: "white",
         textAlign: "center",
-        marginTop: 100,
+        marginBottom: 60,
     },
     subtitle: {
         color: "white",
         marginTop: 10,
         textAlign: "center",
+        marginBottom: 50,
     },
     form: {
         padding: 20,
