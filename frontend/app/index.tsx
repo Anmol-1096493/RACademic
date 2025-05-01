@@ -33,8 +33,8 @@ export default function HomeScreen() {
     return (
         <LinearGradient
                         colors={["#B41E4B", "#D3104C", "#F53C46"]}
-                        start={{ x: 100, y: 100 }}
-                        end={{ x: 100, y: 100 }}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
                         style={styles.container}
         >
         <KeyboardAvoidingView style={styles.container}
@@ -122,7 +122,6 @@ const styles = StyleSheet.create({
         backgroundColor: "#F7EEDF",
     },
     topSection: {
-        backgroundColor: "#B61B4A",
         paddingTop: 100,
         paddingBottom: 40,
         alignItems: "center",
