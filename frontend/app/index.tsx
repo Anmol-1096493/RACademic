@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
         height: 300,
         resizeMode: 'contain',
         alignSelf: 'center',
-        marginTop: 1,
+        marginTop: -50,
     },
     title: {
         fontSize: 28,
