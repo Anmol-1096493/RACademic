@@ -31,7 +31,7 @@ export default function HomeScreen() {
     };
 
     return (
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+
         <KeyboardAvoidingView style={styles.container}
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
@@ -116,7 +116,7 @@ export default function HomeScreen() {
             </View>
             </ScrollView>
         </KeyboardAvoidingView>
-        </TouchableWithoutFeedback>
+
     );
 }
 
