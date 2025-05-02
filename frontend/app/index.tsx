@@ -35,6 +35,10 @@ export default function HomeScreen() {
         <KeyboardAvoidingView style={styles.container}
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
+            <ScrollView
+                contentContainerStyle={{ flexGrow: 1}}
+                keyboardShouldPersistTaps="handled"
+            >
             <LinearGradient
                         colors={["#B41E4B", "#D3104C", "#F53C46"]}
                         start={{ x: 0, y: 0 }}
@@ -110,6 +114,7 @@ export default function HomeScreen() {
                     onPress={handleLogin}
                 />
             </View>
+            </ScrollView>
         </KeyboardAvoidingView>
         </TouchableWithoutFeedback>
     );
