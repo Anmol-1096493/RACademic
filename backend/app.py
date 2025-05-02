@@ -3,7 +3,7 @@ from backend.databases.db import init_db, db
 from models.gebruiker import Gebruiker
 import os
 from dotenv import load_dotenv
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from backend.databases.db import db
 from models.bron import Bron
 from datetime import datetime
@@ -63,6 +63,24 @@ def create_user():
     return jsonify({
         "message": "Gebruiker toegevoegd"
     }), 201
+
+@app.route('/login', methods=['POST'])
+def login_user():
+    data = request.get_json()
+    email = data.get('email'),
+    wachtwoord = data.get('wachtwoord')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
+        return jsonify({"message": "Wachtwoord is onjuist."}), 404
+    return jsonify({
+        "message": "Succesvol ingelogd",
+        "user": {
+            "email": gebruiker.email,
+            "displaynaam": gebruiker.displaynaam,
+        }
+    }), 200
 
 if __name__ == '__main__':
     app.run(debug=True)
