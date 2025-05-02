@@ -87,9 +87,9 @@ export default function HomeScreen() {
                         onPress={() => setRememberMe(!rememberMe)}
                     >
                         {rememberMe ? (
-                            <Feather name="check-square" size={24} color="black"/>
+                            <Feather name="check-square" size={17} color="black"/>
                         ) : (
-                            <Feather name="square" size={24} color="black"/>
+                            <Feather name="square" size={17} color="black"/>
                         )}
                         <Text style={styles.checkboxLabel}>Onthoud mij</Text>
                     </TouchableOpacity>
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     },
     checkboxLabel: {
         marginLeft: 8,
-        fontSize: 16,
+        fontSize: 15,
     },
     forgot: {
         color: "#333",
