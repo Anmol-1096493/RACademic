@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
+import GradientHeart from '../components/GradientHeart';
 
 interface Resource {
   id: string;
@@ -13,6 +14,7 @@ interface Resource {
   likes: number;
   dislikes: number;
   userReaction: "like" | "dislike" | null;
+  isFavorite: boolean;
 }
 
 export default function SourcesScreen() {
@@ -27,6 +29,7 @@ export default function SourcesScreen() {
       likes: 120,
       dislikes: 3,
       userReaction: null,
+      isFavorite: false,
     },
     {
       id: "2",
@@ -38,6 +41,7 @@ export default function SourcesScreen() {
       likes: 98,
       dislikes: 1,
       userReaction: null,
+      isFavorite: false,
     },
   ]);
 
@@ -64,6 +68,14 @@ export default function SourcesScreen() {
     );
   };
 
+  const toggleFavorite = (id: string) => {
+    setResources((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
+      )
+    );
+  };
+
   const filtered = resources.filter(r =>
     (r.title + r.description + r.tags.join(" "))
       .toLowerCase()
@@ -86,24 +98,6 @@ export default function SourcesScreen() {
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
-        <ScrollView horizontal style={styles.tagScroll}>
-          {allTags.map(tag => (
-            <TouchableOpacity
-              key={tag}
-              onPress={() =>
-                setSelectedTags(selectedTags.includes(tag)
-                  ? selectedTags.filter(t => t !== tag)
-                  : [...selectedTags, tag])
-              }
-              style={[
-                styles.tagButton,
-                selectedTags.includes(tag) && styles.tagSelected,
-              ]}
-            >
-              <Text style={styles.tagText}>{tag}</Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
       </View>
 
       <ScrollView>
@@ -133,8 +127,13 @@ export default function SourcesScreen() {
                   <Text>{item.dislikes}</Text>
                 </TouchableOpacity>
               </View>
-              <TouchableOpacity>
-                <Ionicons name="heart-outline" size={20} color="crimson" />
+
+              <TouchableOpacity onPress={() => toggleFavorite(item.id)}>
+                {item.isFavorite ? (
+                  <GradientHeart size={24} animate={true} />
+                ) : (
+                  <Ionicons name="heart-outline" size={24} color="crimson" />
+                )}
               </TouchableOpacity>
             </View>
           </View>
