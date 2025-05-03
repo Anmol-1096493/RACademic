@@ -42,17 +42,11 @@ export default function HomeScreen() {
                 contentContainerStyle={{flexGrow: 1}}
                 keyboardShouldPersistTaps="handled"
             >
-                <LinearGradient
-                    colors={["#B41E4B", "#D3104C", "#F53C46"]}
-                    start={{x: 0, y: 0}}
-                    end={{x: 0, y: 1}}
-                    style={styles.topSection}
-                >
-                    <Image source={require("../assets/images/logo.png")} resizeMode="contain" style={styles.logo}/>
+                <View style={styles.topSection}>
+                    <Image source={require("../assets/images/logo.png")} resizeMode="contain" style={styles.logo} />
                     <Text style={styles.title}>Get started now</Text>
                     <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
-                </LinearGradient>
-
+                </View>
                 <View style={styles.toggleButtons}>
                     <TouchableOpacity
                         style={activeTab === "login" ? styles.activeTab : styles.inactiveTab}
@@ -140,6 +134,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         paddingHorizontal: 20,
+        backgroundColor: "#D3104C",
     },
     logo: {
         width: 200,
