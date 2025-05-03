@@ -8,7 +8,8 @@ import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
 import {Image} from "react-native";
-import { LinearGradient } from 'expo-linear-gradient';
+import {LinearGradient} from 'expo-linear-gradient';
+import Register from '../app/Register';
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -16,6 +17,7 @@ export default function HomeScreen() {
     const [rememberMe, setRememberMe] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
+    const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
     const handleLogin = () => {
         if (!validateEmail(email)) {
             Alert.alert("Ongeldig e-mailadres", "Gebruik een e-mailadres dat eindigt op @hr.nl");
@@ -36,84 +38,89 @@ export default function HomeScreen() {
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
             <ScrollView
-                contentContainerStyle={{ flexGrow: 1}}
+                contentContainerStyle={{flexGrow: 1}}
                 keyboardShouldPersistTaps="handled"
             >
-            <LinearGradient
-                        colors={["#B41E4B", "#D3104C", "#F53C46"]}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 0, y: 1 }}
-                        style={styles.topSection}
-            >
-                <Image source={require("../assets/images/logo.png")} style={styles.logo} />
-                <Text style={styles.title}>Get started now</Text>
-                <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
-            </LinearGradient>
+                <LinearGradient
+                    colors={["#B41E4B", "#D3104C", "#F53C46"]}
+                    start={{x: 0, y: 0}}
+                    end={{x: 0, y: 1}}
+                    style={styles.topSection}
+                >
+                    <Image source={require("../assets/images/logo.png")} resizeMode="contain" style={styles.logo}/>
+                    <Text style={styles.title}>Get started now</Text>
+                    <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
+                </LinearGradient>
 
-            <View style={styles.form}>
                 <View style={styles.toggleButtons}>
-                    <TouchableOpacity style={styles.activeTab}>
+                    <TouchableOpacity
+                        style={activeTab === "login" ? styles.activeTab : styles.inactiveTab}
+                        onPress={() => setActiveTab("login")}
+                    >
                         <Text style={styles.tabText}>Log in</Text>
                     </TouchableOpacity>
-                    <Link href="/Register" asChild>
-                        <TouchableOpacity style={styles.inactiveTab}>
-                            <Text style={styles.tabText}>Aanmelden</Text>
-                        </TouchableOpacity>
-                    </Link>
-                </View>
 
-                <Text style={styles.label}>Email</Text>
-                <TextInput
-                    value={email}
-                    onChangeText={setEmail}
-                    placeholder="Email"
-                    style={styles.input}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                />
-
-
-                <Text style={styles.label}>Wachtwoord</Text>
-                <TextInput
-                    value={password}
-                    onChangeText={setPassword}
-                    placeholder="Wachtwoord"
-                    style={styles.input}
-                    secureTextEntry={!showPassword}
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                />
-
-
-                <View style={styles.optionsRow}>
                     <TouchableOpacity
-                        style={styles.checkboxContainer}
-                        onPress={() => setRememberMe(!rememberMe)}
+                        style={activeTab === "register" ? styles.activeTab : styles.inactiveTab}
+                        onPress={() => setActiveTab("register")}
                     >
-                        {rememberMe ? (
-                            <Feather name="check-square" size={17} color="black"/>
-                        ) : (
-                            <Feather name="square" size={17} color="black"/>
-                        )}
-                        <Text style={styles.checkboxLabel}>Onthoud mij</Text>
+                        <Text style={styles.tabText}>Aanmelden</Text>
                     </TouchableOpacity>
                 </View>
-                <Link href="/Favorites" style={{color: "blue", fontSize: 18}}>
-                    Go to Favorites
-                </Link>{/* Tijdelijk voor Artur om zijn pagina te zien, later weghalen als pagina compleet is*/}
+                {activeTab === "login" ? (
+                    <View style={styles.form}>
+                        <Text style={styles.label}>Email</Text>
+                        <TextInput
+                            value={email}
+                            onChangeText={setEmail}
+                            placeholder="Email"
+                            style={styles.input}
+                            keyboardType="email-address"
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                        />
+                        <Text style={styles.label}>Wachtwoord</Text>
+                        <TextInput
+                            value={password}
+                            onChangeText={setPassword}
+                            placeholder="Wachtwoord"
+                            style={styles.input}
+                            secureTextEntry={!showPassword}
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                        />
+                        <View style={styles.optionsRow}>
+                            <TouchableOpacity
+                                style={styles.checkboxContainer}
+                                onPress={() => setRememberMe(!rememberMe)}
+                            >
+                                {rememberMe ? (
+                                    <Feather name="check-square" size={17} color="black"/>
+                                ) : (
+                                    <Feather name="square" size={17} color="black"/>
+                                )}
+                                <Text style={styles.checkboxLabel}>Onthoud mij</Text>
+                            </TouchableOpacity>
+                        </View>
 
-                <Link href="/SourcesScreen" asChild>
-                    <TouchableOpacity>
-                        <Text>Ga naar bronnen</Text>
-                    </TouchableOpacity>
-                </Link> {/* Tijdelijk voor Anmol om zijn pagina te zien, later weghalen als pagina compleet is*/}
-
-                <BasicButton
-                    text="Log in"
-                    onPress={handleLogin}
-                />
-            </View>
+                        <Link href="/Favorites" asChild>
+                            <TouchableOpacity>
+                                <Text style={{color: "blue", fontSize: 18}}>Go to Favorites</Text>
+                            </TouchableOpacity>
+                        </Link>
+                        <Link href="/SourcesScreen" asChild>
+                            <TouchableOpacity>
+                                <Text>Ga naar bronnen</Text>
+                            </TouchableOpacity>
+                        </Link>
+                        <BasicButton
+                            text="Log in"
+                            onPress={handleLogin}
+                        />
+                    </View>
+                ) : (
+                    <Register/>
+                )}
             </ScrollView>
         </KeyboardAvoidingView>
 
@@ -134,7 +141,6 @@ const styles = StyleSheet.create({
     logo: {
         width: 200,
         height: 200,
-        resizeMode: 'contain',
         alignSelf: 'center',
         marginBottom: 0,
         marginTop: 25,
