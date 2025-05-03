@@ -15,6 +15,7 @@ export default function HomeScreen() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [rememberMe, setRememberMe] = useState(false);
+    const placeholderColor = "#888";
     const [showPassword, setShowPassword] = useState(false);
     const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
     const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
@@ -69,11 +70,12 @@ export default function HomeScreen() {
                 </View>
                 {activeTab === "login" ? (
                     <View style={styles.form}>
-                        <Text style={styles.label}>Email</Text>
+                        <Text style={styles.label}>E-mailadres</Text>
                         <TextInput
                             value={email}
                             onChangeText={setEmail}
-                            placeholder="Email"
+                            placeholder="E-mailadres"
+                            placeholderTextColor={placeholderColor}
                             style={styles.input}
                             keyboardType="email-address"
                             autoCapitalize="none"
@@ -84,6 +86,7 @@ export default function HomeScreen() {
                             value={password}
                             onChangeText={setPassword}
                             placeholder="Wachtwoord"
+                            placeholderTextColor={placeholderColor}
                             style={styles.input}
                             secureTextEntry={!showPassword}
                             autoCapitalize="none"
