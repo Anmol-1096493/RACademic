@@ -17,6 +17,9 @@ export default function HomeScreen() {
     const [rememberMe, setRememberMe] = useState(false);
     const placeholderColor = "#888";
     const [showPassword, setShowPassword] = useState(false);
+    const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+    };
     const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
     const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
     const handleLogin = () => {
@@ -76,16 +79,30 @@ export default function HomeScreen() {
                             autoCorrect={false}
                         />
                         <Text style={styles.label}>Wachtwoord</Text>
+                        <View style={styles.passwordContainer}>
                         <TextInput
                             value={password}
                             onChangeText={setPassword}
                             placeholder="Wachtwoord"
                             placeholderTextColor={placeholderColor}
-                            style={styles.input}
+                            style={styles.passwordInput}
                             secureTextEntry={!showPassword}
                             autoCapitalize="none"
                             autoCorrect={false}
                         />
+                        <TouchableOpacity
+                            onPress={toggleShowPassword}
+                            style={styles.eyeIcon}
+                            accessibilityRole="button"
+                            accessibilityLabel={showPassword ? "Verberg wachtwoord" : "Toon wachtwoord"}
+                        >
+                        <Feather
+                            name={showPassword ? "eye" : "eye-off"}
+                            size={20}
+                            color="#888"
+                        />
+                        </TouchableOpacity>
+                    </View>
                         <View style={styles.optionsRow}>
                             <TouchableOpacity
                                 style={styles.checkboxContainer}
@@ -192,6 +209,21 @@ const styles = StyleSheet.create({
         marginTop: 10,
         marginBottom: 5,
         color: "#333",
+    },
+    passwordContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: 'white',
+        borderRadius: 10,
+        marginBottom: 10,
+    },
+    passwordInput: {
+        flex: 1,
+        padding: 10,
+        fontSize: 16,
+    },
+    eyeIcon: {
+        padding: 10,
     },
     input: {
         backgroundColor: "white",
