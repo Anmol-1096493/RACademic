@@ -9,7 +9,7 @@ services:
       - "5433:5432"
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 8889
+      POSTGRES_PASSWORD: Anmol 2004
       POSTGRES_DB: WP4
     volumes:
       - pgdata:/var/lib/postgresql/data

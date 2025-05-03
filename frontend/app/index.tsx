@@ -4,10 +4,11 @@ import {
     Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
     Alert, Platform, Keyboard, Linking
 } from "react-native";
-import BasicButton from "@/components/Button";
+import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
 import {Image} from "react-native";
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -30,15 +31,24 @@ export default function HomeScreen() {
     };
 
     return (
+
         <KeyboardAvoidingView style={styles.container}
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
-
-            <View style={styles.topSection}>
-                {/*<Image source={require("../Racademic/assets/images/react-logo.png")} style={styles.logo}/> */}
+            <ScrollView
+                contentContainerStyle={{ flexGrow: 1}}
+                keyboardShouldPersistTaps="handled"
+            >
+            <LinearGradient
+                        colors={["#B41E4B", "#D3104C", "#F53C46"]}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 0, y: 1 }}
+                        style={styles.topSection}
+            >
+                <Image source={require("../assets/images/logo.png")} style={styles.logo} />
                 <Text style={styles.title}>Get started now</Text>
                 <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
-            </View>
+            </LinearGradient>
 
             <View style={styles.form}>
                 <View style={styles.toggleButtons}>
@@ -82,23 +92,31 @@ export default function HomeScreen() {
                         onPress={() => setRememberMe(!rememberMe)}
                     >
                         {rememberMe ? (
-                            <Feather name="check-square" size={24} color="black"/>
+                            <Feather name="check-square" size={17} color="black"/>
                         ) : (
-                            <Feather name="square" size={24} color="black"/>
+                            <Feather name="square" size={17} color="black"/>
                         )}
                         <Text style={styles.checkboxLabel}>Onthoud mij</Text>
                     </TouchableOpacity>
                 </View>
                 <Link href="/Favorites" style={{color: "blue", fontSize: 18}}>
                     Go to Favorites
-                </Link> {/* Tijdelijk voor Artur om zijn pagina te zien, later weghalen als pagina compleet is*/}
+                </Link>{/* Tijdelijk voor Artur om zijn pagina te zien, later weghalen als pagina compleet is*/}
+
+                <Link href="/SourcesScreen" asChild>
+                    <TouchableOpacity>
+                        <Text>Ga naar bronnen</Text>
+                    </TouchableOpacity>
+                </Link> {/* Tijdelijk voor Anmol om zijn pagina te zien, later weghalen als pagina compleet is*/}
 
                 <BasicButton
                     text="Log in"
                     onPress={handleLogin}
                 />
             </View>
+            </ScrollView>
         </KeyboardAvoidingView>
+
     );
 }
 
@@ -108,34 +126,44 @@ const styles = StyleSheet.create({
         backgroundColor: "#F7EEDF",
     },
     topSection: {
-        backgroundColor: "#B61B4A",
-        paddingTop: 100,
-        paddingBottom: 40,
+        height: '35%',
         alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 20,
     },
     logo: {
-        color: "white",
-        fontSize: 20,
-        fontWeight: "bold",
-        textAlign: "center",
-        marginBottom: 20,
+        width: 200,
+        height: 200,
+        resizeMode: 'contain',
+        alignSelf: 'center',
+        marginBottom: 0,
+        marginTop: 25,
     },
     title: {
         fontSize: 28,
         fontWeight: "bold",
         color: "white",
+        textAlign: "center",
+        marginTop: 0,
+        marginBottom: 5,
     },
     subtitle: {
         color: "white",
         marginTop: 10,
         textAlign: "center",
+        marginBottom: 100,
+        fontSize: 13,
     },
     form: {
-        padding: 20,
+        flex: 1,
+        padding: 25,
+        paddingTop: 30,
+        backgroundColor: "#F7EEDF",
     },
     toggleButtons: {
         flexDirection: "row",
-        marginBottom: 20,
+        marginBottom: 25,
+        height: 50,
         backgroundColor: "#F0EDE4",
         borderRadius: 10,
         overflow: "hidden",
@@ -143,7 +171,8 @@ const styles = StyleSheet.create({
     activeTab: {
         backgroundColor: "white",
         flex: 1,
-        padding: 10,
+        padding: 12,
+        justifyContent: 'center',
         alignItems: "center",
     },
     inactiveTab: {
@@ -178,7 +207,7 @@ const styles = StyleSheet.create({
     },
     checkboxLabel: {
         marginLeft: 8,
-        fontSize: 16,
+        fontSize: 15,
     },
     forgot: {
         color: "#333",
