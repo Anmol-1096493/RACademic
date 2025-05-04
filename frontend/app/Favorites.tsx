@@ -30,7 +30,7 @@ export default function FavoritesScreen() {
     likes: 150,
     dislikes: 5,
     userReaction: null,
-    isFavorite: false,
+    isFavorite: true,
   },
   {
     id: "2",
@@ -42,7 +42,7 @@ export default function FavoritesScreen() {
     likes: 200,
     dislikes: 2,
     userReaction: null,
-    isFavorite: false,
+    isFavorite: true,
   },
 ]);
 
@@ -50,7 +50,7 @@ export default function FavoritesScreen() {
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [showDropdown, setShowDropdown] = useState(false);
     const allTags = Array.from(new Set(favorites.flatMap(item => item.tags)));
-
+    const [showConfirm, setShowConfirm] = useState(false);
 
 
 
