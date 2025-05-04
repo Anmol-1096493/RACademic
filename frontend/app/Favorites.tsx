@@ -93,7 +93,13 @@ export default function FavoritesScreen() {
     };
 
       return (
-    <View style={styles.container}>
+    <LinearGradient
+      colors={["#B41E4B", "#D3104C", "#F53C46"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={styles.container}>
+
+
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
 
     <View style={styles.searchRow}>
@@ -202,7 +208,7 @@ export default function FavoritesScreen() {
         ))}
         </ScrollView>
 
-    </View>
+    </LinearGradient>
 
     );
 
