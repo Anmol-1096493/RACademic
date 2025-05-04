@@ -102,6 +102,32 @@ export default function FavoritesScreen() {
       end={{ x: 0, y: 1 }}
       style={styles.container}>
 
+      {showConfirm && (
+        <View style={styles.popupOverlay}>
+            <View style={styles.popup}>
+                <Text style={styles.popupText}>
+                  Weet je zeker dat je dit wilt verwijderen?
+                </Text>
+                <View style={styles.popupButtons}>
+                  <TouchableOpacity
+                    style={[styles.popupButton, { backgroundColor: "#d3104c" }]}
+                    onPress={confirmRemoveFavorite}
+                  >
+                    <Text style={styles.popupButtonText}>Ja</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.popupButton, { backgroundColor: "#ccc" }]}
+                    onPress={() => {
+                      setShowConfirm(false);
+                      setSelectedItemId(null);
+                    }}
+                  >
+                    <Text style={styles.popupButtonText}>Nee</Text>
+                  </TouchableOpacity>
+              </View>
+          </View>
+        </View>
+      )}
 
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
 
