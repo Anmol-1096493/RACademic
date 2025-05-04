@@ -92,6 +92,16 @@ export default function FavoritesScreen() {
       );
     };
 
+
+    const toggleFavorite = (id: string) => {
+      setFavorites(prev =>
+        prev.map(item =>
+          item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
+    )
+  );
+};
+
+
       return (
     <LinearGradient
       colors={["#B41E4B", "#D3104C", "#F53C46"]}
@@ -199,9 +209,13 @@ export default function FavoritesScreen() {
               </TouchableOpacity>
 
             </View>
-            <TouchableOpacity>
-              <Ionicons name="heart" size={20} color="crimson" />
-            </TouchableOpacity>
+                <TouchableOpacity>
+                  {item.userReaction === "like" ? (
+                    <GradientHeart size={24} animate={true} />
+                  ) : (
+                    <Ionicons name="heart-outline" size={24} color="crimson" />
+                  )}
+                </TouchableOpacity>
           </View>
 
         </View>
