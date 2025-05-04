@@ -110,13 +110,13 @@ export default function FavoritesScreen() {
                 </Text>
                 <View style={styles.popupButtons}>
                   <TouchableOpacity
-                    style={[styles.popupButton, { backgroundColor: "#d3104c" }]}
+                    style={[styles.popupButton, { backgroundColor: "#ccc" }]}
                     onPress={confirmRemoveFavorite}
                   >
                     <Text style={styles.popupButtonText}>Ja</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
-                    style={[styles.popupButton, { backgroundColor: "#ccc" }]}
+                    style={[styles.popupButton, { backgroundColor: "#d3104c" }]}
                     onPress={() => {
                       setShowConfirm(false);
                       setSelectedItemId(null);
