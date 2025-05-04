@@ -220,18 +220,18 @@ export default function FavoritesScreen() {
           </View>
 
           <View style={styles.footer}>
-            <View style={styles.stats}>
-              <TouchableOpacity onPress={() => increasedLike(item.id)} style={styles.iconButton}>
-                <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
-                <Text style={styles.statText}>{item.likes}</Text>
-              </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => increasedDislike(item.id)} style={styles.iconButton}>
-                <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
-                <Text style={styles.statText}>{item.dislikes}</Text>
-              </TouchableOpacity>
+          <View style={styles.stats}>
+            <TouchableOpacity onPress={() => toggleReaction(item.id, "like")} style={styles.iconButton}>
+              <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
+              <Text>{item.likes}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => toggleReaction(item.id, "dislike")} style={styles.iconButton}>
+              <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
+              <Text>{item.dislikes}</Text>
+            </TouchableOpacity>
+          </View>
 
-            </View>
                 <TouchableOpacity>
                   {item.userReaction === "like" ? (
                     <GradientHeart size={24} animate={true} />
