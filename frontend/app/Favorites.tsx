@@ -202,12 +202,13 @@ export default function FavoritesScreen() {
             </TouchableOpacity>
           </View>
 
-                <TouchableOpacity  onPress={() => toggleFavorite(item.id)}>
-                  {item.isFavorite ? (
+                <TouchableOpacity
+                    onPress={() => {
+                      setSelectedItemId(item.id);
+                      setShowConfirm(true);
+                    }}>
+
                     <GradientHeart size={24} animate={true} />
-                  ) : (
-                    <Ionicons name="heart-outline" size={24} color="crimson" />
-                  )}
                 </TouchableOpacity>
           </View>
 
