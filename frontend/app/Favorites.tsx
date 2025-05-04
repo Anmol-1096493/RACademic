@@ -77,7 +77,13 @@ export default function FavoritesScreen() {
     );
   };
 
-
+    const toggleFavorite = (id: string) => {
+      setFavorites(prev =>
+        prev.map(item =>
+          item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
+        )
+      );
+    };
 
 
       return (
