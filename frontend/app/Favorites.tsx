@@ -86,6 +86,14 @@ export default function FavoritesScreen() {
       );
     };
 
+    const confirmRemoveFavorite = () => {
+      if (selectedItemId) {
+        setFavorites(prev => prev.filter(item => item.id !== selectedItemId));
+        setSelectedItemId(null);
+        setShowConfirm(false);
+      }
+    };
+
 
       return (
     <LinearGradient
