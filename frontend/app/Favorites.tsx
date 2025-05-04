@@ -380,5 +380,40 @@ selectedTagText: {
   color: "#333",
 },
 
+popupOverlay: {
+  position: "absolute",
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  backgroundColor: "rgba(0,0,0,0.4)",
+  justifyContent: "center",
+  alignItems: "center",
+  zIndex: 100,
+},
+popup: {
+  backgroundColor: "#fff",
+  padding: 20,
+  borderRadius: 12,
+  width: "80%",
+},
+popupText: {
+  fontSize: 16,
+  textAlign: "center",
+  marginBottom: 20,
+},
+popupButtons: {
+  flexDirection: "row",
+  justifyContent: "space-around",
+},
+popupButton: {
+  paddingVertical: 10,
+  paddingHorizontal: 20,
+  borderRadius: 8,
+},
+popupButtonText: {
+  color: "#fff",
+  fontWeight: "bold",
+},
 
 });
