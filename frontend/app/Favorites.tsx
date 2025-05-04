@@ -93,6 +93,29 @@ export default function FavoritesScreen() {
     };
 
 
+    const toggleReaction = (id: string, type: "like" | "dislike") => {
+    setFavorites(prev =>
+      prev.map(item => {
+        if (item.id !== id) return item;
+
+        if (item.userReaction === type) {
+          return {
+            ...item,
+            [type === "like" ? "likes" : "dislikes"]: item[type === "like" ? "likes" : "dislikes"] - 1,
+            userReaction: null
+          };
+        } else {
+          return {
+            ...item,
+            likes: item.likes + (type === "like" ? 1 : item.userReaction === "like" ? -1 : 0),
+            dislikes: item.dislikes + (type === "dislike" ? 1 : item.userReaction === "dislike" ? -1 : 0),
+            userReaction: type
+          };
+        }
+      })
+    );
+  };
+
     const toggleFavorite = (id: string) => {
       setFavorites(prev =>
         prev.map(item =>
