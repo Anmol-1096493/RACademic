@@ -1,6 +1,8 @@
 import React, {useState} from "react";
 import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from 'expo-linear-gradient';
+
 
 
 interface FavoriteItem {
