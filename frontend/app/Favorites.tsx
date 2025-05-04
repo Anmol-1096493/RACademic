@@ -51,6 +51,7 @@ export default function FavoritesScreen() {
     const [showDropdown, setShowDropdown] = useState(false);
     const allTags = Array.from(new Set(favorites.flatMap(item => item.tags)));
     const [showConfirm, setShowConfirm] = useState(false);
+    const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
 
 
 
