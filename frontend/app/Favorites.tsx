@@ -54,7 +54,6 @@ export default function FavoritesScreen() {
     const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
 
 
-
     const toggleReaction = (id: string, type: "like" | "dislike") => {
     setFavorites(prev =>
       prev.map(item => {
