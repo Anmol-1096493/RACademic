@@ -15,6 +15,7 @@ interface FavoriteItem {
   likes: number;
   dislikes: number;
   userReaction: "like" | "dislike" | null;
+  isFavorite: boolean;
 }
 
 export default function FavoritesScreen() {
@@ -29,6 +30,7 @@ export default function FavoritesScreen() {
     likes: 150,
     dislikes: 5,
     userReaction: null,
+    isFavorite: false,
   },
   {
     id: "2",
@@ -40,6 +42,7 @@ export default function FavoritesScreen() {
     likes: 200,
     dislikes: 2,
     userReaction: null,
+    isFavorite: false,
   },
 ]);
 
@@ -48,49 +51,7 @@ export default function FavoritesScreen() {
     const [showDropdown, setShowDropdown] = useState(false);
     const allTags = Array.from(new Set(favorites.flatMap(item => item.tags)));
 
-    const increasedLike = (id: string) => {
-      setFavorites((prev) =>
-        prev.map((item) => {
-          if (item.id !== id) return item;
 
-          if (item.userReaction === "like") {
-            return {...item, likes: item.likes - 1, userReaction: null};
-          } else if (item.userReaction === "dislike") {
-            return {
-              ...item,
-              likes: item.likes + 1,
-              dislikes: item.dislikes - 1,
-              userReaction: "like",
-            };
-          } else {
-            return {...item, likes: item.likes + 1, userReaction: "like"};
-          }
-
-        })
-      );
-    };
-
-
-    const increasedDislike = (id: string) => {
-      setFavorites((prev) =>
-        prev.map((item) => {
-          if (item.id !== id) return item;
-
-          if (item.userReaction === "dislike") {
-            return { ...item, dislikes: item.dislikes - 1, userReaction: null };
-          } else if (item.userReaction === "like") {
-            return {
-              ...item,
-              dislikes: item.dislikes + 1,
-              likes: item.likes - 1,
-              userReaction: "dislike",
-            };
-          } else {
-            return { ...item, dislikes: item.dislikes + 1, userReaction: "dislike" };
-          }
-        })
-      );
-    };
 
 
     const toggleReaction = (id: string, type: "like" | "dislike") => {
@@ -116,13 +77,7 @@ export default function FavoritesScreen() {
     );
   };
 
-    const toggleFavorite = (id: string) => {
-      setFavorites(prev =>
-        prev.map(item =>
-          item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
-    )
-  );
-};
+
 
 
       return (
