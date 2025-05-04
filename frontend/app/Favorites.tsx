@@ -193,8 +193,8 @@ export default function FavoritesScreen() {
             </TouchableOpacity>
           </View>
 
-                <TouchableOpacity>
-                  {item.userReaction === "like" ? (
+                <TouchableOpacity  onPress={() => toggleFavorite(item.id)}>
+                  {item.isFavorite ? (
                     <GradientHeart size={24} animate={true} />
                   ) : (
                     <Ionicons name="heart-outline" size={24} color="crimson" />
