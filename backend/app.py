@@ -51,7 +51,6 @@ def add_source():
     db.session.commit()
     return jsonify({"message": "Bron succesvol toegevoegd"}), 201
 
-
 @app.route('/register', methods=['POST'])
 def create_user():
     data = request.get_json()
