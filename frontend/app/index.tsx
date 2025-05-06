@@ -103,7 +103,7 @@ export default function HomeScreen() {
                             autoCapitalize="none"
                             autoCorrect={false}
                         />
-                        <Text style={styles.label}>Wachtwoord</Text>
+                        <Text style={styles.wachtwoord}>Wachtwoord</Text>
                         <View style={styles.passwordContainer}>
                         <TextInput
                             value={password}
@@ -234,6 +234,13 @@ const styles = StyleSheet.create({
         marginTop: 10,
         marginBottom: 5,
         color: "#333",
+        fontSize: 16,
+    },
+    wachtwoord: {
+        marginTop: 20,
+        marginBottom: 5,
+        color: "#333",
+        fontSize: 16
     },
     passwordContainer: {
         flexDirection: 'row',
