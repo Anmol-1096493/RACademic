@@ -39,8 +39,13 @@ export default function HomeScreen() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-            }
-        }
+                body: JSON.stringify({
+                    email: email,
+                    wachtwoord: password
+                }),
+                credentials: "include"
+            });
+
         Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
         setEmail("");
         setPassword("");
