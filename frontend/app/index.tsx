@@ -23,7 +23,7 @@ export default function HomeScreen() {
     };
     const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
     const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
-    const handleLogin = () => {
+    const handleLogin = async () => {
         if (!validateEmail(email)) {
             Alert.alert("Ongeldig e-mailadres", "Gebruik een e-mailadres dat eindigt op @hr.nl");
             return;
@@ -46,9 +46,19 @@ export default function HomeScreen() {
                 credentials: "include"
             });
 
-        Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
-        setEmail("");
-        setPassword("");
+            const data = await response.json();
+
+            if (response.ok) {
+            Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
+            setEmail("");
+            setPassword("");
+            } else {
+                Alert.alert("Foutmelding", data.message || "Inloggen mislukt");
+            }
+        } catch (error) {
+            console.error("Login error:", error);
+            Alert.alert("Fout", "Er ging iets mis tijdens het inloggen.");
+        }
     };
 
     return (
