@@ -127,8 +127,7 @@ export default function SourcesScreen() {
                   <Text>{item.dislikes}</Text>
                 </TouchableOpacity>
               </View>
-
-              <TouchableOpacity onPress={() => toggleFavorite(item.id)}>
+              <TouchableOpacity onPress={() => toggleFavorite(item.id)}> {/*VOOR HET TEAM: HARTJES ICOON*/}
                 {item.isFavorite ? (
                   <GradientHeart size={24} animate={true} />
                 ) : (
