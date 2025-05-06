@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
-import GradientHeart from '../components/GradientHeart';
+import GradientHeart from '../components/GradientHeart'; //voor het team: gradient heart!
 
 interface Resource {
   id: string;
@@ -127,8 +127,7 @@ export default function SourcesScreen() {
                   <Text>{item.dislikes}</Text>
                 </TouchableOpacity>
               </View>
-
-              <TouchableOpacity onPress={() => toggleFavorite(item.id)}>
+              <TouchableOpacity onPress={() => toggleFavorite(item.id)}> {/*VOOR HET TEAM: HARTJES ICOON*/}
                 {item.isFavorite ? (
                   <GradientHeart size={24} animate={true} />
                 ) : (
