@@ -40,3 +40,10 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
+/.idea/.gitignore
+/.idea/dataSources.xml
+/.idea/misc.xml
+/.idea/modules.xml
+/.idea/inspectionProfiles/profiles_settings.xml
+/.idea/vcs.xml
+/.idea/wp4-2025-react-1e3-coffee-overflow.iml
