@@ -4,7 +4,6 @@ from models.gebruiker import Gebruiker
 import os
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
-from backend.databases.db import db
 from models.bron import Bron
 from datetime import datetime
 from flask_cors import CORS
@@ -51,7 +50,6 @@ def add_source():
     db.session.add(bron)
     db.session.commit()
     return jsonify({"message": "Bron succesvol toegevoegd"}), 201
-
 
 @app.route('/register', methods=['POST'])
 def create_user():
