@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     },
     checkboxLabel: {
         marginLeft: 8,
-        fontSize: 15,
+        fontSize: 16,
     },
     forgot: {
         color: "#333",
