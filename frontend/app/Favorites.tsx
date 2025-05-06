@@ -1,6 +1,8 @@
 import React, {useState} from "react";
 import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from 'expo-linear-gradient';
+import GradientHeart from '../components/GradientHeart';
 
 
 interface FavoriteItem {
@@ -13,6 +15,7 @@ interface FavoriteItem {
   likes: number;
   dislikes: number;
   userReaction: "like" | "dislike" | null;
+  isFavorite: boolean;
 }
 
 export default function FavoritesScreen() {
@@ -27,6 +30,7 @@ export default function FavoritesScreen() {
     likes: 150,
     dislikes: 5,
     userReaction: null,
+    isFavorite: true,
   },
   {
     id: "2",
@@ -38,6 +42,7 @@ export default function FavoritesScreen() {
     likes: 200,
     dislikes: 2,
     userReaction: null,
+    isFavorite: true,
   },
 ]);
 
@@ -45,53 +50,84 @@ export default function FavoritesScreen() {
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [showDropdown, setShowDropdown] = useState(false);
     const allTags = Array.from(new Set(favorites.flatMap(item => item.tags)));
+    const [showConfirm, setShowConfirm] = useState(false);
+    const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
 
-    const increasedLike = (id: string) => {
-      setFavorites((prev) =>
-        prev.map((item) => {
-          if (item.id !== id) return item;
 
-          if (item.userReaction === "like") {
-            return {...item, likes: item.likes - 1, userReaction: null};
-          } else if (item.userReaction === "dislike") {
-            return {
-              ...item,
-              likes: item.likes + 1,
-              dislikes: item.dislikes - 1,
-              userReaction: "like",
-            };
-          } else {
-            return {...item, likes: item.likes + 1, userReaction: "like"};
-          }
+    const toggleReaction = (id: string, type: "like" | "dislike") => {
+    setFavorites(prev =>
+      prev.map(item => {
+        if (item.id !== id) return item;
 
-        })
+        if (item.userReaction === type) {
+          return {
+            ...item,
+            [type === "like" ? "likes" : "dislikes"]: item[type === "like" ? "likes" : "dislikes"] - 1,
+            userReaction: null
+          };
+        } else {
+          return {
+            ...item,
+            likes: item.likes + (type === "like" ? 1 : item.userReaction === "like" ? -1 : 0),
+            dislikes: item.dislikes + (type === "dislike" ? 1 : item.userReaction === "dislike" ? -1 : 0),
+            userReaction: type
+          };
+        }
+      })
+    );
+  };
+
+    const toggleFavorite = (id: string) => {
+      setFavorites(prev =>
+        prev.map(item =>
+          item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
+        )
       );
     };
 
-
-    const increasedDislike = (id: string) => {
-      setFavorites((prev) =>
-        prev.map((item) => {
-          if (item.id !== id) return item;
-
-          if (item.userReaction === "dislike") {
-            return { ...item, dislikes: item.dislikes - 1, userReaction: null };
-          } else if (item.userReaction === "like") {
-            return {
-              ...item,
-              dislikes: item.dislikes + 1,
-              likes: item.likes - 1,
-              userReaction: "dislike",
-            };
-          } else {
-            return { ...item, dislikes: item.dislikes + 1, userReaction: "dislike" };
-          }
-        })
-      );
+    const confirmRemoveFavorite = () => {
+      if (selectedItemId) {
+        setFavorites(prev => prev.filter(item => item.id !== selectedItemId));
+        setSelectedItemId(null);
+        setShowConfirm(false);
+      }
     };
+
 
       return (
-    <View style={styles.container}>
+    <LinearGradient
+      colors={["#B41E4B", "#D3104C", "#F53C46"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={styles.container}>
+
+      {showConfirm && (
+        <View style={styles.popupOverlay}>
+            <View style={styles.popup}>
+                <Text style={styles.popupText}>
+                  Weet je zeker dat je dit wilt verwijderen?
+                </Text>
+                <View style={styles.popupButtons}>
+                  <TouchableOpacity
+                    style={[styles.popupButton, { backgroundColor: "#28a745" }]}
+                    onPress={confirmRemoveFavorite}
+                  >
+                    <Text style={styles.popupButtonText}>Ja</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.popupButton, { backgroundColor: "#d3104c" }]}
+                    onPress={() => {
+                      setShowConfirm(false);
+                      setSelectedItemId(null);
+                    }}
+                  >
+                    <Text style={styles.popupButtonText}>Nee</Text>
+                  </TouchableOpacity>
+              </View>
+          </View>
+        </View>
+      )}
+
     <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
 
     <View style={styles.searchRow}>
@@ -179,28 +215,33 @@ export default function FavoritesScreen() {
           </View>
 
           <View style={styles.footer}>
-            <View style={styles.stats}>
-              <TouchableOpacity onPress={() => increasedLike(item.id)} style={styles.iconButton}>
-                <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
-                <Text style={styles.statText}>{item.likes}</Text>
-              </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => increasedDislike(item.id)} style={styles.iconButton}>
-                <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
-                <Text style={styles.statText}>{item.dislikes}</Text>
-              </TouchableOpacity>
-
-            </View>
-            <TouchableOpacity>
-              <Ionicons name="heart" size={20} color="crimson" />
+          <View style={styles.stats}>
+            <TouchableOpacity onPress={() => toggleReaction(item.id, "like")} style={styles.iconButton}>
+              <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
+              <Text>{item.likes}</Text>
             </TouchableOpacity>
+            <TouchableOpacity onPress={() => toggleReaction(item.id, "dislike")} style={styles.iconButton}>
+              <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
+              <Text>{item.dislikes}</Text>
+            </TouchableOpacity>
+          </View>
+
+                <TouchableOpacity
+                    onPress={() => {
+                      setSelectedItemId(item.id);
+                      setShowConfirm(true);
+                    }}>
+
+                    <GradientHeart size={24} animate={true} />
+                </TouchableOpacity>
           </View>
 
         </View>
         ))}
         </ScrollView>
 
-    </View>
+    </LinearGradient>
 
     );
 
@@ -338,5 +379,49 @@ selectedTagText: {
   color: "#333",
 },
 
+popupOverlay: {
+  position: "absolute",
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  backgroundColor: "rgba(0,0,0,0.4)",
+  justifyContent: "center",
+  alignItems: "center",
+  zIndex: 100,
+},
+popup: {
+  backgroundColor: "#fff",
+  padding: 20,
+  borderRadius: 12,
+  width: "30%",
+  height: 180,
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+popupText: {
+  fontSize: 22,
+  fontWeight: "semibold",
+  textAlign: "center",
+  marginBottom: 20,
+},
+popupButtons: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  width: '50%',
+  marginTop: 10,
+},
+popupButton: {
+  flex: 0.45,
+  paddingVertical: 10,
+  borderRadius: 5,
+  marginHorizontal: 5,
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+popupButtonText: {
+  color: "#fff",
+  fontWeight: "bold",
+},
 
 });

@@ -7,6 +7,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from backend.databases.db import db
 from models.bron import Bron
 from datetime import datetime
+from flask_cors import CORS
 
 sources_bp = Blueprint('sources', __name__)
 
@@ -14,6 +15,7 @@ app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
+CORS(app, origins=["http://localhost:8081"], supports_credentials=True)
 
 @sources_bp.route('/sources', methods=['GET'])
 def get_sources():
@@ -33,6 +35,7 @@ def get_sources():
         })
     return jsonify(result), 200
 
+
 @sources_bp.route('/sources', methods=['POST'])
 def add_source():
     data = request.get_json()
@@ -49,12 +52,16 @@ def add_source():
     db.session.commit()
     return jsonify({"message": "Bron succesvol toegevoegd"}), 201
 
+
 @app.route('/register', methods=['POST'])
 def create_user():
     data = request.get_json()
+    wachtwoord = data.get('wachtwoord')
+    if not wachtwoord:
+        return jsonify({"message": "Wachtwoord ontbreekt"}), 400
     new_user = Gebruiker(
         email=data.get('email'),
-        wachtwoord_hash=generate_password_hash('wachtwoord_hash'),
+        wachtwoord_hash=generate_password_hash(wachtwoord),
         displaynaam=data.get('displaynaam'),
         is_admin=data.get('is_admin', False)
     )
@@ -64,10 +71,11 @@ def create_user():
         "message": "Gebruiker toegevoegd"
     }), 201
 
+
 @app.route('/login', methods=['POST'])
 def login_user():
     data = request.get_json()
-    email = data.get('email'),
+    email = data.get('email')
     wachtwoord = data.get('wachtwoord')
     gebruiker = Gebruiker.query.filter_by(email=email).first()
     if not gebruiker:
@@ -82,5 +90,6 @@ def login_user():
         }
     }), 200
 
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port=5000)
