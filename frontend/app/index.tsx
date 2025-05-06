@@ -254,6 +254,7 @@ const styles = StyleSheet.create({
         backgroundColor: "white",
         padding: 10,
         borderRadius: 10,
+        fontSize: 16,
     },
     optionsRow: {
         flexDirection: "row",
