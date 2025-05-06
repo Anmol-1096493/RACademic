@@ -10,6 +10,7 @@ import React, {useState} from "react";
 import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
 import Register from '../app/Register';
+import {BASE_URL} from "@/src/constants";
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -30,6 +31,15 @@ export default function HomeScreen() {
         if (!password) {
             Alert.alert("Wachtwoord vereist", "Voer je wachtwoord in.");
             return;
+        }
+        //  backend ophalen
+        try {
+            const response = await fetch (`${BASE_URL}/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+            }
         }
         Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
         setEmail("");
