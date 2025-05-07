@@ -9,7 +9,7 @@ import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
 import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
-import Register from '../app/Register';
+import Register from '../components/Register';
 import {BASE_URL} from "@/src/constants";
 
 export default function HomeScreen() {
