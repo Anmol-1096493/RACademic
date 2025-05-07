@@ -62,8 +62,13 @@ export default function HomeScreen() {
     };
 
     return (
-
-        <KeyboardAvoidingView style={styles.container}
+            <LinearGradient
+                colors={["#B41E4B", "#D3104C", "#F53C46"]}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 0, y: 1 }}
+                style={styles.gradient}
+                >
+            <KeyboardAvoidingView style={styles.container}
                               behavior={Platform.OS === "ios" ? "padding" : "height"}
                               keyboardVerticalOffset={60}>
             <ScrollView
@@ -162,14 +167,14 @@ export default function HomeScreen() {
                 )}
             </ScrollView>
         </KeyboardAvoidingView>
-
+    </LinearGradient>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#F7EEDF",
+
     },
     topSection: {
         height: '35%',
@@ -184,6 +189,9 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         marginBottom: 0,
         marginTop: 25,
+    },
+    gradient: {
+    flex: 1,
     },
     title: {
         fontSize: 28,
@@ -204,7 +212,7 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 25,
         paddingTop: 30,
-        backgroundColor: "#F7EEDF",
+        backgroundColor: "transparent",
     },
     toggleButtons: {
         flexDirection: "row",
@@ -262,6 +270,11 @@ const styles = StyleSheet.create({
         padding: 10,
         borderRadius: 10,
         fontSize: 16,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        elevation: 2,
     },
     optionsRow: {
         flexDirection: "row",
