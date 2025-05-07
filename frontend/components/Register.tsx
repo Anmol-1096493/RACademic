@@ -345,6 +345,11 @@ export default function Register() {
             padding: 24,
             gap: 6,
             justifyContent: "center",
+              shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.2,
+            shadowRadius: 4,
+            elevation: 2,
         },
         input: {
             backgroundColor: "white",
@@ -353,6 +358,11 @@ export default function Register() {
             padding: 12,
             borderRadius: 6,
             marginBottom: 16,
+              shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.2,
+            shadowRadius: 4,
+            elevation: 2,
         },
         container: {
             flex: 1,
