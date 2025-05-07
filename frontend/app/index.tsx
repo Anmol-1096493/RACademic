@@ -103,7 +103,7 @@ export default function HomeScreen() {
                             autoCapitalize="none"
                             autoCorrect={false}
                         />
-                        <Text style={styles.wachtwoord}>Wachtwoord</Text>
+                         <Text style={styles.wachtwoord}>Wachtwoord</Text>
                         <View style={styles.passwordContainer}>
                         <TextInput
                             value={password}
