@@ -35,7 +35,7 @@ export default function BasicButton ({
 
 const styles = StyleSheet.create({
   base: {
-    backgroundColor: "transparent",
+    backgroundColor: "#d3104c",
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
