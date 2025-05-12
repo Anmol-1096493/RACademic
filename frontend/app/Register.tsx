@@ -39,13 +39,13 @@ export default function Register() {
         const upper = /[A-Z]/.test(text);
         const lower = /[a-z]/.test(text);
         const number = /\d/.test(text);
-        const special = /[!@#$%^&*(),.?":{}|<>]/.test(text);
+        const special = /[!@#$%^&*(),.?":{}|<>~+=]/.test(text); //alle speciale karakters die gebruikt mogen worden
 
         setPassword(text);
         setUpper(/[A-Z]/.test(text));
         setLower(/[a-z]/.test(text));
         setNumber(/\d/.test(text));
-        setSpecial(/[!@#$%^&*(),.?":{}|<>]/.test(text));
+        setSpecial(/[!@#$%^&*(),.?":{}|<>~+=]/.test(text));
 
         const unmet: string[] = [];
         if (!upper) unmet.push('één hoofdletter');
@@ -122,8 +122,6 @@ export default function Register() {
         return (
             <KeyboardAvoidingView
                 style={styles.container}
-                behavior={Platform.OS === "ios" ? "padding" : "height"}
-                keyboardVerticalOffset={60}
             >
                 {Platform.OS === 'web' ? (
                     <ScrollView
@@ -192,7 +190,7 @@ export default function Register() {
                                 <Text style={lower ? styles.ok : styles.notOk}>• Één kleine letter</Text>
                                 <Text style={upper ? styles.ok : styles.notOk}>• Één hoofdletter</Text>
                                 <Text style={number ? styles.ok : styles.notOk}>• Één getal</Text>
-                                <Text style={special ? styles.ok : styles.notOk}>• Één karakter</Text>
+                                <Text style={special ? styles.ok : styles.notOk}>• Één speciaal karakter</Text>
                             </View>
                         ) : (<View style={{height: 11}}/>)}
 
@@ -297,7 +295,7 @@ export default function Register() {
                                     <Text style={lower ? styles.ok : styles.notOk}>• Één kleine letter</Text>
                                     <Text style={upper ? styles.ok : styles.notOk}>• Één hoofdletter</Text>
                                     <Text style={number ? styles.ok : styles.notOk}>• Één getal</Text>
-                                    <Text style={special ? styles.ok : styles.notOk}>• Één karakter</Text>
+                                    <Text style={special ? styles.ok : styles.notOk}>• Één speciaal karakter</Text>
                                 </View>
                             ) : (<View style={{height: 11}}/>)}
 
@@ -341,7 +339,6 @@ export default function Register() {
     const styles = StyleSheet.create({
         wrapper: {
             flexGrow: 1,
-            backgroundColor: "#f7efe3",
             padding: 24,
             gap: 6,
             justifyContent: "center",
