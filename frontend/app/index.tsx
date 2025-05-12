@@ -9,7 +9,7 @@ import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
 import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
-import Register from '../components/Register';
+import Register from './Register';
 import {BASE_URL} from "@/src/constants";
 
 export default function HomeScreen() {
@@ -19,7 +19,7 @@ export default function HomeScreen() {
     const placeholderColor = "#888";
     const [showPassword, setShowPassword] = useState(false);
     const toggleShowPassword = () => {
-    setShowPassword(!showPassword);
+        setShowPassword(!showPassword);
     };
     const validateEmail = (value: string) => /^\S+@hr\.nl$/i.test(value);
     const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
@@ -34,7 +34,7 @@ export default function HomeScreen() {
         }
         //  backend ophalen
         try {
-            const response = await fetch (`${BASE_URL}/login`, {
+            const response = await fetch(`${BASE_URL}/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -49,9 +49,9 @@ export default function HomeScreen() {
             const data = await response.json();
 
             if (response.ok) {
-            Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
-            setEmail("");
-            setPassword("");
+                Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
+                setEmail("");
+                setPassword("");
             } else {
                 Alert.alert("Foutmelding", data.message || "Inloggen mislukt");
             }
@@ -62,112 +62,111 @@ export default function HomeScreen() {
     };
 
     return (
-            <LinearGradient
-                colors={["#B41E4B", "#D3104C", "#F53C46"]}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 0, y: 1 }}
-                style={styles.gradient}
-                >
+        <LinearGradient
+            colors={["#B41E4B", "#D3104C", "#F53C46"]}
+            start={{x: 0, y: 0}}
+            end={{x: 0, y: 1}}
+            style={styles.gradient}
+        >
             <KeyboardAvoidingView style={styles.container}
-                              behavior={Platform.OS === "ios" ? "padding" : "height"}
-                              keyboardVerticalOffset={60}>
-            <ScrollView
-                contentContainerStyle={{flexGrow: 1}}
-                keyboardShouldPersistTaps="handled"
-            >
-                <View style={styles.topSection}>
-                    <Image source={require("../assets/images/logo.png")} resizeMode="contain" style={styles.logo} />
-                    <Text style={styles.title}>Get started now</Text>
-                    <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
-                </View>
-                <View style={styles.toggleButtons}>
-                    <TouchableOpacity
-                        style={activeTab === "login" ? styles.activeTab : styles.inactiveTab}
-                        onPress={() => setActiveTab("login")}
-                    >
-                        <Text style={styles.tabText}>Log in</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                        style={activeTab === "register" ? styles.activeTab : styles.inactiveTab}
-                        onPress={() => setActiveTab("register")}
-                    >
-                        <Text style={styles.tabText}>Aanmelden</Text>
-                    </TouchableOpacity>
-                </View>
-                {activeTab === "login" ? (
-                    <View style={styles.form}>
-                        <Text style={styles.label}>E-mailadres</Text>
-                        <TextInput
-                            value={email}
-                            onChangeText={setEmail}
-                            placeholder="E-mailadres"
-                            placeholderTextColor={placeholderColor}
-                            style={styles.input}
-                            keyboardType="email-address"
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                        />
-                         <Text style={styles.wachtwoord}>Wachtwoord</Text>
-                        <View style={styles.passwordContainer}>
-                        <TextInput
-                            value={password}
-                            onChangeText={setPassword}
-                            placeholder="Wachtwoord"
-                            placeholderTextColor={placeholderColor}
-                            style={styles.passwordInput}
-                            secureTextEntry={!showPassword}
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                        />
+                                  behavior={Platform.OS === "ios" ? "padding" : "height"}
+                                  keyboardVerticalOffset={60}>
+                <ScrollView
+                    contentContainerStyle={{flexGrow: 1}}
+                    keyboardShouldPersistTaps="handled"
+                >
+                    <View style={styles.topSection}>
+                        <Image source={require("../assets/images/logo.png")} resizeMode="contain" style={styles.logo}/>
+                        <Text style={styles.title}>Get started now</Text>
+                        <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
+                    </View>
+                    <View style={styles.toggleButtons}>
                         <TouchableOpacity
-                            onPress={toggleShowPassword}
-                            style={styles.eyeIcon}
-                            accessibilityRole="button"
-                            accessibilityLabel={showPassword ? "Verberg wachtwoord" : "Toon wachtwoord"}
+                            style={activeTab === "login" ? styles.activeTab : styles.inactiveTab}
+                            onPress={() => setActiveTab("login")}
                         >
-                        <Feather
-                            name={showPassword ? "eye" : "eye-off"}
-                            size={20}
-                            color="#888"
-                        />
+                            <Text style={styles.tabText}>Log in</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            onPress={() => setActiveTab("register")}
+                            activeOpacity={1}
+                            style={activeTab === "register" ? styles.activeTab : styles.inactiveTab}
+                        >
+                            <Text style={styles.tabText}>Aanmelden</Text>
                         </TouchableOpacity>
                     </View>
-                        <View style={styles.optionsRow}>
-                            <TouchableOpacity
-                                style={styles.checkboxContainer}
-                                onPress={() => setRememberMe(!rememberMe)}
-                            >
-                                {rememberMe ? (
-                                    <Feather name="check-square" size={17} color="black"/>
-                                ) : (
-                                    <Feather name="square" size={17} color="black"/>
-                                )}
-                                <Text style={styles.checkboxLabel}>Onthoud mij</Text>
-                            </TouchableOpacity>
-                        </View>
+                    {activeTab === "login" ? (
+                        <View style={styles.form}>
+                            <Text style={styles.label}>E-mailadres</Text>
+                            <TextInput
+                                value={email}
+                                onChangeText={setEmail}
+                                placeholder="E-mailadres"
+                                placeholderTextColor={placeholderColor}
+                                style={styles.input}
+                                keyboardType="email-address"
+                                autoCapitalize="none"
+                                autoCorrect={false}
+                            />
+                            <Text style={styles.wachtwoord}>Wachtwoord</Text>
+                            <View style={styles.passwordContainer}>
+                                <TextInput
+                                    value={password}
+                                    onChangeText={setPassword}
+                                    placeholder="Wachtwoord"
+                                    placeholderTextColor={placeholderColor}
+                                    style={styles.passwordInput}
+                                    secureTextEntry={!showPassword}
+                                    autoCapitalize="none"
+                                    autoCorrect={false}
+                                />
+                                <TouchableOpacity
+                                    onPress={toggleShowPassword}
+                                    style={styles.eyeIcon}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={showPassword ? "Verberg wachtwoord" : "Toon wachtwoord"}
+                                >
+                                    <Feather
+                                        name={showPassword ? "eye" : "eye-off"}
+                                        size={20}
+                                        color="#888"
+                                    />
+                                </TouchableOpacity>
+                            </View>
+                            <View style={styles.optionsRow}>
+                                <TouchableOpacity
+                                    style={styles.checkboxContainer}
+                                    onPress={() => setRememberMe(!rememberMe)}
+                                >
+                                    {rememberMe ? (
+                                        <Feather name="check-square" size={17} color="black"/>
+                                    ) : (
+                                        <Feather name="square" size={17} color="black"/>
+                                    )}
+                                    <Text style={styles.checkboxLabel}>Onthoud mij</Text>
+                                </TouchableOpacity>
+                            </View>
 
-                        <Link href="/Favorites" asChild>
-                            <TouchableOpacity>
-                                <Text style={{color: "blue", fontSize: 18}}>Go to Favorites</Text>
-                            </TouchableOpacity>
-                        </Link>
-                        <Link href="/SourcesScreen" asChild>
-                            <TouchableOpacity>
-                                <Text>Ga naar bronnen</Text>
-                            </TouchableOpacity>
-                        </Link>
-                        <BasicButton
-                            text="Log in"
-                            onPress={handleLogin}
-                        />
-                    </View>
-                ) : (
-                    <Register/>
-                )}
-            </ScrollView>
-        </KeyboardAvoidingView>
-    </LinearGradient>
+                            <Link href="/Favorites" asChild>
+                                <TouchableOpacity>
+                                    <Text style={{color: "blue", fontSize: 18}}>Go to Favorites</Text>
+                                </TouchableOpacity>
+                            </Link>
+                            <Link href="/SourcesScreen" asChild>
+                                <TouchableOpacity>
+                                    <Text>Ga naar bronnen</Text>
+                                </TouchableOpacity>
+                            </Link>
+                            <BasicButton
+                                text="Log in"
+                                onPress={handleLogin}
+                            />
+                        </View>
+                    ) : (<Register/>)}
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </LinearGradient>
     );
 }
 
@@ -191,7 +190,7 @@ const styles = StyleSheet.create({
         marginTop: 25,
     },
     gradient: {
-    flex: 1,
+        flex: 1,
     },
     title: {
         fontSize: 28,
@@ -223,7 +222,7 @@ const styles = StyleSheet.create({
         overflow: "hidden",
     },
     activeTab: {
-        backgroundColor: "white",
+        backgroundColor: "#FFFFFF",
         flex: 1,
         padding: 12,
         justifyContent: 'center',
@@ -258,7 +257,7 @@ const styles = StyleSheet.create({
         marginBottom: 10,
         fontSize: 16,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
+        shadowOffset: {width: 0, height: 2},
         shadowOpacity: 0.2,
         shadowRadius: 4,
         elevation: 2,
@@ -277,7 +276,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         fontSize: 16,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
+        shadowOffset: {width: 0, height: 2},
         shadowOpacity: 0.2,
         shadowRadius: 4,
         elevation: 2,
