@@ -21,7 +21,7 @@ export default function AddSourceScreen() {
         <ScrollView
             style={styles.container}>
             <View style={styles.icons}>
-                <TouchableOpacity>
+                <TouchableOpacity style={{marginRight: 11}}>
                     <Feather name="link" size={25} color="#666"/>
                 </TouchableOpacity>
                 <TouchableOpacity>
@@ -32,6 +32,11 @@ export default function AddSourceScreen() {
                 style={styles.titleInput}
                 placeholder="Titel..."
             />
+            <TextInput
+                style={styles.descriptionInput}
+                placeholder="Beschrijving (optioneel)"
+                multiline={true}
+            />
         </ScrollView>
     );
 }
@@ -41,12 +46,23 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFF',
     },
     titleInput: {
-        fontSize: 24,
+        fontSize: 32,
+        marginLeft: 15,
+        color: '#666',
+        width: '93%',
     },
     icons: {
         flexDirection: 'row',
-        marginTop: 16,
+        marginTop: 29,
         marginBottom: 16,
-        justifyContent: 'space-between',
+        marginLeft: 16,
     },
+    descriptionInput: {
+        fontSize: 20,
+        marginLeft: 15,
+        color: '#666',
+        width: '93%',
+        height: 100,
+        textAlignVertical: "top"
+    }
 })
