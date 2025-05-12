@@ -46,13 +46,15 @@ export default function AddSourceScreen() {
                 placeholder="Beschrijving (optioneel)"
                 multiline={true}
             />
-            <Text style={styles.tagsText}> Tags: </Text>
-            <View style={styles.tagsList}>
-              {tags.map((tag, i) => (
-                <View key={i} style={styles.tag}>
-                  <Text>{tag}</Text>
+            <View style={styles.tagContainer}>
+                <Text style={styles.tagsText}> Tags: </Text>
+                <View style={styles.tagsList}>
+                    {tags.sort().map((tag, i) => (
+                        <View key={i} style={styles.tag}>
+                            <Text>{tag}</Text>
+                        </View>
+                    ))}
                 </View>
-                  ))}
             </View>
         </ScrollView>
     );
@@ -63,7 +65,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFF',
     },
     titleInput: {
-        fontSize: 32,
+        fontSize: 25,
         marginLeft: 15,
         color: '#666',
         width: '93%',
@@ -71,26 +73,25 @@ const styles = StyleSheet.create({
     icons: {
         flexDirection: 'row',
         marginTop: 29,
-        marginBottom: 16,
+        marginBottom: 10,
         marginLeft: 16,
     },
     descriptionInput: {
-        fontSize: 20,
+        fontSize: 18,
         marginLeft: 15,
         color: '#666',
         width: '93%',
-        textAlignVertical: "top"
+        textAlignVertical: "top",
+        marginBottom: 10,
     },
     tagsText: {
         color: '#666',
-        fontSize: 20,
-        marginLeft: 15,
+        fontSize: 18,
         marginBottom: 13,
     },
     tagsList: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        marginLeft: 15,
     },
     tag: {
         backgroundColor: '#F5EBDD',
@@ -100,4 +101,11 @@ const styles = StyleSheet.create({
         marginRight: 15,
         marginBottom: 8,
     },
+    tagContainer: {
+        borderWidth: 2,
+        borderColor: 'rgb(204,192,186)',
+        borderRadius: 0,
+        padding: 10,
+        margin: 15,
+    }
 })
