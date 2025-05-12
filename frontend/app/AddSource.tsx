@@ -3,7 +3,6 @@ import {
     View,
     TextInput,
     ScrollView,
-    KeyboardAvoidingView,
     Text,
     StyleSheet,
     TouchableWithoutFeedback,
@@ -14,6 +13,7 @@ import {
     Keyboard
 } from "react-native";
 import {Feather} from "@expo/vector-icons";
+import {launchImageLibrary} from 'react-native-image-picker';
 
 export default function AddSourceScreen() {
     const [tags] = useState<string[]>([
@@ -29,6 +29,9 @@ export default function AddSourceScreen() {
     return (
         <ScrollView
             style={styles.container}>
+            <TouchableOpacity>
+                <Feather name="x-circle" size={30} color="#B41E4B" style={{ marginTop: 40, marginLeft: 15 }}/>
+            </TouchableOpacity>
             <View style={styles.icons}>
                 <TouchableOpacity style={{marginRight: 11}}>
                     <Feather name="link" size={25} color="#666"/>
@@ -40,10 +43,12 @@ export default function AddSourceScreen() {
             <TextInput
                 style={styles.titleInput}
                 placeholder="Titel..."
+                placeholderTextColor="#666"
             />
             <TextInput
                 style={styles.descriptionInput}
                 placeholder="Beschrijving (optioneel)"
+                placeholderTextColor="#666"
                 multiline={true}
             />
             <View style={styles.tagContainer}>
@@ -67,19 +72,17 @@ const styles = StyleSheet.create({
     titleInput: {
         fontSize: 25,
         marginLeft: 15,
-        color: '#666',
         width: '93%',
     },
     icons: {
         flexDirection: 'row',
-        marginTop: 29,
+        marginTop: 35,
         marginBottom: 10,
         marginLeft: 16,
     },
     descriptionInput: {
         fontSize: 18,
         marginLeft: 15,
-        color: '#666',
         width: '93%',
         textAlignVertical: "top",
         marginBottom: 10,
