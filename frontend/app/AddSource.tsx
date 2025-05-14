@@ -5,18 +5,15 @@ import {
     ScrollView,
     Text,
     StyleSheet,
-    TouchableWithoutFeedback,
     TouchableOpacity,
     AccessibilityInfo,
-    Alert,
-    Platform,
-    Keyboard
+    Alert
 } from "react-native";
 import {Feather} from "@expo/vector-icons";
 import {launchImageLibrary} from 'react-native-image-picker';
 
 export default function AddSourceScreen() {
-    const [tags] = useState<string[]>([
+    const [tags, setTags] = useState<string[]>([
         'Linux', 'Python', 'CSS', 'React',
         'React Native', 'HTML', 'Flask',
         'SQLite', 'PostgreSQL', 'Jinja',
@@ -26,11 +23,38 @@ export default function AddSourceScreen() {
         'Ruby', 'Swift', 'Kotlin', 'Rust'
     ]);
 
+    const [select, setSelect] = useState<string[]>([]);
+    const tagPress = (tag: string) => {
+        if (select.includes(tag)) {
+            setSelect(prev => prev.filter(t => t !== tag));
+        } else {
+            setSelect(prev => [...prev, tag]);
+        }
+    };
+
+    const renderTag = (tag: string) => {
+        const isSelected = select.includes(tag);
+        return (
+            <TouchableOpacity
+                key={tag}
+                onPress={() => tagPress(tag)}
+                style={[
+                    styles.tag,
+                    isSelected && styles.tagSelected,
+                ]}
+            >
+                <Text style={isSelected ? styles.tagTextSelected : styles.tagText}>
+                    {tag}
+                </Text>
+            </TouchableOpacity>
+        );
+    }
+
     return (
         <ScrollView
             style={styles.container}>
             <TouchableOpacity>
-                <Feather name="x-circle" size={30} color="#B41E4B" style={{ marginTop: 40, marginLeft: 15 }}/>
+                <Feather name="x-circle" size={30} color="#B41E4B" style={{marginTop: 40, marginLeft: 15}}/>
             </TouchableOpacity>
             <View style={styles.icons}>
                 <TouchableOpacity style={{marginRight: 11}}>
@@ -54,11 +78,9 @@ export default function AddSourceScreen() {
             <View style={styles.tagContainer}>
                 <Text style={styles.tagsText}> Tags: </Text>
                 <View style={styles.tagsList}>
-                    {tags.sort().map((tag, i) => (
-                        <View key={i} style={styles.tag}>
-                            <Text>{tag}</Text>
-                        </View>
-                    ))}
+                    {[...tags]
+                        .sort()
+                        .map(renderTag)}
                 </View>
             </View>
         </ScrollView>
@@ -110,5 +132,14 @@ const styles = StyleSheet.create({
         borderRadius: 0,
         padding: 10,
         margin: 15,
-    }
+    },
+    tagSelected: {
+        backgroundColor: '#B41E4B',
+    },
+    tagText: {
+        color: '#333',
+    },
+    tagTextSelected: {
+        color: '#FFF',
+    },
 })
