@@ -51,6 +51,16 @@ export default function profileScreen() {
                 </Pressable>
             </View>
 
+            <Text style={styles.support}>Support</Text>
+            <View style={styles.section}>
+                <Pressable style={styles.row}>
+                    <Text style={styles.rowText}>Contact</Text>
+                </Pressable>
+                <Pressable style={styles.row}>
+                    <Text style={styles.rowText}>Help</Text>
+                </Pressable>
+            </View>
+
 
         </ScrollView>
     )
