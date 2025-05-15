@@ -66,6 +66,7 @@ export default function profileScreen() {
             </View>
 
             <View style={styles.section}>
+                <Link href="/personalInfo" asChild>
                 <Pressable style={styles.row}>
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Image
@@ -76,6 +77,7 @@ export default function profileScreen() {
                     </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
+                </Link>
 
                 <Pressable style={styles.row}>
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
