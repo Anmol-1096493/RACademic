@@ -69,6 +69,17 @@ def create_user():
         "message": "Gebruiker toegevoegd"
     }), 201
 
+@app.route('/profile', methods=['GET'])
+def get_user():
+    email = request.args.get('email')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    return jsonify({
+        "email": gebruiker.email,
+        "displaynaam": gebruiker.displaynaam,
+    }), 200
+
 
 @app.route('/login', methods=['POST'])
 def login_user():

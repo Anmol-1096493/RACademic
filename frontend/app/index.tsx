@@ -11,6 +11,7 @@ import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
 import Register from './Register';
 import {BASE_URL} from "@/src/constants";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -49,6 +50,8 @@ export default function HomeScreen() {
             const data = await response.json();
 
             if (response.ok) {
+                await AsyncStorage.setItem("userEmail", data.user.email);
+                await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
                 Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
                 setEmail("");
                 setPassword("");

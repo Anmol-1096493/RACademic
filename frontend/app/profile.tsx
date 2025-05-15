@@ -14,6 +14,7 @@ import { useNavigation } from 'expo-router';
 import axios from 'axios';
 import { Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
 
@@ -22,12 +23,28 @@ export default function profileScreen() {
     const navigation = useNavigation();
     const [userData, setUserData] = useState({ name: 'Naam', email: 'email@hr.nl'})
 
+
+    //backend.
     useEffect(() => {
-        axios.get('http://localhost:8080/api/user')
-            // haalt de data op waarmee de user is ingelogd || print error naar console als er iets fouts gaat
-            .then (response => setUserData(response.data))
-            .catch (error => console.log(error));
-    }, []);
+    const fetchProfileData = async () => {
+        try {
+            const storedEmail = await AsyncStorage.getItem('userEmail');
+            if (!storedEmail) {
+                console.log("Geen email gevonden");
+                return;
+            }
+            const response = await axios.get(`http://localhost:8080/profile?email=${storedEmail}`);
+            setUserData({
+                name: response.data.displaynaam,
+                email: response.data.email,
+            });
+        } catch (error) {
+            console.log("Fout bij ophalen profielgegevens:", error);
+        }
+    };
+
+    fetchProfileData();
+}, []);
 
     const handleLogout = () => {
         (navigation as any).replace('login');
