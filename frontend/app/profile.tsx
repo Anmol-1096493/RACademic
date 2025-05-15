@@ -6,9 +6,30 @@ import {
 } from "react-native";
 import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
-import Register from './Register';
 import {BASE_URL} from "@/src/constants";
+import { useNavigation } from 'expo-router';
+import axios from 'axios';
+
+
+export default function profileScreen() {
+    // kunnen navigeren naar andere pagina's || gebruikerinfo en als het aangepast wordt.
+    const navigation = useNavigation();
+    const [userData, setUserData] = useState({ name: 'Naam', email: 'email@hr.nl'})
+
+    useEffect(() => {
+        axios.get('http://localhost:8080/api/user')
+            // haalt de data op waarmee de user is ingelogd || print error naar console als er iets fouts gaat
+            .then (response => setUserData(response.data))
+            .catch (error => console.log(error));
+    }, []);
+
+    const handleLogout = () => {
+        (navigation as any).replace('login');
+    }
+
+
+}
 
