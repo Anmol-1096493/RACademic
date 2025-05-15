@@ -89,10 +89,12 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         marginBottom: 10,
+        borderRadius: 50,
     },
     avatarImage: {
         height: 50,
         width: 50,
+        resizeMode: 'contain',
     },
     name: {
         fontSize: 20,
@@ -118,7 +120,7 @@ const styles = StyleSheet.create({
     },
     support: {
         fontSize: 16,
-        fontWeight: '700',
+        fontWeight: "bold",
         marginBottom: 8,
         color: '#004',
     },
@@ -126,7 +128,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#d21f62',
         paddingVertical: 14,
         borderRadius: 10,
-        alignItems: 'center',
+        alignItems: "center",
         marginTop: 16,
     },
     logoutText: {
