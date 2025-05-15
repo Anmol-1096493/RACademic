@@ -50,11 +50,24 @@ export default function profileScreen() {
 
             <View style={styles.section}>
                 <Pressable style={styles.row}>
-                    <Text style={styles.rowText}>Persoonlijke informatie</Text>
+                    <View style={{ flexDirection: "row", alignItems: "center" }}>
+                        <Image
+                            source={require("../assets/images/info.png")}
+                            style={{ width: 20, height: 20, marginRight: 10 }}
+                        />
+                        <Text style={styles.rowText}>Persoonlijke informatie</Text>
+                    </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
+
                 <Pressable style={styles.row}>
-                    <Text style={styles.rowText}>Account</Text>
+                    <View style={{ flexDirection: "row", alignItems: "center" }}>
+                        <Image
+                            source={require("../assets/images/account.png")}
+                            style={{ width: 25, height: 25, marginRight: 10, resizeMode: "contain" }}
+                        />
+                        <Text style={styles.rowText}>Account</Text>
+                    </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
             </View>
@@ -62,11 +75,24 @@ export default function profileScreen() {
             <Text style={styles.support}>Support</Text>
             <View style={styles.section}>
                 <Pressable style={styles.row}>
-                    <Text style={styles.rowText}>Contact</Text>
+                    <View style={{ flexDirection: "row", alignItems: "center" }}>
+                        <Image
+                            source={require("../assets/images/contact.png")}
+                            style={{ width: 20, height: 20, marginRight: 10, resizeMode: "contain" }}
+                        />
+                        <Text style={styles.rowText}>Contact</Text>
+                    </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
+
                 <Pressable style={styles.row}>
-                    <Text style={styles.rowText}>Help</Text>
+                    <View style={{ flexDirection: "row", alignItems: "center" }}>
+                        <Image
+                            source={require("../assets/images/help.png")}
+                            style={{ width: 23, height: 23, marginRight: 10, resizeMode: "contain" }}
+                        />
+                        <Text style={styles.rowText}>Help</Text>
+                    </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
             </View>
@@ -123,7 +149,7 @@ const styles = StyleSheet.create({
     },
     email: {
         fontSize: 16,
-        color: '#888',
+        color: '#525252',
     },
     section: {
         backgroundColor: "#d7cabc",
@@ -143,7 +169,7 @@ const styles = StyleSheet.create({
     },
     rowText: {
         fontSize: 16,
-        color: '#444',
+        color: '#232121',
     },
     support: {
         fontSize: 18,
