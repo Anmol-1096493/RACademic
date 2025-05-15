@@ -12,6 +12,7 @@ import {LinearGradient} from 'expo-linear-gradient';
 import {BASE_URL} from "@/src/constants";
 import { useNavigation } from 'expo-router';
 import axios from 'axios';
+import { Pressable } from 'react-native';
 
 
 export default function profileScreen() {
@@ -31,19 +32,18 @@ export default function profileScreen() {
     }
 
     return (
-        // profiel,naam , email gedeelte
         <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.profilePicture}>
-                <View style={styles.avatar}
-                    <image source={require('../assets/images/profile.png')}
-                            style={styles.avatarImage}
+                <View style={styles.avatar}>
+                    <Image
+                        source={require("../assets/images/profile.png")}
+                        style={styles.avatarImage}
                     />
                 </View>
                 <Text  style={styles.name}>{userData.name}</Text>
                 <Text style={styles.email}>{userData.email}</Text>
             </View>
 
-            // info gedeelte
             <View style={styles.section}>
                 <Pressable style={styles.row}>
                     <Text style={styles.rowText}>Persoonlijke informatie</Text>
@@ -53,7 +53,6 @@ export default function profileScreen() {
                 </Pressable>
             </View>
 
-            //support gedeelte
             <Text style={styles.support}>Support</Text>
             <View style={styles.section}>
                 <Pressable style={styles.row}>
@@ -64,12 +63,76 @@ export default function profileScreen() {
                 </Pressable>
             </View>
 
-            //logout button
             <BasicButton
-                text="Log uit"
-                onPress={handleLogin}
+                text="Uitloggen"
+                onPress={handleLogout}
             />
         </ScrollView>
     );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        paddingHorizontal: 20,
+        paddingVertical: 20,
+        backgroundColor: "#F7EEDF",
+    },
+    profilePicture: {
+        marginBottom: 25,
+        alignItems: 'center',
+    },
+    avatar: {
+        width: 100,
+        height: 100,
+        backgroundColor: "#00b0eb",
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: 10,
+    },
+    avatarImage: {
+        height: 50,
+        width: 50,
+    },
+    name: {
+        fontSize: 20,
+        fontWeight: "bold",
+        marginBottom: 5,
+    },
+    email: {
+        fontSize: 16,
+        color: '#888',
+    },
+    section: {
+        backgroundColor: '#f9f9f9',
+        borderRadius: 8,
+        padding: 12,
+        marginBottom: 20,
+    },
+    row: {
+        paddingVertical: 12,
+    },
+    rowText: {
+        fontSize: 16,
+        color: '#444',
+    },
+    support: {
+        fontSize: 16,
+        fontWeight: '700',
+        marginBottom: 8,
+        color: '#004',
+    },
+    logoutButton: {
+        backgroundColor: '#d21f62',
+        paddingVertical: 14,
+        borderRadius: 10,
+        alignItems: 'center',
+        marginTop: 16,
+    },
+    logoutText: {
+        color: "#F7EEDF",
+        fontSize: 16,
+        fontWeight: "bold",
+    },
+});
 
