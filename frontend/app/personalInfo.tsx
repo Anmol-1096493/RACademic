@@ -41,4 +41,19 @@ export default function PersonalInfoScreen() {
         fetchData();
     }, []);
 
+    return (
+        <View style={{ flex: 1 }}>
+            <View style={styles.header}>
+            <ScrollView contentContainerStyle={styles.container}>
+                <View style={styles.infoContainer}>
+                    <Image
+                        source={require("../assets/images/profile.png")}
+                        style={styles.avatarImage}
+                    />
+                </View>
+            </ScrollView>
+            </View>
+        </View>
+    )
+
 }
