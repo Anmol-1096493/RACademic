@@ -42,7 +42,14 @@ export default function profileScreen() {
                 <Text style={styles.email}>{userData.email}</Text>
             </View>
 
-
+            <View style={styles.section}>
+                <Pressable style={styles.row}>
+                    <Text style={styles.rowText}>Persoonlijke informatie</Text>
+                </Pressable>
+                <Pressable style={styles.row}>
+                    <Text style={styles.rowText}>Account</Text>
+                </Pressable>
+            </View>
 
 
         </ScrollView>
