@@ -33,7 +33,7 @@ export default function profileScreen() {
                 console.log("Geen email gevonden");
                 return;
             }
-            const response = await axios.get(`http://localhost:8080/profile?email=${storedEmail}`);
+            const response = await axios.get(`${BASE_URL || "http://localhost:8080"}/profile?email=${storedEmail}`);
             setUserData({
                 name: response.data.displaynaam,
                 email: response.data.email,
