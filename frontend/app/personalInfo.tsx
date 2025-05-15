@@ -16,3 +16,29 @@ import { Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+export default function PersonalInfoScreen() {
+    const [userData, setUserData] = useState({
+        displaynaam: "",
+        email: "",
+        aangemaakt_op: ""
+    });
+
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const storedEmail = await AsyncStorage.getItem('userEmail');
+                const response = await axios.get(`${BASE_URL || "http://localhost:8080"}/profile?email=${storedEmail}`);
+                setUserData({
+                    displaynaam: response.data.displaynaam,
+                    email: response.data.email,
+                    aangemaakt_op: response.data.aangemaakt_op,
+                });
+            } catch (error) {
+                console.error("Fout bij ophalen data", error);
+            }
+        };
+        fetchData();
+    }, []);
+
+}
