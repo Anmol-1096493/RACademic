@@ -70,9 +70,9 @@ export default function profileScreen() {
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Image
                             source={require("../assets/images/info.png")}
-                            style={{ width: 20, height: 20, marginRight: 10 }}
+                            style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
                         />
-                        <Text style={styles.rowText}>Persoonlijke informatie</Text>
+                        <Text style={styles.rowText}> Persoonlijke informatie</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
@@ -81,7 +81,7 @@ export default function profileScreen() {
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Image
                             source={require("../assets/images/account.png")}
-                            style={{ width: 25, height: 25, marginRight: 10, resizeMode: "contain" }}
+                            style={{ width: 25, height: 25, marginRight: 15, resizeMode: "contain" }}
                         />
                         <Text style={styles.rowText}>Account</Text>
                     </View>
@@ -95,9 +95,9 @@ export default function profileScreen() {
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Image
                             source={require("../assets/images/contact.png")}
-                            style={{ width: 20, height: 20, marginRight: 10, resizeMode: "contain" }}
+                            style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
                         />
-                        <Text style={styles.rowText}>Contact</Text>
+                        <Text style={styles.rowText}> Contact</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
@@ -106,9 +106,9 @@ export default function profileScreen() {
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Image
                             source={require("../assets/images/help.png")}
-                            style={{ width: 23, height: 23, marginRight: 10, resizeMode: "contain" }}
+                            style={{ width: 23, height: 23, marginRight: 13, resizeMode: "contain" }}
                         />
-                        <Text style={styles.rowText}>Help</Text>
+                        <Text style={styles.rowText}> Help</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
