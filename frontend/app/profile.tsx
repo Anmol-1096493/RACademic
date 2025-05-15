@@ -30,6 +30,22 @@ export default function profileScreen() {
         (navigation as any).replace('login');
     }
 
+    return (
+        <ScrollView contentContainerStyle={styles.container}>
+            <View style={styles.profilePicture}>
+                <View style={styles.avatar}
+                    <image source={require('../assets/images/profile.png')}
+                            style={styles.avatarImage}
+                    />
+                </View>
+                <Text  style={styles.name}>{userData.name}</Text>
+                <Text style={styles.email}>{userData.email}</Text>
+            </View>
 
+
+
+
+        </ScrollView>
+    )
 }
 
