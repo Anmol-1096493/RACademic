@@ -13,6 +13,8 @@ import {BASE_URL} from "@/src/constants";
 import { useNavigation } from 'expo-router';
 import axios from 'axios';
 import { Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
 
 
 export default function profileScreen() {
@@ -32,6 +34,8 @@ export default function profileScreen() {
     }
 
     return (
+        <View style={{ flex: 1 }}>
+        <View style={styles.header}/>
         <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.profilePicture}>
                 <View style={styles.avatar}>
@@ -47,9 +51,11 @@ export default function profileScreen() {
             <View style={styles.section}>
                 <Pressable style={styles.row}>
                     <Text style={styles.rowText}>Persoonlijke informatie</Text>
+                    <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
                 <Pressable style={styles.row}>
                     <Text style={styles.rowText}>Account</Text>
+                    <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
             </View>
 
@@ -57,9 +63,11 @@ export default function profileScreen() {
             <View style={styles.section}>
                 <Pressable style={styles.row}>
                     <Text style={styles.rowText}>Contact</Text>
+                    <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
                 <Pressable style={styles.row}>
                     <Text style={styles.rowText}>Help</Text>
+                    <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
             </View>
 
@@ -68,10 +76,22 @@ export default function profileScreen() {
                 onPress={handleLogout}
             />
         </ScrollView>
+        </View>
     );
 }
 
 const styles = StyleSheet.create({
+    header: {
+        backgroundColor: "#d3104c",
+        paddingTop: 50,
+        paddingBottom: 20,
+        alignItems: 'center',
+    },
+    headerText: {
+        color: 'white',
+        fontSize: 20,
+        fontWeight: 'bold',
+    },
     container: {
         flex: 1,
         paddingHorizontal: 20,
@@ -106,26 +126,32 @@ const styles = StyleSheet.create({
         color: '#888',
     },
     section: {
-        backgroundColor: '#f9f9f9',
-        borderRadius: 8,
-        padding: 12,
+        backgroundColor: "#d7cabc",
+        borderRadius: 3,
+        padding: 3,
         marginBottom: 20,
     },
     row: {
         paddingVertical: 12,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: 20,
+        backgroundColor: 'white',
+        borderBottomWidth: 1,
+        borderBottomColor: '#eee',
     },
     rowText: {
         fontSize: 16,
         color: '#444',
     },
     support: {
-        fontSize: 16,
+        fontSize: 18,
         fontWeight: "bold",
         marginBottom: 8,
         color: '#004',
     },
     logoutButton: {
-        backgroundColor: '#d21f62',
         paddingVertical: 14,
         borderRadius: 10,
         alignItems: "center",
