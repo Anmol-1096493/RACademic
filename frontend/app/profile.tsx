@@ -31,6 +31,7 @@ export default function profileScreen() {
     }
 
     return (
+        // profiel,naam , email gedeelte
         <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.profilePicture}>
                 <View style={styles.avatar}
@@ -42,6 +43,7 @@ export default function profileScreen() {
                 <Text style={styles.email}>{userData.email}</Text>
             </View>
 
+            // info gedeelte
             <View style={styles.section}>
                 <Pressable style={styles.row}>
                     <Text style={styles.rowText}>Persoonlijke informatie</Text>
@@ -51,6 +53,7 @@ export default function profileScreen() {
                 </Pressable>
             </View>
 
+            //support gedeelte
             <Text style={styles.support}>Support</Text>
             <View style={styles.section}>
                 <Pressable style={styles.row}>
@@ -61,8 +64,12 @@ export default function profileScreen() {
                 </Pressable>
             </View>
 
-
+            //logout button
+            <BasicButton
+                text="Log uit"
+                onPress={handleLogin}
+            />
         </ScrollView>
-    )
+    );
 }
 
