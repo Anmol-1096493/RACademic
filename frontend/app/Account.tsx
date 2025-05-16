@@ -50,7 +50,7 @@ export default function AccountScreen() {
           setCurrentDisplaynaam(newDisplaynaam);
           setNewDisplaynaam('');
         }
-        setCurrentPassword("');
+        setCurrentPassword("");
         setNewPassword('');
       }
     } catch (error) {
@@ -85,6 +85,7 @@ export default function AccountScreen() {
                     <Text style={styles.label}>Huidige naam</Text>
                     <TextInput
                         style={styles.input}
+                        placeholder="Vul in (optioneel)"
                         value={currentDisplaynaam}
                         onChangeText={setCurrentDisplaynaam}
                         returnKeyType="next"
@@ -93,7 +94,7 @@ export default function AccountScreen() {
                     <Text style={styles.label}>Nieuwe displaynaam</Text>
                     <TextInput
                         style={styles.input}
-                        placeholder="Nieuwe naam"
+                        placeholder="Vul in (optioneel)"
                         value={newDisplaynaam}
                         onChangeText={setNewDisplaynaam}
                         returnKeyType="next"
@@ -102,7 +103,7 @@ export default function AccountScreen() {
                     <Text style={styles.label}>Huidig wachtwoord</Text>
                     <TextInput
                         style={styles.input}
-                        placeholder="Voer je wachtwoord in"
+                        placeholder="Vul in (optioneel)"
                         value={currentPassword}
                         onChangeText={setCurrentPassword}
                         returnKeyType="next"
@@ -111,7 +112,7 @@ export default function AccountScreen() {
                     <Text style={styles.label}>Nieuw wachtwoord</Text>
                     <TextInput
                         style={styles.input}
-                        placeholder="Nieuw wachtwoord"
+                        placeholder="Vul in (optioneel)"
                         value={newPassword}
                         onChangeText={setNewPassword}
                         returnKeyType="done"
