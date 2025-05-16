@@ -78,8 +78,20 @@ def get_user():
     return jsonify({
         "email": gebruiker.email,
         "displaynaam": gebruiker.displaynaam,
+        "is_admin": gebruiker.is_admin,
     }), 200
 
+@app.route('/info', methods=['GET'])
+def get_user_info():
+    email = request.args.get('email')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    return jsonify({
+        "email": gebruiker.email,
+        "displaynaam": gebruiker.displaynaam,
+        "is_admin": gebruiker.is_admin,
+    }), 200
 
 @app.route('/login', methods=['POST'])
 def login_user():
