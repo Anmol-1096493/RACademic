@@ -124,3 +124,69 @@ export default function AccountScreen() {
       </View>
   );
 }
+
+const styles = StyleSheet.create({
+  header: {
+    backgroundColor: "#d3104c",
+    paddingTop: 50,
+    paddingBottom: 20,
+    alignItems: "center",
+  },
+  container: {
+    flexGrow: 1,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    backgroundColor: "#F7EEDF",
+  },
+  profilePicture: {
+    marginBottom: 10,
+    alignItems: "center",
+  },
+  avatar: {
+    width: 100,
+    height: 100,
+    backgroundColor: "#00b0eb",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 10,
+    borderRadius: 50,
+  },
+  avatarImage: {
+    height: 50,
+    width: 50,
+    resizeMode: "contain",
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#555',
+  },
+  section: {
+    backgroundColor: "rgba(215,202,188,0.65)",
+    padding: 15,
+    borderRadius: 20,
+    marginTop: 10,
+  },
+  label: {
+    fontWeight: "bold",
+    fontSize: 16,
+    marginTop: 16,
+    color: "#232121",
+    marginBottom: 5,
+  },
+  input: {
+    fontSize: 16,
+    backgroundColor: "#fff",
+    padding: 10,
+    borderRadius: 5,
+    paddingVertical: 18,
+    paddingHorizontal: 20,
+    borderBottomWidth: 2,
+    borderBottomColor: 'rgb(0,51,64)',
+    marginBottom: 10,
+  },
+});
