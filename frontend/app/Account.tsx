@@ -46,14 +46,31 @@ export default function AccountScreen() {
       if (response.status === 200) {
         Alert.alert('Accountgegevens succesvol bijgewerkt.');
         if (newDisplaynaam) {
-          await AsyncStorage.setItem('userDisplayName', newDisplaynam);
+          await AsyncStorage.setItem('userDisplayName', newDisplaynaam);
           setCurrentDisplaynaam(newDisplaynaam);
           setNewDisplaynaam('');
         }
         setCurrentPassword("');
         setNewPassword('');
-
+      }
     } catch (error) {
       Alert.alert('Er is iets misgegaan.');
     }
   };
+
+  return (
+      <View style={{ flex: 1,}}>
+          <View style={styles.header} />
+          <KeyboardAvoidingView
+              behavior={Platform.OS === "ios" ? "padding" : "height"}
+              style={{ flex: 1 }}
+              keyboardVerticalOffset={90}>
+              <ScrollView
+                  contentContainerStyle={styles.container}
+                  keyboardShouldPersistTaps={"handled"}>
+
+
+              </ScrollView>
+          </KeyboardAvoidingView>
+      </View>
+  )
