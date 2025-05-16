@@ -22,6 +22,7 @@ export default function AccountScreen() {
   const [newDisplaynaam, setNewDisplaynaam] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const placeholderColor = "#888";
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -86,6 +87,7 @@ export default function AccountScreen() {
                     <TextInput
                         style={styles.input}
                         placeholder="Vul in (optioneel)"
+                        placeholderTextColor={placeholderColor}
                         value={currentDisplaynaam}
                         onChangeText={setCurrentDisplaynaam}
                         returnKeyType="next"
@@ -95,6 +97,7 @@ export default function AccountScreen() {
                     <TextInput
                         style={styles.input}
                         placeholder="Vul in (optioneel)"
+                        placeholderTextColor={placeholderColor}
                         value={newDisplaynaam}
                         onChangeText={setNewDisplaynaam}
                         returnKeyType="next"
@@ -104,6 +107,7 @@ export default function AccountScreen() {
                     <TextInput
                         style={styles.input}
                         placeholder="Vul in (optioneel)"
+                        placeholderTextColor={placeholderColor}
                         value={currentPassword}
                         onChangeText={setCurrentPassword}
                         returnKeyType="next"
@@ -113,6 +117,7 @@ export default function AccountScreen() {
                     <TextInput
                         style={styles.input}
                         placeholder="Vul in (optioneel)"
+                        placeholderTextColor={placeholderColor}
                         value={newPassword}
                         onChangeText={setNewPassword}
                         returnKeyType="done"
