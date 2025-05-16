@@ -86,10 +86,40 @@ export default function AccountScreen() {
                     <TextInput
                         style={styles.input}
                         value={currentDisplaynaam}
-                        editable={false}/>
+                        onChangeText={setCurrentDisplaynaam}
+                        returnKeyType="next"
+                    />
 
+                    <Text style={styles.label}>Nieuwe displaynaam</Text>
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Nieuwe naam"
+                        value={newDisplaynaam}
+                        onChangeText={setNewDisplaynaam}
+                        returnKeyType="next"
+                    />
 
+                    <Text style={styles.label}>Huidig wachtwoord</Text>
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Voer je wachtwoord in"
+                        value={currentPassword}
+                        onChangeText={setCurrentPassword}
+                        returnKeyType="next"
+                    />
+
+                    <Text style={styles.label}>Nieuw wachtwoord</Text>
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Nieuw wachtwoord"
+                        value={newPassword}
+                        onChangeText={setNewPassword}
+                        returnKeyType="done"
+                    />
+                    <BasicButton text="Bijwerken" onPress={handleUpdate} />
+                  </View>
               </ScrollView>
           </KeyboardAvoidingView>
       </View>
-  )
+  );
+}
