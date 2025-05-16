@@ -161,7 +161,7 @@ export default function HomeScreen() {
                                     <Text style={{color: "blue", fontSize: 18}}>Ga naar bronnen</Text>
                                 </TouchableOpacity>
                             </Link>
-                            <Link href="/profile" asChild>
+                            <Link href="/Profile" asChild>
                                 <TouchableOpacity>
                                     <Text style={{color: "blue", fontSize: 18}}>Ga naar profiel</Text>
                                 </TouchableOpacity>
