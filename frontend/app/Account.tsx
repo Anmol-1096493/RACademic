@@ -42,3 +42,18 @@ export default function AccountScreen() {
         current_password: currentPassword,
         new_password: newPassword,
       });
+
+      if (response.status === 200) {
+        Alert.alert('Accountgegevens succesvol bijgewerkt.');
+        if (newDisplaynaam) {
+          await AsyncStorage.setItem('userDisplayName', newDisplaynam);
+          setCurrentDisplaynaam(newDisplaynaam);
+          setNewDisplaynaam('');
+        }
+        setCurrentPassword("');
+        setNewPassword('');
+
+    } catch (error) {
+      Alert.alert('Er is iets misgegaan.');
+    }
+  };
