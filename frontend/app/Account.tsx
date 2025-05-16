@@ -6,9 +6,39 @@ import {
 } from "react-native";
 import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
-import Register from './Register';
 import {BASE_URL} from "@/src/constants";
+import { useNavigation } from 'expo-router';
+import axios from 'axios';
+import { Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from "@react-native-async-storage/async-storage";
+
+export default function AccountScreen() {
+  const [email, setEmail] = useState('');
+  const [currentDisplaynaam, setCurrentDisplaynaam] = useState('');
+  const [newDisplaynaam, setNewDisplaynaam] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const storedEmail = await AsyncStorage.getItem('userEmail');
+      const storedDisplaynaam = await AsyncStorage.getItem('userDisplayName');
+      if (storedEmail) setEmail(storedEmail);
+      if (storedDisplaynaam) setCurrentDisplaynaam(storedDisplaynaam);
+    };
+    fetchUserData();
+  }, []);
+
+  const handleUpdate = async () => {
+    try {
+      const response = await axios.post(`${BASE_URL}/update_account`, {
+        email,
+        current_displaynaam: currentDisplaynaam,
+        new_displaynaam: newDisplaynaam,
+        current_password: currentPassword,
+        new_password: newPassword,
+      });
