@@ -106,7 +106,6 @@ const styles = StyleSheet.create({
         height: 50,
         width: 50,
         resizeMode: "contain",
-        marginBottom: 10,
     },
     title: {
         fontSize: 20,
