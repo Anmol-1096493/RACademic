@@ -139,6 +139,6 @@ const styles = StyleSheet.create({
         paddingVertical: 18,
         paddingHorizontal: 20,
         borderBottomWidth: 2,
-        borderBottomColor: 'rgb(0,51,64)',
+        borderBottomColor: 'rgba(121,121,121,0.65)',
     },
 });
