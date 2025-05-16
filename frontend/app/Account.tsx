@@ -64,10 +64,22 @@ export default function AccountScreen() {
           <KeyboardAvoidingView
               behavior={Platform.OS === "ios" ? "padding" : "height"}
               style={{ flex: 1 }}
-              keyboardVerticalOffset={90}>
+              keyboardVerticalOffset={90}
+          >
               <ScrollView
                   contentContainerStyle={styles.container}
-                  keyboardShouldPersistTaps={"handled"}>
+                  keyboardShouldPersistTaps="handled"
+              >
+                  <View style={styles.profilePicture}>
+                    <View style={styles.avatar}>
+                        <Image
+                            source={require("../assets/images/profile.png")}
+                            style={styles.avatarImage}
+                        />
+                    </View>
+                    <Text style={styles.title}>{currentDisplaynaam}</Text>
+                    <Text style={styles.subtitle}>{email}</Text>
+                  </View>
 
 
               </ScrollView>
