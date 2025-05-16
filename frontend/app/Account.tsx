@@ -81,6 +81,13 @@ export default function AccountScreen() {
                     <Text style={styles.subtitle}>{email}</Text>
                   </View>
 
+                  <View style={styles.section}>
+                    <Text style={styles.label}>Huidige naam</Text>
+                    <TextInput
+                        style={styles.input}
+                        value={currentDisplaynaam}
+                        editable={false}/>
+
 
               </ScrollView>
           </KeyboardAvoidingView>
