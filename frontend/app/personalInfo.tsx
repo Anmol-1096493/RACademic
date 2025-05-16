@@ -50,10 +50,19 @@ export default function PersonalInfoScreen() {
                         source={require("../assets/images/profile.png")}
                         style={styles.avatarImage}
                     />
+                    <Text  style={styles.title}>{userData.displaynaam}</Text>
+                    <Text style={styles.subtitle}>{userData.email}</Text>
+                </View>
+
+                <View style ={styles.section}>
+                    <Text  style={styles.label}>Naam</Text>
+                    <Text style={styles.value}>{userData.displaynaam}</Text>
+                    <Text  style={styles.title}>E-mailadres</Text>
+                    <Text style={styles.subtitle}>{userData.email}</Text>
+                    <Text  style={styles.title}>Acount aangemaakt op</Text>
+                    <Text style={styles.subtitle}>{new Date(userData.aangemaakt_op).toLocaleDateString('nl-NL')}</Text>
                 </View>
             </ScrollView>
-            </View>
         </View>
-    )
-
+    );
 }
