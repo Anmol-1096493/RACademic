@@ -135,5 +135,10 @@ const styles = StyleSheet.create({
         backgroundColor: "#fff",
         padding: 10,
         borderRadius: 5,
+        paddingVertical: 20,
+        justifyContent: 'space-between',
+        paddingHorizontal: 20,
+        borderBottomWidth: 3,
+        borderBottomColor: 'rgba(121,121,121,0.76)',
     },
 });
