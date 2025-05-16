@@ -43,26 +43,97 @@ export default function PersonalInfoScreen() {
 
     return (
         <View style={{ flex: 1 }}>
-            <View style={styles.header}>
+            <View style={styles.header} />
             <ScrollView contentContainerStyle={styles.container}>
-                <View style={styles.infoContainer}>
+                <View style={styles.profilePicture}>
+                <View style={styles.avatar}>
                     <Image
                         source={require("../assets/images/profile.png")}
                         style={styles.avatarImage}
                     />
-                    <Text  style={styles.title}>{userData.displaynaam}</Text>
+                </View>
+                    <Text style={styles.title}>{userData.displaynaam}</Text>
                     <Text style={styles.subtitle}>{userData.email}</Text>
                 </View>
 
-                <View style ={styles.section}>
-                    <Text  style={styles.label}>Naam</Text>
+                <View style={styles.section}>
+                    <Text style={styles.label}>Volledige naam</Text>
                     <Text style={styles.value}>{userData.displaynaam}</Text>
-                    <Text  style={styles.title}>E-mailadres</Text>
-                    <Text style={styles.subtitle}>{userData.email}</Text>
-                    <Text  style={styles.title}>Acount aangemaakt op</Text>
-                    <Text style={styles.subtitle}>{new Date(userData.aangemaakt_op).toLocaleDateString('nl-NL')}</Text>
+                    <Text style={styles.label}>Emailadres</Text>
+                    <Text style={styles.value}>{userData.email}</Text>
+                    <Text style={styles.label}>Account aangemaakt op</Text>
+                    <Text style={styles.value}>{new Date(userData.aangemaakt_op).toLocaleDateString('nl-NL')}</Text>
                 </View>
             </ScrollView>
         </View>
     );
 }
+
+
+
+
+const styles = StyleSheet.create({
+    header: {
+        backgroundColor: "#d3104c",
+        paddingTop: 50,
+        paddingBottom: 20,
+        alignItems: "center",
+    },
+    container: {
+        flex: 1,
+        paddingHorizontal: 20,
+        paddingVertical: 20,
+        backgroundColor: "#F7EEDF",
+    },
+    infoContainer: {
+        alignItems: "center",
+        marginBottom: 20,
+    },
+    profilePicture: {
+        marginBottom: 10,
+        alignItems: "center",
+    },
+    avatar: {
+        width: 100,
+        height: 100,
+        backgroundColor: "#00b0eb",
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: 10,
+        borderRadius: 50,
+    },
+    avatarImage: {
+        height: 50,
+        width: 50,
+        resizeMode: "contain",
+        marginBottom: 10,
+    },
+    title: {
+        fontSize: 20,
+        fontWeight: "bold",
+        marginBottom: 4,
+    },
+    subtitle: {
+        fontSize: 16,
+        color: '#555',
+    },
+    section: {
+        backgroundColor: "#d7cabc",
+        padding: 15,
+        borderRadius: 20,
+    },
+    label: {
+        fontWeight: "bold",
+        fontSize: 14,
+        marginTop: 10,
+        color: "#232121",
+    },
+    value: {
+        fontSize: 16,
+        marginTop: 3,
+        color: "#333",
+        backgroundColor: "#fff",
+        padding: 10,
+        borderRadius: 5,
+    },
+});

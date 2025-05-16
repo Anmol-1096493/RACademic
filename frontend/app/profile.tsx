@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#d3104c",
         paddingTop: 50,
         paddingBottom: 20,
-        alignItems: 'center',
+        alignItems: "center",
     },
     headerText: {
         color: 'white',
