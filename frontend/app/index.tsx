@@ -309,10 +309,6 @@ const styles = StyleSheet.create({
         marginLeft: 8,
         fontSize: 16,
     },
-    forgot: {
-        color: "#333",
-        fontWeight: "bold",
-    },
     loginText: {
         color: "white",
         fontWeight: "bold",
