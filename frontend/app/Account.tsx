@@ -9,7 +9,6 @@ import {Feather} from "@expo/vector-icons";
 import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
 import { useRouter } from "expo-router";
-import {LinearGradient} from 'expo-linear-gradient';
 import {BASE_URL} from "@/src/constants";
 import { useNavigation } from 'expo-router';
 import axios from 'axios';

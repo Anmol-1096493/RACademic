@@ -8,7 +8,6 @@ import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
-import {LinearGradient} from 'expo-linear-gradient';
 import {BASE_URL} from "@/src/constants";
 import { useNavigation } from 'expo-router';
 import axios from 'axios';
