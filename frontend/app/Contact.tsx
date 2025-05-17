@@ -27,5 +27,26 @@ export default function ContantScreen(){
             } else {
                 Alert.alert("Kan URL niet openene: ${url}`);");
             }
-        } [url]);
+        }, [url]);
     }
+
+    return (
+        <View style={{ flex: 1 }}>
+            <View style={styles.header} />
+                <ScrollView contentContainerStyle={styles.container}>
+                    <View style={styles.profilePicture}>
+                        <View style={styles.avatar}>
+                            <image
+                                source={require("../assets/images/profile.png")}
+                                style={styles.avatarImage}
+                            />
+                        </View>
+
+
+
+
+                    </View>
+                </ScrollView>
+            </View>
+        </View>
+    )
