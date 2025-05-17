@@ -117,9 +117,9 @@ const styles = StyleSheet.create({
         color: '#555',
     },
     section: {
-        backgroundColor: "rgba(215,202,188,0.65)",
+        backgroundColor: "#F7EEDF",
         padding: 15,
-        borderRadius: 20,
+        borderRadius: 10,
     },
     label: {
         fontWeight: "bold",
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
         marginTop: 4,
         color: "#333",
         fontWeight: "semibold",
-        backgroundColor: "#fff",
+        backgroundColor: "#ffffff",
         padding: 10,
         borderRadius: 5,
         paddingVertical: 18,

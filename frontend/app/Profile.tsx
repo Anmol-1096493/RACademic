@@ -173,9 +173,9 @@ const styles = StyleSheet.create({
         color: '#525252',
     },
     section: {
-        backgroundColor: "#d7cabc",
+        backgroundColor: "#F7EEDF",
         borderRadius: 3,
-        padding: 3,
+        padding:1,
         marginBottom: 20,
     },
     row: {

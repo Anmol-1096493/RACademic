@@ -8,6 +8,7 @@ import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
+import { useRouter } from "expo-router";
 import {LinearGradient} from 'expo-linear-gradient';
 import {BASE_URL} from "@/src/constants";
 import { useNavigation } from 'expo-router';
@@ -22,6 +23,7 @@ export default function AccountScreen() {
   const [newDisplaynaam, setNewDisplaynaam] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const router = useRouter();
   const placeholderColor = "#888";
 
   useEffect(() => {
@@ -53,6 +55,7 @@ export default function AccountScreen() {
         }
         setCurrentPassword("");
         setNewPassword('');
+        router.push('/profile');
       }
     } catch (error) {
       Alert.alert('Er is iets misgegaan.');
@@ -171,7 +174,7 @@ const styles = StyleSheet.create({
     color: '#555',
   },
   section: {
-    backgroundColor: "rgba(215,202,188,0.65)",
+    backgroundColor: "#F7EEDF",
     padding: 15,
     borderRadius: 20,
     marginTop: 10,
