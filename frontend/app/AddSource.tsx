@@ -33,7 +33,7 @@ export default function AddSourceScreen() {
         }
     };
 
-    const[url, setUrl] = useState('');
+    const [url, setUrl] = useState('');
     const [showUrl, setShowUrl] = useState(false);
     const addUrl = () => {
         setShowUrl(prev => !prev);
@@ -65,16 +65,23 @@ export default function AddSourceScreen() {
                 <Feather name="x-circle" size={30} color="#B41E4B" style={{marginTop: 40, marginLeft: 15}}/>
             </TouchableOpacity>
             <View style={styles.icons}>
-                <TouchableOpacity style={{marginRight: 11}} onPress={() => {setType('boek'); setShowUrl(false);}}>
+                <TouchableOpacity style={{marginRight: 11}} onPress={() => {
+                    setType('boek');
+                    setShowUrl(false);
+                }}>
                     <Feather name="book" size={25} color="#666"/>
                 </TouchableOpacity>
                 <TouchableOpacity style={{marginRight: 11}}
-                                  onPress={() => {setType('video');
-                                                        addUrl();
-                                                        setShowUrl(true);}}>
+                                  onPress={() => {
+                                      setType('video');
+                                      addUrl();
+                                      setShowUrl(true);
+                                  }}>
                     <Feather name="video" size={25} color="#666"/>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => {setShowUrl(true);}}>
+                <TouchableOpacity onPress={() => {
+                    setShowUrl(true);
+                }}>
                     <Feather name="link" size={25} color="#666"/>
                 </TouchableOpacity>
             </View>
@@ -88,10 +95,16 @@ export default function AddSourceScreen() {
                     <Text style={styles.urlText}>Link URL:</Text>
                     <TextInput
                         style={styles.urlInput}
-                    placeholder="https://www.mooiboek.nl"
-                    placeholderTextColor="#666"
-                    value={url}
-                    onChangeText={setUrl}/>
+                        placeholder="https://www.voorbeeld.nl"
+                        placeholderTextColor="#666"
+                        value={url}
+                        onChangeText={setUrl}/>
+                    <TouchableOpacity
+                        onPress={() => setShowUrl(false)}
+                        accessibilityLabel="Sluit URL veld"
+                    >
+                        <Feather name="x" size={22} color="#666" style={{padding: 10}}/>
+                    </TouchableOpacity>
                 </View>
             )}
 
@@ -106,10 +119,10 @@ export default function AddSourceScreen() {
                 onValueChange={itemValue => setType(itemValue)}
                 mode="dialog"
                 style={styles.picker}>
-                <Picker.Item label="Boek" value="boek" />
-                <Picker.Item label="Artikel" value="artikel" />
-                <Picker.Item label="Video" value="video" />
-                <Picker.Item label="Cursus" value="cursus" />
+                <Picker.Item label="Boek" value="boek"/>
+                <Picker.Item label="Artikel" value="artikel"/>
+                <Picker.Item label="Video" value="video"/>
+                <Picker.Item label="Cursus" value="cursus"/>
             </Picker>
             <View style={styles.tagContainer}>
                 <Text style={styles.tagsText}> Tags: </Text>
