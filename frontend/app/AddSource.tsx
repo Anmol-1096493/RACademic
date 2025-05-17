@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import {Feather} from "@expo/vector-icons";
 import {launchImageLibrary} from 'react-native-image-picker';
+import {Picker} from '@react-native-picker/picker';
 
 export default function AddSourceScreen() {
     const [tags, setTags] = useState<string[]>([
@@ -31,6 +32,13 @@ export default function AddSourceScreen() {
             setSelect(prev => [...prev, tag]);
         }
     };
+
+    const[url, setUrl] = useState('');
+    const [showUrl, setShowUrl] = useState(false);
+    const addUrl = () => {
+        setShowUrl(prev => !prev);
+    };
+    const [type, setType] = useState('');
 
     const renderTag = (tag: string) => {
         const isSelected = select.includes(tag);
@@ -57,11 +65,17 @@ export default function AddSourceScreen() {
                 <Feather name="x-circle" size={30} color="#B41E4B" style={{marginTop: 40, marginLeft: 15}}/>
             </TouchableOpacity>
             <View style={styles.icons}>
-                <TouchableOpacity style={{marginRight: 11}}>
-                    <Feather name="link" size={25} color="#666"/>
+                <TouchableOpacity style={{marginRight: 11}} onPress={() => {setType('boek'); setShowUrl(false);}}>
+                    <Feather name="book" size={25} color="#666"/>
                 </TouchableOpacity>
-                <TouchableOpacity>
-                    <Feather name="image" size={25} color="#666"/>
+                <TouchableOpacity style={{marginRight: 11}}
+                                  onPress={() => {setType('video');
+                                                        addUrl();
+                                                        setShowUrl(true);}}>
+                    <Feather name="video" size={25} color="#666"/>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => {setShowUrl(true);}}>
+                    <Feather name="link" size={25} color="#666"/>
                 </TouchableOpacity>
             </View>
             <TextInput
@@ -69,12 +83,34 @@ export default function AddSourceScreen() {
                 placeholder="Titel..."
                 placeholderTextColor="#666"
             />
+            {showUrl && (
+                <View style={styles.urlTabel}>
+                    <Text style={styles.urlText}>Link URL:</Text>
+                    <TextInput
+                        style={styles.urlInput}
+                    placeholder="https://www.mooiboek.nl"
+                    placeholderTextColor="#666"
+                    value={url}
+                    onChangeText={setUrl}/>
+                </View>
+            )}
+
             <TextInput
                 style={styles.descriptionInput}
                 placeholder="Beschrijving (optioneel)"
                 placeholderTextColor="#666"
                 multiline={true}
             />
+            <Picker
+                selectedValue={type}
+                onValueChange={itemValue => setType(itemValue)}
+                mode="dialog"
+                style={styles.picker}>
+                <Picker.Item label="Boek" value="boek" />
+                <Picker.Item label="Artikel" value="artikel" />
+                <Picker.Item label="Video" value="video" />
+                <Picker.Item label="Cursus" value="cursus" />
+            </Picker>
             <View style={styles.tagContainer}>
                 <Text style={styles.tagsText}> Tags: </Text>
                 <View style={styles.tagsList}>
@@ -95,6 +131,7 @@ const styles = StyleSheet.create({
         fontSize: 25,
         marginLeft: 15,
         width: '93%',
+        fontWeight: 'bold'
     },
     icons: {
         flexDirection: 'row',
@@ -127,7 +164,7 @@ const styles = StyleSheet.create({
         marginBottom: 8,
     },
     tagContainer: {
-        borderWidth: 2,
+        borderWidth: 1,
         borderColor: 'rgb(204,192,186)',
         borderRadius: 0,
         padding: 10,
@@ -142,4 +179,23 @@ const styles = StyleSheet.create({
     tagTextSelected: {
         color: '#FFF',
     },
+    urlText: {
+        marginLeft: 19,
+        color: '#666',
+        fontSize: 18
+    },
+    urlInput: {
+        flex: 1,
+        flexShrink: 1,
+        fontSize: 18,
+    },
+    urlTabel: {
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+    picker: {
+        width: '50%',
+        marginLeft: 15,
+        backgroundColor: '#F5EBDD',
+    }
 })
