@@ -1,8 +1,9 @@
 import React, {useState} from "react";
-import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput } from "react-native";
+import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput, Dimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../components/GradientHeart';
+
 
 
 interface FavoriteItem {
@@ -17,6 +18,8 @@ interface FavoriteItem {
   userReaction: "like" | "dislike" | null;
   isFavorite: boolean;
 }
+
+const screenWidth = Dimensions.get('window').width;
 
 export default function FavoritesScreen() {
     const [favorites, setFavorites] = useState<FavoriteItem[]> ([
@@ -291,7 +294,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   tag: {
-    backgroundColor: "#f1eaea",
+    backgroundColor: "#F5EBDD",
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 4,
@@ -389,30 +392,32 @@ popupOverlay: {
   justifyContent: "center",
   alignItems: "center",
   zIndex: 100,
+  paddingHorizontal: 20,
 },
 popup: {
   backgroundColor: "#fff",
   padding: 20,
   borderRadius: 12,
-  width: "30%",
-  height: 180,
+  width: screenWidth * 0.85,
+  maxWidth: 400,
   justifyContent: 'center',
   alignItems: 'center',
 },
 popupText: {
   fontSize: 22,
-  fontWeight: "semibold",
+  fontWeight: "600",
   textAlign: "center",
   marginBottom: 20,
+  flexWrap: "wrap",
 },
 popupButtons: {
   flexDirection: "row",
   justifyContent: "space-between",
-  width: '50%',
+  width: '100%',
   marginTop: 10,
 },
 popupButton: {
-  flex: 0.45,
+  flex: 1,
   paddingVertical: 10,
   borderRadius: 5,
   marginHorizontal: 5,
@@ -422,6 +427,7 @@ popupButton: {
 popupButtonText: {
   color: "#fff",
   fontWeight: "bold",
+  fontSize: 16,
 },
 
 });
