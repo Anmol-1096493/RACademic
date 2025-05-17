@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   tag: {
-    backgroundColor: "#f1eaea",
+    backgroundColor: "#F5EBDD",
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 4,
