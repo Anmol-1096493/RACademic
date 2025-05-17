@@ -4,8 +4,7 @@ from models.gebruiker import Gebruiker
 import os
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
-from models.bron import Bron
-from datetime import datetime
+from models.bron import Bron,Tag
 from flask_cors import CORS
 
 sources_bp = Blueprint('sources', __name__)
@@ -35,18 +34,23 @@ def get_sources():
     return jsonify(result), 200
 
 
-@sources_bp.route('/sources', methods=['POST'])
+@app.route('/add-source', methods=['POST'])
 def add_source():
     data = request.get_json()
     bron = Bron(
-        gebruiker_displaynaam=data.get('user'),
-        titel=data.get('title'),
-        omschrijving=data.get('description'),
-        tags=",".join(data.get('tags', [])),
-        likes=0,
-        dislikes=0,
-        timestamp=datetime.utcnow()
+        gebruiker_id=1, #later veranderen
+        titel=data.get('titel'),
+        beschrijving=data.get('beschrijving'),
+        type=data.get('type'),
+        url=data.get('url'),
+        afbeelding_url="https://example.com/nier.jpg" #later weghalen
     )
+    tag_ids= data.get('tags', [])
+    if tag_ids:
+        tags = Tag.query.filter(Tag.id.in_(tag_ids)).all()
+        if len(tags) != len(tag_ids):
+            return jsonify({"message": f"Tag bestaat niet."}), 400
+        bron.tags = tags
     db.session.add(bron)
     db.session.commit()
     return jsonify({"message": "Bron succesvol toegevoegd"}), 201
@@ -60,8 +64,7 @@ def create_user():
     new_user = Gebruiker(
         email=data.get('email'),
         wachtwoord_hash=generate_password_hash(wachtwoord),
-        displaynaam=data.get('displaynaam'),
-        is_admin=data.get('is_admin', False)
+        displaynaam=data.get('displaynaam')
     )
     db.session.add(new_user)
     db.session.commit()
@@ -90,4 +93,4 @@ def login_user():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5001)
+    app.run(debug=True, host='0.0.0.0', port=5000)

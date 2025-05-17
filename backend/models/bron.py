@@ -1,14 +1,30 @@
 from backend.databases.db import db
-from datetime import datetime
+from sqlalchemy.sql import func
+
+DEFAULT_RATING = 0
+
+bronnen_tags = db.Table(
+    'bronnen_tags',
+    db.Column('bron_id', db.Integer, db.ForeignKey('bronnen.id'), primary_key=True),
+    db.Column('tag_id',  db.Integer, db.ForeignKey('tags.id'),   primary_key=True)
+)
 
 class Bron(db.Model):
-    __tablename__ = 'bronnen'  # PostgreSQL
+    __tablename__ = 'bronnen'
 
     id = db.Column(db.Integer, primary_key=True)
-    gebruiker_displaynaam = db.Column(db.String(120), nullable=False)
     titel = db.Column(db.String(200), nullable=False)
-    omschrijving = db.Column(db.Text)
-    tags = db.Column(db.Text)  # Comma-separated tags
-    likes = db.Column(db.Integer, default=0)
-    dislikes = db.Column(db.Integer, default=0)
-    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    beschrijving = db.Column(db.Text)
+    type = db.Column(db.Text)
+    url = db.Column(db.Text)
+    afbeelding_url = db.Column(db.Text)
+    gebruiker_id = db.Column(db.Integer, db.ForeignKey('gebruikers.id'))
+    aangemaakt_op = db.Column(db.DateTime(timezone=True), server_default=func.now())
+    like = db.Column(db.Integer, default=DEFAULT_RATING)
+    dislike = db.Column(db.Integer, default=DEFAULT_RATING)
+    tags = db.relationship('Tag', secondary=bronnen_tags, backref=db.backref('bronnen', lazy='dynamic'))
+
+class Tag(db.Model):
+    __tablename__ = 'tags'
+    id    = db.Column(db.Integer, primary_key=True)
+    naam  = db.Column(db.String(50), unique=True, nullable=False)
