@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput, Dimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
@@ -7,7 +7,7 @@ import GradientHeart from '../components/GradientHeart';
 
 
 interface FavoriteItem {
-  id: string;
+  id: number;
   user: string;
   time: string;
   title: string;
@@ -15,7 +15,7 @@ interface FavoriteItem {
   tags: string[];
   likes: number;
   dislikes: number;
-  userReaction: "like" | "dislike" | null;
+  userReaction: string| null;
   isFavorite: boolean;
 }
 
