@@ -25,6 +25,12 @@ export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
   const userId = 1;
 
+  useEffect(() => {
+    fetch(`http://localhost:5000/favorites/${userId}`)
+      .then(res => res.json())
+      .then(data => setFavorites(data))
+      .catch(err => console.error("Fout bij ophalen favorieten:", err));
+  }, []);
 
 
     const [searchQuery, setSearchQuery] = useState("");
