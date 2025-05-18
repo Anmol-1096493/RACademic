@@ -100,6 +100,23 @@ def get_favorites(gebruiker_id):
     favorieten = Favoriet.query.filter_by(gebruiker_id=gebruiker_id).all()
     result = []
 
+    for f in favorieten:
+        bron = f.bron
+        result.append({
+            "id": bron.id,
+            "user": bron.gebruiker.displaynaam if bron.gebruiker else "Onbekend",
+            "time": bron.timestamp.strftime("%Y-%m-%d %H:%M") if bron.timestamp else None,
+            "title": bron.titel,
+            "description": bron.beschrijving,
+            "tags": [tag.naam for tag in bron.tags],
+            "likes": bron.likes,
+            "dislikes": bron.dislikes,
+            "userReaction": None,
+            "isFavorite": True
+        })
+
+    return jsonify(result), 200
+
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
