@@ -6,3 +6,4 @@ class Favoriet(db.Model):
     __tablename__ = 'favorieten'
 
     id = db.Column(db.Integer, primary_key=True)
+    gebruiker_id = db.Column(db.Integer, db.ForeignKey('gebruikers.id'), nullable=False)
