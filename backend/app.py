@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from models.bron import Bron,Tag
 from flask_cors import CORS
+from models.favorites import Favoriet
+
 
 sources_bp = Blueprint('sources', __name__)
 
