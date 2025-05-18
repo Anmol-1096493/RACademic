@@ -117,6 +117,10 @@ def get_favorites(gebruiker_id):
 
     return jsonify(result), 200
 
+@favorieten_bp.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
+def delete_favorite(gebruiker_id, bron_id):
+
+
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
