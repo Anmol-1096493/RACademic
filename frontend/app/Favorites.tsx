@@ -23,10 +23,10 @@ const screenWidth = Dimensions.get('window').width;
 
 export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
-  const userId = 1;
+  const gebruiker_id = 1;
 
   useEffect(() => {
-    fetch(`http://localhost:5000/favorites/${userId}`)
+    fetch(`http://localhost:5000/favorites/<int:gebruiker_id>`)
       .then(res => res.json())
       .then(data => setFavorites(data))
       .catch(err => console.error("Fout bij ophalen favorieten:", err));
@@ -75,7 +75,7 @@ export default function FavoritesScreen() {
     const confirmRemoveFavorite = () => {
   if (!selectedItemId) return;
 
-  fetch(`http://localhost:5000/favorites/${userId}/${selectedItemId}`, {
+  fetch(`http://localhost:5000/favorites/<int:gebruiker_id>/<int:bron_id>`, {
     method: "DELETE",
   })
     .then(res => {
