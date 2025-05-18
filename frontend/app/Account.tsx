@@ -5,18 +5,18 @@ import {
     Alert, Platform, Keyboard, Linking
 } from "react-native";
 import BasicButton from "../components/Button";
-import {Feather} from "@expo/vector-icons";
 import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
 import { useRouter } from "expo-router";
 import {BASE_URL} from "@/src/constants";
-import { useNavigation } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import axios from 'axios';
 import { Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function AccountScreen() {
+  const navigation = useNavigation();
   const [email, setEmail] = useState('');
   const [currentDisplaynaam, setCurrentDisplaynaam] = useState('');
   const [newDisplaynaam, setNewDisplaynaam] = useState('');
@@ -73,6 +73,9 @@ export default function AccountScreen() {
                   contentContainerStyle={styles.container}
                   keyboardShouldPersistTaps="handled"
               >
+                <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
+                    <Ionicons name="arrow-back" size={24} color="#004" />
+                </Pressable>
                   <View style={styles.profilePicture}>
                     <View style={styles.avatar}>
                         <Image
@@ -183,11 +186,18 @@ const styles = StyleSheet.create({
     color: "#232121",
     marginBottom: 5,
   },
+  backButton: {
+    position: 'absolute',
+    top: 10,
+    left: 20,
+    zIndex: 1,
+    padding: 10,
+  },
   input: {
     fontSize: 16,
     backgroundColor: "#fff",
     padding: 10,
-    borderRadius: 5,
+    borderRadius: 3,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderBottomWidth: 2,

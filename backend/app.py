@@ -91,6 +91,7 @@ def get_user_info():
         "email": gebruiker.email,
         "displaynaam": gebruiker.displaynaam,
         "is_admin": gebruiker.is_admin,
+        "aangemaakt_op": gebruiker.aangemaakt_op.isoformat() if gebruiker.aangemaakt_op else None
     }), 200
 
 @app.route('/account', methods=['POST'])

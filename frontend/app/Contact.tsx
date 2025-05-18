@@ -4,21 +4,17 @@ import {
     Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
     Alert, Platform, Keyboard, Linking
 } from "react-native";
-import BasicButton from "../components/Button";
-import {Feather} from "@expo/vector-icons";
 import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
-import {BASE_URL} from "@/src/constants";
 import { ScrollView } from 'react-native-gesture-handler';
-import { useNavigation } from 'expo-router';
-import axios from 'axios';
+import { useNavigation } from '@react-navigation/native';
 import { Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 
 export default function ContactScreen() {
+  const navigation = useNavigation();
   const handlePress = async (url: string) => {
     const supported = await Linking.canOpenURL(url);
     if (supported) {
@@ -33,6 +29,9 @@ export default function ContactScreen() {
         <GestureHandlerRootView style={{ flex: 1 }}>
             <View style={styles.header} />
                 <ScrollView contentContainerStyle={styles.container}>
+                    <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
+                        <Ionicons name="arrow-back" size={24} color="#004" />
+                    </Pressable>
                     <View style={styles.profilePicture}>
                         <View style={styles.avatar}>
                             <Image
@@ -46,21 +45,21 @@ export default function ContactScreen() {
                         <View style={styles.row}>
                             <Text style={styles.rowText}>Telefoon:</Text>
                             <TouchableOpacity onPress={() => handlePress("tel:0107940000")}>
-                                <Text style={[styles.rowText, {color: '#007AFF'}]}>0107940000</Text>
+                                <Text style={[styles.rowText, {color: "#007AFF"}]}>0107940000</Text>
                             </TouchableOpacity>
                         </View>
 
                         <View style={styles.row}>
                             <Text style={styles.rowText}>E-mail:</Text>
                             <TouchableOpacity onPress={() => handlePress("mailto:info@hogeschoolrotterdam.nl")}>
-                                <Text style={[styles.rowText, { color: '#007AFF' }]}>info@hogeschoolrotterdam.nl</Text>
+                                <Text style={[styles.rowText, { color: "#007AFF" }]}>info@hogeschoolrotterdam.nl</Text>
                             </TouchableOpacity>
                         </View>
 
                         <View style={styles.row}>
                             <Text style={styles.rowText}>Route:</Text>
                             <TouchableOpacity onPress={() => handlePress('https://www.google.com/maps?q=Hogeschool+Rotterdam+Museumpark+40')}>
-                                <Text style={[styles.rowText, { color: '#007AFF' }]}>Museumpark 40 Rotterdam</Text>
+                                <Text style={[styles.rowText, { color: "#007AFF" }]}>Museumpark 40 Rotterdam</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -130,6 +129,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
+    borderRadius: 3,
+  },
+  backButton: {
+    position: 'absolute',
+    top:10,
+    left:20,
+    zIndex: 1,
+    padding: 10,
   },
   rowText: {
     fontSize: 16,
