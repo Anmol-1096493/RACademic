@@ -80,8 +80,6 @@ export default function AccountScreen() {
                             style={styles.avatarImage}
                         />
                     </View>
-                    <Text style={styles.title}>{currentDisplaynaam}</Text>
-                    <Text style={styles.subtitle}>{email}</Text>
                   </View>
 
                   <View style={styles.section}>

@@ -108,6 +108,7 @@ export default function profileScreen() {
                     </Link>
 
 
+                <Link href="/Help" asChild>
                 <Pressable style={styles.row}>
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                         <Image
@@ -118,6 +119,7 @@ export default function profileScreen() {
                     </View>
                     <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
+                </Link>
             </View>
 
             <BasicButton

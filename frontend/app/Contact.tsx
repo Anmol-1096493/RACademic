@@ -15,6 +15,7 @@ import axios from 'axios';
 import { Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 
 export default function ContactScreen() {
@@ -29,7 +30,7 @@ export default function ContactScreen() {
 
 
     return (
-        <View style={{ flex: 1 }}>
+        <GestureHandlerRootView style={{ flex: 1 }}>
             <View style={styles.header} />
                 <ScrollView contentContainerStyle={styles.container}>
                     <View style={styles.profilePicture}>
@@ -59,12 +60,12 @@ export default function ContactScreen() {
                         <View style={styles.row}>
                             <Text style={styles.rowText}>Route:</Text>
                             <TouchableOpacity onPress={() => handlePress('https://www.google.com/maps?q=Hogeschool+Rotterdam+Museumpark+40')}>
-                                <Text style={[styles.rowText, { color: '#007AFF' }]}>Museumpark 40, 3015 CX Rotterdam</Text>
+                                <Text style={[styles.rowText, { color: '#007AFF' }]}>Museumpark 40 Rotterdam</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
                 </ScrollView>
-            </View>
+            </GestureHandlerRootView>
         );
     }
 
