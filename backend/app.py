@@ -119,6 +119,7 @@ def get_favorites(gebruiker_id):
 
 @favorieten_bp.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
 def delete_favorite(gebruiker_id, bron_id):
+    favoriet = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
 
 
 
