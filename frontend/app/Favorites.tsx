@@ -5,7 +5,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../components/GradientHeart';
 
 
-
 interface FavoriteItem {
   id: string;
   user: string;
