@@ -10,3 +10,4 @@ class Favoriet(db.Model):
     bron_id = db.Column(db.Integer, db.ForeignKey('bronnen.id'), nullable=False)
     toegevoegd_op = db.Column(db.DateTime, default=datetime.utcnow)
     gebruiker = db.relationship('Gebruiker', backref='favorieten')
+    bron = db.relationship('Bron', backref='favoriet_records')
