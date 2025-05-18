@@ -26,7 +26,7 @@ export default function FavoritesScreen() {
   const gebruiker_id = 1;
 
   useEffect(() => {
-    fetch(`http://localhost:5000/favorites/<int:gebruiker_id>`)
+    fetch(`http://localhost:5000/favorites/${gebruiker_id}`)
       .then(res => res.json())
       .then(data => setFavorites(data))
       .catch(err => console.error("Fout bij ophalen favorieten:", err));
@@ -75,7 +75,7 @@ export default function FavoritesScreen() {
     const confirmRemoveFavorite = () => {
   if (!selectedItemId) return;
 
-  fetch(`http://localhost:5000/favorites/<int:gebruiker_id>/<int:bron_id>`, {
+  fetch(`http://localhost:5000/favorites/${gebruiker_id}/${selectedItemId}`, {
     method: "DELETE",
   })
     .then(res => {
