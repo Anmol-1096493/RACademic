@@ -120,6 +120,11 @@ def get_favorites(gebruiker_id):
 @favorieten_bp.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
 def delete_favorite(gebruiker_id, bron_id):
     favoriet = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
+    if favoriet:
+        db.session.delete(favoriet)
+        db.session.commit()
+        return jsonify({"message": "Bron verwijderd"}), 200
+    return jsonify({"message": "Bron niet gevonden"}), 404
 
 
 
