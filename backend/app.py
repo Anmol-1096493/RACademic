@@ -97,6 +97,8 @@ def login_user():
 
 @favorieten_bp.route('/favorites/<int:gebruiker_id>', methods=['GET'])
 def get_favorites(gebruiker_id):
+    favorieten = Favoriet.query.filter_by(gebruiker_id=gebruiker_id).all()
+    result = []
 
 
 if __name__ == '__main__':
