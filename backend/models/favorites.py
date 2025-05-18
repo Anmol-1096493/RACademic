@@ -8,3 +8,4 @@ class Favoriet(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     gebruiker_id = db.Column(db.Integer, db.ForeignKey('gebruikers.id'), nullable=False)
     bron_id = db.Column(db.Integer, db.ForeignKey('bronnen.id'), nullable=False)
+    toegevoegd_op = db.Column(db.DateTime, default=datetime.utcnow)
