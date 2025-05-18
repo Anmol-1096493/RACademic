@@ -73,12 +73,24 @@ export default function FavoritesScreen() {
     };
 
     const confirmRemoveFavorite = () => {
-      if (selectedItemId) {
+  if (!selectedItemId) return;
+
+  fetch(`http://localhost:5000/favorites/${userId}/${selectedItemId}`, {
+    method: "DELETE",
+  })
+    .then(res => {
+      if (res.ok) {
         setFavorites(prev => prev.filter(item => item.id !== selectedItemId));
-        setSelectedItemId(null);
-        setShowConfirm(false);
+      } else {
+        console.error("Kon bron niet verwijderen");
       }
-    };
+    })
+    .catch(err => console.error("Fout bij het verwijderen van de bron:", err))
+    .finally(() => {
+      setSelectedItemId(null);
+      setShowConfirm(false);
+    });
+};
 
 
       return (
