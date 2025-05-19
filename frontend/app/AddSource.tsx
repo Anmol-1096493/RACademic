@@ -80,11 +80,21 @@ export default function AddSourceScreen() {
         if (!type) {
             return Alert.alert('Type ontbreekt', 'Selecteer een type.');
         }
-    }
-    const payload = {
-            title,
-            type,
+        if (showUrl && !url.trim()) {
+            return Alert.alert('URL ontbreekt', 'Vul een URL in.');
+        }
+        if (showIsbn && !isbn.trim()) {
+            return Alert.alert('ISBN ontbreekt', 'Vul een ISBN in.');
+        }
+
+        const payload = {
+        title,
+        type,
+        description,
+        tags: selectId,
         };
+    }
+
 
     return (
         <ScrollView
