@@ -1,9 +1,8 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput, Dimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../components/GradientHeart';
-
 
 
 interface FavoriteItem {
@@ -22,32 +21,16 @@ interface FavoriteItem {
 const screenWidth = Dimensions.get('window').width;
 
 export default function FavoritesScreen() {
-    const [favorites, setFavorites] = useState<FavoriteItem[]> ([
-  {
-    id: "1",
-    user: "Jan Test",
-    time: "5 min ago",
-    title: "How to Install Linux?",
-    description: "A guide on how to install Linux on your computer.",
-    tags: ["linux", "installation"],
-    likes: 150,
-    dislikes: 5,
-    userReaction: null,
-    isFavorite: true,
-  },
-  {
-    id: "2",
-    user: "Jule Test",
-    time: "10 min ago",
-    title: "What is React Native?",
-    description: "An explanation of what React Native is.",
-    tags: ["react", "native"],
-    likes: 200,
-    dislikes: 2,
-    userReaction: null,
-    isFavorite: true,
-  },
-]);
+  const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
+  const gebruiker_id = 1;
+
+  useEffect(() => {
+    fetch(`http://localhost:5000/favorites/${gebruiker_id}`)
+      .then(res => res.json())
+      .then(data => setFavorites(data))
+      .catch(err => console.error("Fout bij ophalen favorieten:", err));
+  }, []);
+
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -89,12 +72,24 @@ export default function FavoritesScreen() {
     };
 
     const confirmRemoveFavorite = () => {
-      if (selectedItemId) {
+  if (!selectedItemId) return;
+
+  fetch(`http://localhost:5000/favorites/${gebruiker_id}/${selectedItemId}`, {
+    method: "DELETE",
+  })
+    .then(res => {
+      if (res.ok) {
         setFavorites(prev => prev.filter(item => item.id !== selectedItemId));
-        setSelectedItemId(null);
-        setShowConfirm(false);
+      } else {
+        console.error("Kon bron niet verwijderen");
       }
-    };
+    })
+    .catch(err => console.error("Fout bij het verwijderen van de bron:", err))
+    .finally(() => {
+      setSelectedItemId(null);
+      setShowConfirm(false);
+    });
+};
 
 
       return (

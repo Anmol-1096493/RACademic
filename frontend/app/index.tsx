@@ -11,6 +11,7 @@ import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
 import Register from './Register';
 import {BASE_URL} from "@/src/constants";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
@@ -49,6 +50,8 @@ export default function HomeScreen() {
             const data = await response.json();
 
             if (response.ok) {
+                await AsyncStorage.setItem("userEmail", data.user.email);
+                await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
                 Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
                 setEmail("");
                 setPassword("");
@@ -155,7 +158,12 @@ export default function HomeScreen() {
                             </Link>
                             <Link href="/SourcesScreen" asChild>
                                 <TouchableOpacity>
-                                    <Text>Ga naar bronnen</Text>
+                                    <Text style={{color: "blue", fontSize: 18}}>Ga naar bronnen</Text>
+                                </TouchableOpacity>
+                            </Link>
+                            <Link href="/Profile" asChild>
+                                <TouchableOpacity>
+                                    <Text style={{color: "blue", fontSize: 18}}>Ga naar profiel</Text>
                                 </TouchableOpacity>
                             </Link>
                             <Link href="/AddSource" asChild>
@@ -300,10 +308,6 @@ const styles = StyleSheet.create({
     checkboxLabel: {
         marginLeft: 8,
         fontSize: 16,
-    },
-    forgot: {
-        color: "#333",
-        fontWeight: "bold",
     },
     loginText: {
         color: "white",

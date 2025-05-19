@@ -6,8 +6,12 @@ from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from models.bron import Bron,Tag
 from flask_cors import CORS
+from models.favorites import Favoriet
+
+
 
 sources_bp = Blueprint('sources', __name__)
+favorieten_bp = Blueprint('favorieten', __name__)
 
 app = Flask(__name__)
 load_dotenv()
@@ -72,6 +76,55 @@ def create_user():
         "message": "Gebruiker toegevoegd"
     }), 201
 
+@app.route('/profile', methods=['GET'])
+def get_user():
+    email = request.args.get('email')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    return jsonify({
+        "email": gebruiker.email,
+        "displaynaam": gebruiker.displaynaam,
+        "is_admin": gebruiker.is_admin,
+    }), 200
+
+@app.route('/info', methods=['GET'])
+def get_user_info():
+    email = request.args.get('email')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    return jsonify({
+        "email": gebruiker.email,
+        "displaynaam": gebruiker.displaynaam,
+        "is_admin": gebruiker.is_admin,
+        "aangemaakt_op": gebruiker.aangemaakt_op.isoformat() if gebruiker.aangemaakt_op else None
+    }), 200
+
+@app.route('/account', methods=['POST'])
+def update_account():
+    data = request.get_json()
+    email = data.get('email')
+    current_displaynaam = data.get('current_displaynaam')
+    new_displaynaam = data.get('new_displaynaam')
+    current_password = data.get('current_password')
+    new_password = data.get('new_password')
+
+    # checken of juiste gebruiker is die naam/wachtwoord wilt aanpassen .
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    if gebruiker.displaynaam != current_displaynaam:
+        return jsonify({"message": "Huidige displaynaam klopt niet."}), 400
+    if not check_password_hash(gebruiker.wachtwoord_hash, current_password):
+        return jsonify({"message": "Huidig wachtwoord is onjuist."}), 400
+    if new_displaynaam and new_displaynaam.strip() != "":
+        gebruiker.displaynaam = new_displaynaam
+    if new_password and new_password.strip() != "":
+        gebruiker.wachtwoord_hash = generate_password_hash(new_password)
+    db.session.commit()
+    return jsonify({"message": "Accountgegevens succesvol bijgewerkt."}), 200
+
 
 @app.route('/login', methods=['POST'])
 def login_user():
@@ -90,6 +143,39 @@ def login_user():
             "displaynaam": gebruiker.displaynaam,
         }
     }), 200
+
+
+@favorieten_bp.route('/favorites/<int:gebruiker_id>', methods=['GET'])
+def get_favorites(gebruiker_id):
+    favorieten = Favoriet.query.filter_by(gebruiker_id=gebruiker_id).all()
+    result = []
+
+    for f in favorieten:
+        bron = f.bron
+        result.append({
+            "id": bron.id,
+            "user": bron.gebruiker.displaynaam if bron.gebruiker else "Onbekend",
+            "time": bron.timestamp.strftime("%Y-%m-%d %H:%M") if bron.timestamp else None,
+            "title": bron.titel,
+            "description": bron.beschrijving,
+            "tags": [tag.naam for tag in bron.tags],
+            "likes": bron.likes,
+            "dislikes": bron.dislikes,
+            "userReaction": None,
+            "isFavorite": True
+        })
+
+    return jsonify(result), 200
+
+@favorieten_bp.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
+def delete_favorite(gebruiker_id, bron_id):
+    favoriet = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
+    if favoriet:
+        db.session.delete(favoriet)
+        db.session.commit()
+        return jsonify({"message": "Bron verwijderd"}), 200
+    return jsonify({"message": "Bron niet gevonden"}), 404
+
 
 
 if __name__ == '__main__':
