@@ -87,14 +87,35 @@ export default function AddSourceScreen() {
             return Alert.alert('ISBN ontbreekt', 'Vul een ISBN in.');
         }
 
-        const payload = {
-        title,
-        type,
-        description,
-        tags: selectId,
+        const payload: any = {
+            titel: title,
+            type,
+            beschrijving: description,
+            tags: selectId,
         };
+        if (showUrl) {
+            payload.url = url
+        }
+        if (showIsbn) {
+            payload.isbn = isbn
+        }
+        try {
+            const response = await fetch(`${BASE_URL}/add-source`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload),
+            });
+            if (!response.ok) {
+                Alert.alert('Fout bij toevoegen bron', `HTTP ${response.status}`);
+            } else {
+                Alert.alert('Gelukt!', 'De bron is toegevoegd.', [
+                    {text: 'OK', onPress: () => navigation.goBack()},
+                ])
+            }
+        } catch (error: any) {
+            Alert.alert('Fout bij toevoegen bron', error.message ?? 'Onbekende fout');
+        }
     }
-
 
     return (
         <ScrollView
@@ -114,7 +135,6 @@ export default function AddSourceScreen() {
                 <TouchableOpacity style={{marginRight: 11}}
                                   onPress={() => {
                                       setType('video');
-                                      addUrl();
                                       setShowUrl(true);
                                       setShowIsbn(false);
                                   }}>
@@ -207,7 +227,7 @@ export default function AddSourceScreen() {
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: '#FFFFF',
+        backgroundColor: '#FFFFFF',
     },
     titleInput: {
         fontSize: 25,

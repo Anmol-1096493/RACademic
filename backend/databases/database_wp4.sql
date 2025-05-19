@@ -84,7 +84,7 @@ CREATE TABLE public.bronnen (
     titel character varying(255) NOT NULL,
     beschrijving text,
     type character varying(50),
-    url text NOT NULL,
+    url text,
     afbeelding_url text,
     gebruiker_id integer,
     aangemaakt_op timestamp without time zone DEFAULT CURRENT_TIMESTAMP

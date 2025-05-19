@@ -16,7 +16,7 @@ class Bron(db.Model):
     titel = db.Column(db.String(200), nullable=False)
     beschrijving = db.Column(db.Text)
     type = db.Column(db.Text)
-    url = db.Column(db.Text)
+    url = db.Column(db.Text, nullable=True)
     afbeelding_url = db.Column(db.Text)
     gebruiker_id = db.Column(db.Integer, db.ForeignKey('gebruikers.id'))
     aangemaakt_op = db.Column(db.DateTime(timezone=True), server_default=func.now())

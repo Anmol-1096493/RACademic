@@ -45,11 +45,19 @@ def get_tags():
 @app.route('/add-source', methods=['POST'])
 def add_source():
     data = request.get_json()
+
+    titel = data.get('titel')
+    bron_type = data.get('type')
+    if not titel:
+        return jsonify({"error": "Titel is verplicht."}), 400
+    if not bron_type:
+        return jsonify({"error": "Bron type is verplicht."}), 400
+
     bron = Bron(
         gebruiker_id=1, #later veranderen
-        titel=data.get('titel'),
+        titel=titel,
         beschrijving=data.get('beschrijving'),
-        type=data.get('type'),
+        type=bron_type,
         url=data.get('url'),
         isbn=data.get('isbn'),
         afbeelding_url="https://example.com/nier.jpg" #later weghalen
