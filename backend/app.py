@@ -37,6 +37,10 @@ def get_sources():
         })
     return jsonify(result), 200
 
+@app.route('/tags', methods=['GET'])
+def get_tags():
+    tags = Tag.query.all()
+    return jsonify([{'id': t.id, 'name': t.naam} for t in tags]), 200
 
 @app.route('/add-source', methods=['POST'])
 def add_source():

@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {
     View,
     TextInput,
@@ -12,32 +12,58 @@ import {
 import {Feather} from "@expo/vector-icons";
 import {launchImageLibrary} from 'react-native-image-picker';
 import {Picker} from '@react-native-picker/picker';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import BasicButton from "@/components/Button";
 import {BASE_URL} from "@/src/constants";
 
 export default function AddSourceScreen() {
+    const navigation = useNavigation();
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
-    const [tags, setTags] = useState<string[]>([
-        'Linux', 'Python', 'CSS', 'React',
-        'React Native', 'HTML', 'Flask',
-        'SQLite', 'PostgreSQL', 'Jinja',
-        'Javascript', 'TypeScript', 'Node.js',
-        'Express', 'Django', 'Git', 'Docker',
-        'AWS', 'C', 'C++', 'Java', 'C#', 'PHP',
-        'Ruby', 'Swift', 'Kotlin', 'Rust'
-    ]);
 
-    const [select, setSelect] = useState<string[]>([]);
-    const tagPress = (tag: string) => {
-        if (select.includes(tag)) {
-            setSelect(prev => prev.filter(t => t !== tag));
+    //Tags
+    const [tags, setTags] = useState<{ id: number; name: string }[]>([]);
+    const [selectId, setSelectId] = useState<number[]>([]);
+    // Bijhouden van tag selectie
+    const tagPress = (tagId: number) => {
+        if (selectId.includes(tagId)) {
+            setSelectId(prev => prev.filter(t => t !== tagId));
         } else {
-            setSelect(prev => [...prev, tag]);
+            setSelectId(prev => [...prev, tagId]);
         }
     };
+    // Tags renderen
+    const renderTag = (tag: { id: number; name: string }) => {
+        const isSelected = selectId.includes(tag.id);
+        return (
+            <TouchableOpacity
+                key={tag.id}
+                onPress={() => tagPress(tag.id)}
+                style={[
+                    styles.tag,
+                    isSelected && styles.tagSelected,
+                ]}
+            >
+                <Text style={isSelected ? styles.tagTextSelected : styles.tagText}>
+                    {tag.name}
+                </Text>
+            </TouchableOpacity>
+        );
+    }
+    // Tags eenmalig laden
+    useEffect(() => {
+        (async () => {
+            const response = await fetch(`${BASE_URL}/tags`);
+            if (!response.ok) {
+                Alert.alert("Fout bij laden tags", `HTTP ${response.status}`);
+                return;
+            }
+            const data = await response.json();
+            setTags(data);
+        })();
+    }, []);
 
+    // URL en ISBN
     const [url, setUrl] = useState('');
     const [showUrl, setShowUrl] = useState(false);
     const addUrl = () => {
@@ -46,25 +72,6 @@ export default function AddSourceScreen() {
     const [type, setType] = useState('');
     const [showIsbn, setShowIsbn] = useState(false);
     const [isbn, setIsbn] = useState('');
-    const navigation = useNavigation();
-
-    const renderTag = (tag: string) => {
-        const isSelected = select.includes(tag);
-        return (
-            <TouchableOpacity
-                key={tag}
-                onPress={() => tagPress(tag)}
-                style={[
-                    styles.tag,
-                    isSelected && styles.tagSelected,
-                ]}
-            >
-                <Text style={isSelected ? styles.tagTextSelected : styles.tagText}>
-                    {tag}
-                </Text>
-            </TouchableOpacity>
-        );
-    }
 
     const onSubmit = async () => {
 
@@ -74,7 +81,7 @@ export default function AddSourceScreen() {
         <ScrollView
             style={styles.container}>
             <TouchableOpacity
-            onPress={() => navigation.goBack()}>
+                onPress={() => navigation.goBack()}>
                 <Feather name="x-circle" size={30} color="#d3104c" style={{marginTop: 40, marginLeft: 15}}/>
             </TouchableOpacity>
             <View style={styles.icons}>
@@ -105,6 +112,8 @@ export default function AddSourceScreen() {
                 style={styles.titleInput}
                 placeholder="Titel..."
                 placeholderTextColor="#666"
+                value={title}
+                onChangeText={setTitle}
             />
 
             {showUrl && (
@@ -147,6 +156,8 @@ export default function AddSourceScreen() {
                 placeholder="Beschrijving (optioneel)"
                 placeholderTextColor="#666"
                 multiline={true}
+                value={description}
+                onChangeText={setDescription}
             />
             <Picker
                 selectedValue={type}
@@ -161,9 +172,7 @@ export default function AddSourceScreen() {
             <View style={styles.tagContainer}>
                 <Text style={styles.tagsText}> Tags: </Text>
                 <View style={styles.tagsList}>
-                    {[...tags]
-                        .sort()
-                        .map(renderTag)}
+                    {tags.map(renderTag)}
                 </View>
             </View>
             <BasicButton
@@ -171,7 +180,7 @@ export default function AddSourceScreen() {
                 onPress={onSubmit}
                 accessibilityLabel="bron toevoegen"
                 accessibilityHint="Druk om de bron toe te voegen"
-                containerStyle={{ width: 200, alignSelf: 'center', marginBottom: 25}}
+                containerStyle={{width: 200, alignSelf: 'center', marginBottom: 25}}
             />
         </ScrollView>
     );
