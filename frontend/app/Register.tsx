@@ -78,7 +78,7 @@ export default function Register() {
     const onSubmit = async () => {
         console.log('Sending POST to', `${BASE_URL}/register`)
         if (!displaynaam.trim() || !email || !password || !confirmPassword) {
-            Alert.alert("Missende gegevens", "Profielnaam, e-mailadres en wachtwoord verplicht");
+            Alert.alert("Ontbrekende gegevens", "Profielnaam, e-mailadres en wachtwoord verplicht");
             return;
         }
         if (!validateEmail(email)) {
