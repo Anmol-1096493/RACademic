@@ -47,6 +47,7 @@ def add_source():
         beschrijving=data.get('beschrijving'),
         type=data.get('type'),
         url=data.get('url'),
+        isbn=data.get('isbn'),
         afbeelding_url="https://example.com/nier.jpg" #later weghalen
     )
     tag_ids= data.get('tags', [])
