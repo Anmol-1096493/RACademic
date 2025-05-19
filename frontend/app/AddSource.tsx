@@ -74,8 +74,17 @@ export default function AddSourceScreen() {
     const [isbn, setIsbn] = useState('');
 
     const onSubmit = async () => {
-
+        if (!title.trim()) {
+            return Alert.alert('Titel ontbreekt', 'Vul een titel in.');
+        }
+        if (!type) {
+            return Alert.alert('Type ontbreekt', 'Selecteer een type.');
+        }
     }
+    const payload = {
+            title,
+            type,
+        };
 
     return (
         <ScrollView
