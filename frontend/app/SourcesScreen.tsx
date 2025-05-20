@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
-import GradientHeart from '../components/GradientHeart'; //voor het team: gradient heart!
+import GradientHeart from '../components/GradientHeart';
+import { useRouter } from "expo-router";
 
 interface Resource {
   id: string;
@@ -18,6 +19,8 @@ interface Resource {
 }
 
 export default function SourcesScreen() {
+  const router = useRouter();
+
   const [resources, setResources] = useState<Resource[]>([
     {
       id: "1",
@@ -85,10 +88,12 @@ export default function SourcesScreen() {
   );
 
   return (
-    <LinearGradient   colors={["#B41E4B", "#D3104C", "#F53C46"]}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 0, y: 1 }}
-                      style={styles.container}>
+    <LinearGradient
+      colors={["#B41E4B", "#D3104C", "#F53C46"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={styles.container}
+    >
       <Text style={styles.title}>Bronnenoverzicht</Text>
 
       <View style={styles.searchRow}>
@@ -102,7 +107,27 @@ export default function SourcesScreen() {
 
       <ScrollView>
         {filtered.map(item => (
-          <View key={item.id} style={styles.card}>
+          <TouchableOpacity
+            key={item.id}
+            style={styles.card}
+            onPress={() =>
+              router.push({
+                pathname: "/[id]",
+                params: {
+                  id: item.id,
+                  title: item.title,
+                  description: item.description,
+                  user: item.user,
+                  time: item.time,
+                  tags: item.tags,
+                  likes: item.likes,
+                  dislikes: item.dislikes,
+                  userReaction: item.userReaction,
+                  isFavorite: item.isFavorite ? "true" : "false",
+                },
+              })
+            }
+          >
             <View style={styles.cardHeader}>
               <Text style={styles.user}>{item.user}</Text>
               <Text style={styles.time}>{item.time}</Text>
@@ -117,17 +142,18 @@ export default function SourcesScreen() {
               ))}
             </View>
             <View style={styles.footer}>
-              <View style={styles.stats}>
-                <TouchableOpacity onPress={() => toggleReaction(item.id, "like")} style={styles.iconButton}>
-                  <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
-                  <Text>{item.likes}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => toggleReaction(item.id, "dislike")} style={styles.iconButton}>
-                  <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
-                  <Text>{item.dislikes}</Text>
-                </TouchableOpacity>
+              <View style={styles.statsRow}>
+                <View style={styles.stat}>
+                <Ionicons name="eye" size={16} color="#444" />
+                <Text style={styles.statText}>125</Text>
               </View>
-              <TouchableOpacity onPress={() => toggleFavorite(item.id)}> {/*VOOR HET TEAM: HARTJES ICOON*/}
+              <View style={styles.stat}>
+                <Ionicons name="thumbs-up" size={16} color="#444" />
+                <Text style={styles.statText}>{item.likes}</Text>
+              </View>
+            </View>
+
+              <TouchableOpacity onPress={() => toggleFavorite(item.id)}>
                 {item.isFavorite ? (
                   <GradientHeart size={24} animate={true} />
                 ) : (
@@ -135,7 +161,7 @@ export default function SourcesScreen() {
                 )}
               </TouchableOpacity>
             </View>
-          </View>
+          </TouchableOpacity>
         ))}
       </ScrollView>
     </LinearGradient>
@@ -225,9 +251,20 @@ const styles = StyleSheet.create({
     marginTop: 12,
     alignItems: "center",
   },
-  stats: {
+  statsRow: {
     flexDirection: "row",
     alignItems: "center",
+    marginTop: 12,
+    gap: 20,
+  },
+  stat: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  statText: {
+    marginLeft: 6,
+    color: "#444",
+    fontSize: 13,
   },
   iconButton: {
     flexDirection: "row",
