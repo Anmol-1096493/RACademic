@@ -212,12 +212,12 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   tag: {
-    backgroundColor: "#f1eaea",
-    borderRadius: 6,
+    backgroundColor: '#F5EBDD',
     paddingHorizontal: 8,
     paddingVertical: 4,
-    marginRight: 6,
-    marginTop: 4,
+    borderRadius: 6,
+    marginRight: 15,
+    marginBottom: 8,
   },
   footer: {
     flexDirection: "row",
