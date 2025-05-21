@@ -9,7 +9,6 @@ from flask_cors import CORS
 from models.favorites import Favoriet
 
 
-
 sources_bp = Blueprint('sources', __name__)
 favorieten_bp = Blueprint('favorieten', __name__)
 
