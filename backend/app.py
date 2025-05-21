@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify, Blueprint
-from backend.databases.db import init_db, db
+from databases.db import init_db, db
 from models.gebruiker import Gebruiker
 import os
 from dotenv import load_dotenv
@@ -16,7 +16,7 @@ app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
-CORS(app, origins=["http://localhost:8081"], supports_credentials=True)
+CORS(app)
 
 @sources_bp.route('/sources', methods=['GET'])
 def get_sources():
@@ -122,7 +122,7 @@ def update_account():
     current_password = data.get('current_password')
     new_password = data.get('new_password')
 
-    # checken of juiste gebruiker is die naam/wachtwoord wilt aanpassen .
+    # checken of juiste gebruiker is die naam/wachtwoord wil aanpassen.
     gebruiker = Gebruiker.query.filter_by(email=email).first()
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
