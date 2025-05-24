@@ -7,7 +7,8 @@ import GradientHeart from '../components/GradientHeart';
 
 interface FavoriteItem {
   id: string;
-  user: string;
+  user_id: number | string;
+  user_displaynaam: string;
   time: string;
   title: string;
   description: string;
@@ -33,7 +34,9 @@ export default function FavoritesScreen() {
           likes: item.like,
           dislikes: item.dislike,
           time: item.time || item.timestamp || "",
-          id: item.id.toString()
+          id: item.id.toString(),
+          user_id: item.user_id,
+          user_displaynaam: item.user_displaynaam
         }));
         setFavorites(mappedData);
       })
@@ -205,7 +208,7 @@ export default function FavoritesScreen() {
           .map((item) => (
         <View key={item.id} style={styles.card}>
           <View style={styles.cardHeader}>
-            <Text style={styles.user}>{item.user}</Text>
+            <Text style={styles.user}>{item.user_displaynaam}</Text>
             <Text style={styles.time}>{item.time}</Text>
           </View>
 

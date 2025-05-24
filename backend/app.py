@@ -170,7 +170,8 @@ def get_favorites(gebruiker_id):
         bron = f.bron
         result.append({
             "id": bron.id,
-            "user": bron.gebruiker.displaynaam if bron.gebruiker_id else "Onbekend",
+            "user_id": bron.gebruiker_id,
+            "user_displaynaam": bron.gebruiker.displaynaam if bron.gebruiker_id else "Onbekend",
             "title": bron.titel,
             "description": bron.beschrijving,
             "tags": [tag.naam for tag in bron.tags],
