@@ -207,7 +207,9 @@ def send_reaction():
     if existing_reaction:
         db.session.delete(existing_reaction)
 
-        
+    new_reaction = Reactie(reactie=reaction, gebruiker_id=user_id, bron_id=bron_id)
+    db.session.add(new_reaction)
+    db.session.commit()
 
 
 
