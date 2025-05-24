@@ -192,6 +192,19 @@ def delete_favorite(gebruiker_id, bron_id):
         return jsonify({"message": "Bron verwijderd"}), 200
     return jsonify({"message": "Bron niet gevonden"}), 404
 
+@app.route('/reactions', methods=['POST'])
+def send_reaction():
+    data = request.get_json()
+    bron_id = data.get('bron_id')
+    user_id = data.get('gebruiker_id')
+    reaction = data.get('reactie')
+
+    bron = Bron.query.get(bron_id)
+    if not bron:
+        return jsonify({"error": "Bron niet gevonden"}), 404
+
+
+
 
 
 if __name__ == '__main__':
