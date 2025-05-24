@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from backend.models.bron import Bron,Tag
 from flask_cors import CORS
-from backend.models.favorites import Favoriet
+from backend.models.favorites import Favoriet, Reactie
 
 
 sources_bp = Blueprint('sources', __name__)
