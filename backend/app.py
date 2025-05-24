@@ -203,7 +203,11 @@ def send_reaction():
     if not bron:
         return jsonify({"error": "Bron niet gevonden"}), 404
 
+    existing_reaction = Reactie.query.filter_by(bron_id=bron_id, gebruiker_id=user_id).first()
+    if existing_reaction:
+        db.session.delete(existing_reaction)
 
+        
 
 
 
