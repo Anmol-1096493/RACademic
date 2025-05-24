@@ -9,6 +9,7 @@ import {BASE_URL} from "@/src/constants";
 import {useNavigation, useLocalSearchParams} from 'expo-router';
 import axios from 'axios';
 import {Picker} from '@react-native-picker/picker';
+import {Feather} from "@expo/vector-icons";
 
 export default function userScreen() {
     const navigation = useNavigation();
@@ -33,68 +34,67 @@ export default function userScreen() {
     }, [id]);
 
     return (
-        <View style={{flex: 1}}>
-            <View style={styles.header}/>
-            <ScrollView contentContainerStyle={styles.container}>
-                <View style={styles.profilePicture}>
-                    <View style={styles.avatar}>
-                        <Image
-                            source={require("../assets/images/profile.png")}
-                            style={styles.avatarImage}
-                        />
-                    </View>
-                    <Text style={styles.name}>{userData.name}</Text>
-                    <Text style={styles.email}>{userData.email}</Text>
+        <ScrollView style={styles.container}>
+            <TouchableOpacity
+                onPress={() => navigation.goBack()}>
+                <Feather name="x-circle" size={30} color="#d3104c" style={{marginTop: 40, marginLeft: 15}}/>
+            </TouchableOpacity>
+            <View style={styles.profilePicture}>
+                <View style={styles.avatar}>
+                    <Image
+                        source={require("../assets/images/profile.png")}
+                        style={styles.avatarImage}
+                    />
                 </View>
-                <Modal
-                    visible={modal}
-                    transparent={true}
-                    animationType="fade"
-                    onRequestClose={() => setModal(false)}>
-                    <View style={styles.modalContainer}>
-                        <View style={styles.modalWindow}>
-                            <Text style={styles.modalTitle}>Blokkeer</Text>
-                            <Text style={styles.modalText}>{userData.name} blokkeren?</Text>
-                            <Picker
-                                selectedValue={reason}
-                                onValueChange={itemValue => setReason(itemValue)}
-                                mode="dialog"
-                                style={styles.picker}>
-                                <Picker.Item label="Selecteer een reden" value=""/>
-                                <Picker.Item label="Spam" value="Spam"/>
-                                <Picker.Item label="Ongepast gedrag" value="Ongepast gedrag"/>
-                                <Picker.Item label="Geen student" value="Geen student"/>
-                                <Picker.Item label="Andere reden" value="Andere reden"/>
-                            </Picker>
+                <Text style={styles.name}>{userData.name}</Text>
+                <Text style={styles.email}>{userData.email}</Text>
+            </View>
+            <Modal
+                visible={modal}
+                transparent={true}
+                animationType="fade"
+            >
+                <View style={styles.modalContainer}>
+                    <View style={styles.modalWindow}>
+                        <Text style={styles.modalTitle}>Blokkeren</Text>
+                        <Text style={styles.modalText}>Wil je {userData.name} blokkeren?</Text>
+                        <Picker
+                            selectedValue={reason}
+                            onValueChange={itemValue => setReason(itemValue)}
+                            mode="dialog"
+                            style={styles.picker}>
+                            <Picker.Item label="Selecteer een reden" value=""/>
+                            <Picker.Item label="Spam" value="Spam"/>
+                            <Picker.Item label="Ongepast gedrag" value="Ongepast gedrag"/>
+                            <Picker.Item label="Geen student" value="Geen student"/>
+                            <Picker.Item label="Andere reden" value="Andere reden"/>
+                        </Picker>
+                        <View style={styles.modalButtonContainer}>
+                            <TouchableOpacity>
+                                <Text style={styles.cancelButton}>Annuleren</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity>
+                                <Text style={styles.blockButton}>Blokkeren</Text>
+                            </TouchableOpacity>
                         </View>
                     </View>
-                </Modal>
-                <BasicButton
-                    text="Blokkeer gebruiker"
-                    iconName="slash"
-                    onPress={() => setModal(true)}
-                    accessibilityLabel="blokkeer gebruiker"
-                    accessibilityHint="Druk om de gebruiker te blokkeren"
-                    containerStyle={{width: 250, alignSelf: 'center', marginBottom: 25}}
-                />
-            </ScrollView>
-        </View>
-    )
-        ;
+                </View>
+            </Modal>
+            <BasicButton
+                text="Blokkeer gebruiker"
+                iconName="slash"
+                onPress={() => setModal(true)}
+                accessibilityLabel="blokkeer gebruiker"
+                accessibilityHint="Druk om de gebruiker te blokkeren"
+                containerStyle={{width: 250, alignSelf: 'center', marginBottom: 25}}
+            />
+        </ScrollView>
+);
 }
 
 const styles = StyleSheet.create({
-    header: {
-        backgroundColor: "#d3104c",
-        paddingTop: 50,
-        paddingBottom: 20,
-        alignItems: "center",
-    },
     container: {
-        flex: 1,
-        paddingHorizontal: 20,
-        paddingVertical: 20,
-        backgroundColor: "#F7EEDF",
+        backgroundColor: "#FFFFFF",
     },
     profilePicture: {
         marginBottom: 25,
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     },
     modalContainer: {
         flex: 1,
-        backgroundColor: 'transparent',
+        backgroundColor: 'rgba(49,49,49,0.5)',
         alignItems: 'center',
         justifyContent: 'center',
     },
@@ -144,7 +144,24 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     picker: {
-        width: 300,
+        backgroundColor: '#F5EDE1',
+        marginBottom: 20,
     },
+    modalButtonContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+    },
+    cancelButton: {
+        padding: 10,
+        backgroundColor: '#EEE',
+        color: 'black',
+        borderRadius: 6,
+    },
+    blockButton: {
+        padding: 10,
+        backgroundColor: '#d3104c',
+        color: 'white',
+        borderRadius: 6,
+    }
 });
 
