@@ -211,6 +211,8 @@ def send_reaction():
     db.session.add(new_reaction)
     db.session.commit()
 
+    return jsonify({"message": "Reactie opgeslagen"}), 200
+
 
 
 if __name__ == '__main__':
