@@ -14,6 +14,6 @@ class Favoriet(db.Model):
 
 class Reactie(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    gebruiker_id = db.Column(db.Integer, db.ForeignKey('gebruiker.id'), nullable=False)
-    bron_id = db.Column(db.Integer, db.ForeignKey('bron.id'), nullable=False)
+    gebruiker_id = db.Column(db.Integer, db.ForeignKey('gebruikers.id'), nullable=False)
+    bron_id = db.Column(db.Integer, db.ForeignKey('bronnen.id'), nullable=False)
     type = db.Column(db.String(10))
