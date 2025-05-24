@@ -127,7 +127,6 @@ export default function AddSourceScreen() {
             <View style={styles.icons}>
                 <TouchableOpacity style={{marginRight: 11}} onPress={() => {
                     setType('boek');
-                    setShowUrl(false);
                     setShowIsbn(true);
                 }}>
                     <Feather name="book" size={25}/>
@@ -142,7 +141,6 @@ export default function AddSourceScreen() {
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => {
                     setShowUrl(true);
-                    setShowIsbn(false);
                 }}>
                     <Feather name="link" size={25}/>
                 </TouchableOpacity>
