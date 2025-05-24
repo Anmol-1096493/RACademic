@@ -1,13 +1,8 @@
 from backend.databases.db import db
 from sqlalchemy.sql import func
+from backend.models.tagbron import bronnen_tags
 
 DEFAULT_RATING = 0
-
-bronnen_tags = db.Table(
-    'bronnen_tags',
-    db.Column('bron_id', db.Integer, db.ForeignKey('bronnen.id'), primary_key=True),
-    db.Column('tag_id',  db.Integer, db.ForeignKey('tags.id'),   primary_key=True)
-)
 
 class Bron(db.Model):
     __tablename__ = 'bronnen'
@@ -24,8 +19,3 @@ class Bron(db.Model):
     dislike = db.Column(db.Integer, default=DEFAULT_RATING)
     isbn = db.Column(db.String(13))
     tags = db.relationship('Tag', secondary=bronnen_tags, backref=db.backref('bronnen', lazy='dynamic'))
-
-class Tag(db.Model):
-    __tablename__ = 'tags'
-    id    = db.Column(db.Integer, primary_key=True)
-    naam  = db.Column(db.String(50), unique=True, nullable=False)
