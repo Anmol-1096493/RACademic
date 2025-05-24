@@ -1,4 +1,3 @@
-import {Link} from "expo-router";
 import {
     View, ScrollView,
     Text, StyleSheet
@@ -7,40 +6,27 @@ import BasicButton from "../components/Button";
 import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
 import {BASE_URL} from "@/src/constants";
-import { useNavigation } from 'expo-router';
+import {useNavigation, useLocalSearchParams} from 'expo-router';
 import axios from 'axios';
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {Feather} from "@expo/vector-icons";
-
 
 export default function profileScreen() {
-    // kunnen navigeren naar andere pagina's || gebruikerinfo en als het aangepast wordt.
     const navigation = useNavigation();
-    //Nog aanpassen
-    const [userData, setUserData] = useState({ name: 'Naam', email: 'email@hr.nl'})
+    const {id} = useLocalSearchParams();
+    const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
 
-
-    //backend.
     useEffect(() => {
-    const fetchProfileData = async () => {
-        try {
-            const storedEmail = await AsyncStorage.getItem('userEmail');
-            if (!storedEmail) {
-                console.log("Geen email gevonden");
-                return;
+        (async () => {
+            try {
+                const response = await axios.get(`${BASE_URL}/user/${id}`);
+                setUserData({
+                    name: response.data.displaynaam,
+                    email: response.data.email,
+                });
+            } catch (error) {
+                console.log("Fout bij ophalen profielgegevens:", error);
             }
-            const response = await axios.get(`${BASE_URL || "http://localhost:8080"}/profile?email=${storedEmail}`);
-            setUserData({
-                name: response.data.displaynaam,
-                email: response.data.email,
-            });
-        } catch (error) {
-            console.log("Fout bij ophalen profielgegevens:", error);
-        }
-    };
-
-    fetchProfileData();
-}, []);
+        })();
+    }, [id]);
 
     //Nog aanpassen
     const blocking = () => {
@@ -48,29 +34,29 @@ export default function profileScreen() {
     }
 
     return (
-        <View style={{ flex: 1 }}>
-        <View style={styles.header}/>
-        <ScrollView contentContainerStyle={styles.container}>
-            <View style={styles.profilePicture}>
-                <View style={styles.avatar}>
-                    <Image
-                        source={require("../assets/images/profile.png")}
-                        style={styles.avatarImage}
-                    />
+        <View style={{flex: 1}}>
+            <View style={styles.header}/>
+            <ScrollView contentContainerStyle={styles.container}>
+                <View style={styles.profilePicture}>
+                    <View style={styles.avatar}>
+                        <Image
+                            source={require("../assets/images/profile.png")}
+                            style={styles.avatarImage}
+                        />
+                    </View>
+                    <Text style={styles.name}>{userData.name}</Text>
+                    <Text style={styles.email}>{userData.email}</Text>
                 </View>
-                <Text  style={styles.name}>{userData.name}</Text>
-                <Text style={styles.email}>{userData.email}</Text>
-            </View>
 
-           <BasicButton
-                text="Blokkeer gebruiker"
-                iconName="slash"
-                onPress={blocking}
-                accessibilityLabel="blokkeer gebruiker"
-                accessibilityHint="Druk om de gebruiker te blokkeren"
-                containerStyle={{width: 200, alignSelf: 'center', marginBottom: 25}}
-            />
-        </ScrollView>
+                <BasicButton
+                    text="Blokkeer gebruiker"
+                    iconName="slash"
+                    onPress={blocking}
+                    accessibilityLabel="blokkeer gebruiker"
+                    accessibilityHint="Druk om de gebruiker te blokkeren"
+                    containerStyle={{width: 250, alignSelf: 'center', marginBottom: 25}}
+                />
+            </ScrollView>
         </View>
     );
 }
@@ -123,7 +109,7 @@ const styles = StyleSheet.create({
     section: {
         backgroundColor: "#F7EEDF",
         borderRadius: 3,
-        padding:1,
+        padding: 1,
         marginBottom: 20,
     },
     row: {
@@ -139,23 +125,6 @@ const styles = StyleSheet.create({
     rowText: {
         fontSize: 16,
         color: '#232121',
-    },
-    support: {
-        fontSize: 18,
-        fontWeight: "bold",
-        marginBottom: 8,
-        color: '#004',
-    },
-    logoutButton: {
-        paddingVertical: 14,
-        borderRadius: 10,
-        alignItems: "center",
-        marginTop: 16,
-    },
-    logoutText: {
-        color: "#F7EEDF",
-        fontSize: 16,
-        fontWeight: "bold",
     },
 });
 
