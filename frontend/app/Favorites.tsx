@@ -77,23 +77,30 @@ export default function FavoritesScreen() {
       prev.map(item => {
         if (item.id !== id) return item;
 
+        let nieuweReactie: "like" | "dislike" | null = type;
+
         if (item.userReaction === type) {
-          return {
-            ...item,
-            [type === "like" ? "likes" : "dislikes"]: item[type === "like" ? "likes" : "dislikes"] - 1,
-            userReaction: null
-          };
-        } else {
-          return {
-            ...item,
-            likes: item.likes + (type === "like" ? 1 : item.userReaction === "like" ? -1 : 0),
-            dislikes: item.dislikes + (type === "dislike" ? 1 : item.userReaction === "dislike" ? -1 : 0),
-            userReaction: type
-          };
-        }
-      })
-    );
-  };
+          nieuweReactie = null;
+      }
+
+
+      SendReaction(id, gebruiker_id, nieuweReactie);
+
+      return {
+        ...item,
+        likes:
+          item.likes + (type === "like"
+            ? (item.userReaction === "like" ? -1 : 1)
+            : item.userReaction === "like" ? -1 : 0),
+        dislikes:
+          item.dislikes + (type === "dislike"
+            ? (item.userReaction === "dislike" ? -1 : 1)
+            : item.userReaction === "dislike" ? -1 : 0),
+        userReaction: nieuweReactie,
+      };
+    })
+  );
+};
 
     const toggleFavorite = (id: string) => {
       setFavorites(prev =>
