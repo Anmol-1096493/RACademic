@@ -75,8 +75,14 @@ def add_source():
 def create_user():
     data = request.get_json()
     wachtwoord = data.get('wachtwoord')
+    displaynaam = data.get('displaynaam')
+    email = data.get('email')
     if not wachtwoord:
         return jsonify({"message": "Wachtwoord ontbreekt"}), 400
+    if Gebruiker.query.filter_by(displaynaam=displaynaam).first():
+        return jsonify({"message": "Deze profielnaam is al in gebruik"}), 409
+    if Gebruiker.query.filter_by(email=email).first():
+        return jsonify({"message": "Deze e-mail is al in gebruik"}), 409
     new_user = Gebruiker(
         email=data.get('email'),
         wachtwoord_hash=generate_password_hash(wachtwoord),
@@ -112,6 +118,16 @@ def get_user_info():
         "is_admin": gebruiker.is_admin,
         "aangemaakt_op": gebruiker.aangemaakt_op.isoformat() if gebruiker.aangemaakt_op else None
     }), 200
+
+@app.route('/view-profile', methods=['GET'])
+def get_user_profile():
+    email = request.args.get('email')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    return jsonify({
+        "email": gebruiker.email,
+    })
 
 @app.route('/account', methods=['POST'])
 def update_account():

@@ -15,7 +15,7 @@ import {
 } from "react-native";
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
-import { BASE_URL } from "@/src/constants";
+import {BASE_URL} from "@/src/constants";
 
 export default function Register() {
     // Formulier state
@@ -76,70 +76,174 @@ export default function Register() {
 
     // Na het klikken op submit wordt er gecontroleerd op onderstaande.
     const onSubmit = async () => {
-        console.log('Sending POST to', `${BASE_URL}/register`)
-        if (!displaynaam.trim() || !email || !password || !confirmPassword) {
-            Alert.alert("Ontbrekende gegevens", "Profielnaam, e-mailadres en wachtwoord verplicht");
-            return;
-        }
-        if (!validateEmail(email)) {
-            Alert.alert("Ongeldig e-mailadres", "voorbeeld: vried@hr.nl");
-            return;
-        }
-        if (feedbackVisible) {
-            Alert.alert("Ongeldig wachtwoord", "Het wachtwoord moet voldoen aan alle eisen")
-            return;
-        }
-        if (password !== confirmPassword) {
-            Alert.alert("Wachtwoorden komen niet overeen")
-            return;
-        }
-        // De data die verstuurd wordt
-        const payload = {
-            email,
-            wachtwoord: password,
-            displaynaam,
-            is_admin: false,
-        };
-
-        try {
-            // POST request
-            const response = await fetch(`${BASE_URL}/register`, {
-                method: "POST",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify(payload),
-            });
-            if (response.ok) {
-                resetForm();
-                Alert.alert("Gelukt", "Registratie succesvol");
-            } else {
-                Alert.alert("Fout", "Registratie mislukt");
+            console.log('Sending POST to', `${BASE_URL}/register`)
+            if (!displaynaam.trim() || !email || !password || !confirmPassword) {
+                Alert.alert("Ontbrekende gegevens", "Profielnaam, e-mailadres en wachtwoord verplicht");
+                return;
             }
-        } catch (error: any) {
-            Alert.alert("Fout", error.message ?? "Onbekende fout");
-        }
-    };
+            if (!validateEmail(email)) {
+                Alert.alert("Ongeldig e-mailadres", "voorbeeld: vried@hr.nl");
+                return;
+            }
+            if (feedbackVisible) {
+                Alert.alert("Ongeldig wachtwoord", "Het wachtwoord moet voldoen aan alle eisen")
+                return;
+            }
+            if (password !== confirmPassword) {
+                Alert.alert("Wachtwoorden komen niet overeen")
+                return;
+            }
+            // De data die verstuurd wordt
+            const payload = {
+                email,
+                wachtwoord: password,
+                displaynaam,
+                is_admin: false,
+            };
 
-        return (
-            <KeyboardAvoidingView
-                style={styles.container}
-            >
-                {Platform.OS === 'web' ? (
+            try {
+                // POST request
+                const response = await fetch(`${BASE_URL}/register`, {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(payload),
+                });
+                if (response.ok) {
+                    resetForm();
+                    Alert.alert("Gelukt", "Registratie succesvol");
+                } else if (response.status === 409) {
+                    const data = await response.json();
+                    Alert.alert("Fout", data.message);
+                } else {
+                    Alert.alert("Fout", "Registratie mislukt");
+                }
+            } catch
+                (error: any) {
+                Alert.alert("Fout", error.message ?? "Onbekende fout");
+            }
+        }
+    ;
+
+    return (
+        <KeyboardAvoidingView
+            style={styles.container}
+        >
+            {Platform.OS === 'web' ? (
+                <ScrollView
+                    contentContainerStyle={styles.wrapper}
+                    keyboardShouldPersistTaps="always" //Toetsenbord gaat weg als je klikt op een ander element
+                >
+                    <Text accessibilityRole="header">Profielnaam</Text>
+                    <TextInput
+                        placeholder="Profielnaam"
+                        placeholderTextColor={placeholderColor}
+                        autoCapitalize="none"
+                        value={displaynaam}
+                        onChangeText={setDisplaynaam}
+                        style={styles.input}
+                        autoFocus
+                        accessibilityLabel="Profielnaam invulveld"
+                        accessibilityHint="Voer hier je profielnaam in"
+                    />
+
+                    <Text accessibilityRole="header">E-mailadres</Text>
+                    <TextInput
+                        placeholder="E-mailadres"
+                        placeholderTextColor={placeholderColor}
+                        autoCapitalize="none"
+                        keyboardType="email-address"
+                        value={email}
+                        onChangeText={setEmail}
+                        style={styles.input}
+                        accessibilityLabel="E-mailadres invulveld"
+                        accessibilityHint="Voer hier je HR e-mail in"
+                    />
+
+                    <Text accessibilityRole="header">Wachtwoord</Text>
+                    <View style={styles.passwordContainer}>
+                        <TextInput
+                            placeholder="Wachtwoord"
+                            placeholderTextColor={placeholderColor}
+                            secureTextEntry={!showPassword}
+                            value={password}
+                            onChangeText={onPasswordChange}
+                            style={styles.passwordInput}
+                            accessibilityLabel="Wachtwoord invulveld"
+                            accessibilityHint="Voer je wachtwoord in"
+                        />
+                        <TouchableOpacity
+                            onPress={PasswordVisibility}
+                            accessibilityRole="button"
+                            accessibilityLabel={showPassword ? "Verberg wachtwoord" : "Toon wachtwoord"}
+                        >
+                            <Feather
+                                name={showPassword ? "eye" : "eye-off"}
+                                size={20}
+                                color="#888"
+                                style={styles.eyeIcon}
+                            />
+                        </TouchableOpacity>
+                    </View>
+                    {feedbackVisible ? (
+                        <View
+                            style={styles.feedbackContainer}
+                            accessibilityLiveRegion="polite"
+                        >
+                            <Text style={lower ? styles.ok : styles.notOk}>• Één kleine letter</Text>
+                            <Text style={upper ? styles.ok : styles.notOk}>• Één hoofdletter</Text>
+                            <Text style={number ? styles.ok : styles.notOk}>• Één getal</Text>
+                            <Text style={special ? styles.ok : styles.notOk}>• Één speciaal karakter</Text>
+                        </View>
+                    ) : (<View style={{height: 11}}/>)}
+
+                    <Text accessibilityRole="header">Bevestig wachtwoord</Text>
+                    <View style={styles.passwordContainer}>
+                        <TextInput
+                            placeholder="Bevestig wachtwoord"
+                            placeholderTextColor={placeholderColor}
+                            secureTextEntry={!showConfirmPassword}
+                            value={confirmPassword}
+                            onChangeText={setConfirmPassword}
+                            style={styles.passwordInput}
+                            accessibilityLabel="Bevestig wachtwoord invulveld"
+                            accessibilityHint="Voer je wachtwoord opnieuw in"
+                        />
+                        <TouchableOpacity
+                            onPress={ConfirmVisibility}
+                            accessibilityRole="button"
+                            accessibilityLabel={showConfirmPassword ? "Verberg wachtwoord" : "Toon wachtwoord"}>
+                            <Feather
+                                name={showConfirmPassword ? "eye" : "eye-off"}
+                                size={20}
+                                color="#888"
+                                style={styles.eyeIcon}
+                            />
+                        </TouchableOpacity>
+                    </View>
+                    <BasicButton
+                        text="Aanmelden"
+                        onPress={onSubmit}
+                        accessibilityLabel="Registreer jezelf"
+                        accessibilityHint="Druk om je registratie af te ronden"/>
+                </ScrollView>) : (
+                <TouchableWithoutFeedback
+                    onPress={Keyboard.dismiss} //Toetsenbord gaat weg als je buiten inputveld klikt
+                    accessible={false}
+                >
                     <ScrollView
                         contentContainerStyle={styles.wrapper}
-                        keyboardShouldPersistTaps="always" //Toetsenbord gaat weg als je klikt op een ander element
+                        keyboardShouldPersistTaps="handled"
                     >
                         <Text accessibilityRole="header">Profielnaam</Text>
                         <TextInput
                             placeholder="Profielnaam"
                             placeholderTextColor={placeholderColor}
                             autoCapitalize="none"
-                            autoFocus
                             value={displaynaam}
                             onChangeText={setDisplaynaam}
                             style={styles.input}
                             accessibilityLabel="Profielnaam invulveld"
                             accessibilityHint="Voer hier je profielnaam in"
-                            returnKeyType="next"
                         />
 
                         <Text accessibilityRole="header">E-mailadres</Text>
@@ -153,7 +257,6 @@ export default function Register() {
                             style={styles.input}
                             accessibilityLabel="E-mailadres invulveld"
                             accessibilityHint="Voer hier je HR e-mail in"
-                            returnKeyType="next"
                         />
 
                         <Text accessibilityRole="header">Wachtwoord</Text>
@@ -167,7 +270,6 @@ export default function Register() {
                                 style={styles.passwordInput}
                                 accessibilityLabel="Wachtwoord invulveld"
                                 accessibilityHint="Voer je wachtwoord in"
-                                returnKeyType="next"
                             />
                             <TouchableOpacity
                                 onPress={PasswordVisibility}
@@ -205,7 +307,6 @@ export default function Register() {
                                 style={styles.passwordInput}
                                 accessibilityLabel="Bevestig wachtwoord invulveld"
                                 accessibilityHint="Voer je wachtwoord opnieuw in"
-                                returnKeyType="done"
                             />
                             <TouchableOpacity
                                 onPress={ConfirmVisibility}
@@ -224,177 +325,72 @@ export default function Register() {
                             onPress={onSubmit}
                             accessibilityLabel="Registreer jezelf"
                             accessibilityHint="Druk om je registratie af te ronden"/>
-                    </ScrollView>) : (
-                    <TouchableWithoutFeedback
-                        onPress={Keyboard.dismiss} //Toetsenbord gaat weg als je buiten inputveld klikt
-                        accessible={false}
-                    >
-                        <ScrollView
-                            contentContainerStyle={styles.wrapper}
-                            keyboardShouldPersistTaps="handled"
-                        >
-                            <Text accessibilityRole="header">Profielnaam</Text>
-                            <TextInput
-                                placeholder="Profielnaam"
-                                placeholderTextColor={placeholderColor}
-                                autoCapitalize="none"
-                                autoFocus
-                                value={displaynaam}
-                                onChangeText={setDisplaynaam}
-                                style={styles.input}
-                                accessibilityLabel="Profielnaam invulveld"
-                                accessibilityHint="Voer hier je profielnaam in"
-                                returnKeyType="next"
-                            />
-
-                            <Text accessibilityRole="header">E-mailadres</Text>
-                            <TextInput
-                                placeholder="E-mailadres"
-                                placeholderTextColor={placeholderColor}
-                                autoCapitalize="none"
-                                keyboardType="email-address"
-                                value={email}
-                                onChangeText={setEmail}
-                                style={styles.input}
-                                accessibilityLabel="E-mailadres invulveld"
-                                accessibilityHint="Voer hier je HR e-mail in"
-                                returnKeyType="next"
-                            />
-
-                            <Text accessibilityRole="header">Wachtwoord</Text>
-                            <View style={styles.passwordContainer}>
-                                <TextInput
-                                    placeholder="Wachtwoord"
-                                    placeholderTextColor={placeholderColor}
-                                    secureTextEntry={!showPassword}
-                                    value={password}
-                                    onChangeText={onPasswordChange}
-                                    style={styles.passwordInput}
-                                    accessibilityLabel="Wachtwoord invulveld"
-                                    accessibilityHint="Voer je wachtwoord in"
-                                    returnKeyType="next"
-                                />
-                                <TouchableOpacity
-                                    onPress={PasswordVisibility}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={showPassword ? "Verberg wachtwoord" : "Toon wachtwoord"}
-                                >
-                                    <Feather
-                                        name={showPassword ? "eye" : "eye-off"}
-                                        size={20}
-                                        color="#888"
-                                        style={styles.eyeIcon}
-                                    />
-                                </TouchableOpacity>
-                            </View>
-                            {feedbackVisible ? (
-                                <View
-                                    style={styles.feedbackContainer}
-                                    accessibilityLiveRegion="polite"
-                                >
-                                    <Text style={lower ? styles.ok : styles.notOk}>• Één kleine letter</Text>
-                                    <Text style={upper ? styles.ok : styles.notOk}>• Één hoofdletter</Text>
-                                    <Text style={number ? styles.ok : styles.notOk}>• Één getal</Text>
-                                    <Text style={special ? styles.ok : styles.notOk}>• Één speciaal karakter</Text>
-                                </View>
-                            ) : (<View style={{height: 11}}/>)}
-
-                            <Text accessibilityRole="header">Bevestig wachtwoord</Text>
-                            <View style={styles.passwordContainer}>
-                                <TextInput
-                                    placeholder="Bevestig wachtwoord"
-                                    placeholderTextColor={placeholderColor}
-                                    secureTextEntry={!showConfirmPassword}
-                                    value={confirmPassword}
-                                    onChangeText={setConfirmPassword}
-                                    style={styles.passwordInput}
-                                    accessibilityLabel="Bevestig wachtwoord invulveld"
-                                    accessibilityHint="Voer je wachtwoord opnieuw in"
-                                    returnKeyType="done"
-                                />
-                                <TouchableOpacity
-                                    onPress={ConfirmVisibility}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={showConfirmPassword ? "Verberg wachtwoord" : "Toon wachtwoord"}>
-                                    <Feather
-                                        name={showConfirmPassword ? "eye" : "eye-off"}
-                                        size={20}
-                                        color="#888"
-                                        style={styles.eyeIcon}
-                                    />
-                                </TouchableOpacity>
-                            </View>
-                            <BasicButton
-                                text="Aanmelden"
-                                onPress={onSubmit}
-                                accessibilityLabel="Registreer jezelf"
-                                accessibilityHint="Druk om je registratie af te ronden"/>
-                        </ScrollView>
-                    </TouchableWithoutFeedback>)}
-            </KeyboardAvoidingView>
-        );
-    }
+                    </ScrollView>
+                </TouchableWithoutFeedback>)}
+        </KeyboardAvoidingView>
+    );
+}
 
 // Styling van de inputvelden en pagina
-    const styles = StyleSheet.create({
-        wrapper: {
-            flexGrow: 1,
-            padding: 24,
-            gap: 6,
-            justifyContent: "center",
-              shadowColor: "#000",
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.2,
-            shadowRadius: 4,
-            elevation: 2,
-        },
-        input: {
-            backgroundColor: "white",
-            borderColor: "gray",
-            borderWidth: 0,
-            padding: 12,
-            borderRadius: 6,
-            marginBottom: 16,
-              shadowColor: "#000",
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.2,
-            shadowRadius: 4,
-            elevation: 2,
-        },
-        container: {
-            flex: 1,
-        },
-        passwordContainer: {
-            flexDirection: "row",
-            alignItems: "center",
-            backgroundColor: "white",
-            borderRadius: 6,
-            paddingHorizontal: 12,
-            shadowColor: "#000",
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.2,
-            shadowRadius: 4,
-            elevation: 2,
-        },
-        passwordInput: {
-            flex: 1,
-            paddingVertical: 12,
-        },
-        eyeIcon: {
-            padding: 8,
-        },
-        feedbackContainer: {
-            flexDirection: "row",
-            flexWrap: "wrap",
-        },
-        ok: {
-            color: "green",
-            fontSize: 12,
-            width: "50%",
-        },
-        notOk: {
-            color: "red",
-            fontSize: 12,
-            width: "50%",
-        },
-    })
+const styles = StyleSheet.create({
+    wrapper: {
+        flexGrow: 1,
+        padding: 24,
+        gap: 6,
+        justifyContent: "center",
+        shadowColor: "#000",
+        shadowOffset: {width: 0, height: 2},
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    input: {
+        backgroundColor: "white",
+        borderColor: "gray",
+        borderWidth: 0,
+        padding: 12,
+        borderRadius: 6,
+        marginBottom: 16,
+        shadowColor: "#000",
+        shadowOffset: {width: 0, height: 2},
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    container: {
+        flex: 1,
+    },
+    passwordContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: "white",
+        borderRadius: 6,
+        paddingHorizontal: 12,
+        shadowColor: "#000",
+        shadowOffset: {width: 0, height: 2},
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    passwordInput: {
+        flex: 1,
+        paddingVertical: 12,
+    },
+    eyeIcon: {
+        padding: 8,
+    },
+    feedbackContainer: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+    },
+    ok: {
+        color: "green",
+        fontSize: 12,
+        width: "50%",
+    },
+    notOk: {
+        color: "red",
+        fontSize: 12,
+        width: "50%",
+    },
+})
