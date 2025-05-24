@@ -12,11 +12,11 @@ import {Picker} from '@react-native-picker/picker';
 
 export default function userScreen() {
     const navigation = useNavigation();
-    const id= 1
+    const id = 1
     // const {id} = useLocalSearchParams();
     const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
     const [modal, setModal] = useState(false);
-    const [selectedReason, setSelectedReason] = useState<string | null>(null);
+    const [reason, setReason] = useState<string | null>(null);
 
     useEffect(() => {
         (async () => {
@@ -51,11 +51,23 @@ export default function userScreen() {
                     transparent={true}
                     animationType="fade"
                     onRequestClose={() => setModal(false)}>
-                <View style={styles.modalContainer}>
-                    <View style={styles.modalWindow}>
-                    <Text>Blokkeer</Text>
+                    <View style={styles.modalContainer}>
+                        <View style={styles.modalWindow}>
+                            <Text style={styles.modalTitle}>Blokkeer</Text>
+                            <Text style={styles.modalText}>{userData.name} blokkeren?</Text>
+                            <Picker
+                                selectedValue={reason}
+                                onValueChange={itemValue => setReason(itemValue)}
+                                mode="dialog"
+                                style={styles.picker}>
+                                <Picker.Item label="Selecteer een reden" value=""/>
+                                <Picker.Item label="Spam" value="Spam"/>
+                                <Picker.Item label="Ongepast gedrag" value="Ongepast gedrag"/>
+                                <Picker.Item label="Geen student" value="Geen student"/>
+                                <Picker.Item label="Andere reden" value="Andere reden"/>
+                            </Picker>
+                        </View>
                     </View>
-                </View>
                 </Modal>
                 <BasicButton
                     text="Blokkeer gebruiker"
@@ -67,7 +79,8 @@ export default function userScreen() {
                 />
             </ScrollView>
         </View>
-    );
+    )
+        ;
 }
 
 const styles = StyleSheet.create({
@@ -120,6 +133,17 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         padding: 20,
         borderRadius: 10,
+        width: 300,
+    },
+    modalTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        marginBottom: 10,
+    },
+    modalText: {
+        marginBottom: 20,
+    },
+    picker: {
         width: 300,
     },
 });
