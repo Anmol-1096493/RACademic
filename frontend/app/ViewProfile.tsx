@@ -4,15 +4,19 @@ import {
 } from "react-native";
 import BasicButton from "../components/Button";
 import React, {useState, useEffect} from "react";
-import {Image} from "react-native";
+import {Image, Modal, TouchableOpacity} from "react-native";
 import {BASE_URL} from "@/src/constants";
 import {useNavigation, useLocalSearchParams} from 'expo-router';
 import axios from 'axios';
+import {Picker} from '@react-native-picker/picker';
 
-export default function profileScreen() {
+export default function userScreen() {
     const navigation = useNavigation();
-    const {id} = useLocalSearchParams();
+    const id= 1
+    // const {id} = useLocalSearchParams();
     const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
+    const [modal, setModal] = useState(false);
+    const [selectedReason, setSelectedReason] = useState<string | null>(null);
 
     useEffect(() => {
         (async () => {
@@ -28,11 +32,6 @@ export default function profileScreen() {
         })();
     }, [id]);
 
-    //Nog aanpassen
-    const blocking = () => {
-        (navigation as any).replace('login');
-    }
-
     return (
         <View style={{flex: 1}}>
             <View style={styles.header}/>
@@ -47,11 +46,21 @@ export default function profileScreen() {
                     <Text style={styles.name}>{userData.name}</Text>
                     <Text style={styles.email}>{userData.email}</Text>
                 </View>
-
+                <Modal
+                    visible={modal}
+                    transparent={true}
+                    animationType="fade"
+                    onRequestClose={() => setModal(false)}>
+                <View style={styles.modalContainer}>
+                    <View style={styles.modalWindow}>
+                    <Text>Blokkeer</Text>
+                    </View>
+                </View>
+                </Modal>
                 <BasicButton
                     text="Blokkeer gebruiker"
                     iconName="slash"
-                    onPress={blocking}
+                    onPress={() => setModal(true)}
                     accessibilityLabel="blokkeer gebruiker"
                     accessibilityHint="Druk om de gebruiker te blokkeren"
                     containerStyle={{width: 250, alignSelf: 'center', marginBottom: 25}}
@@ -100,6 +109,18 @@ const styles = StyleSheet.create({
     email: {
         fontSize: 16,
         color: '#525252',
+    },
+    modalContainer: {
+        flex: 1,
+        backgroundColor: 'transparent',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    modalWindow: {
+        backgroundColor: 'white',
+        padding: 20,
+        borderRadius: 10,
+        width: 300,
     },
 });
 
