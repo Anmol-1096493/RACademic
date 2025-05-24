@@ -4,7 +4,8 @@ from backend.models.gebruiker import Gebruiker
 import os
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
-from backend.models.bron import Bron,Tag
+from backend.models.bron import Bron
+from backend.models.tag import Tag
 from flask_cors import CORS
 from backend.models.favorites import Favoriet
 
@@ -119,15 +120,18 @@ def get_user_info():
         "aangemaakt_op": gebruiker.aangemaakt_op.isoformat() if gebruiker.aangemaakt_op else None
     }), 200
 
-@app.route('/view-profile', methods=['GET'])
-def get_user_profile():
-    email = request.args.get('email')
-    gebruiker = Gebruiker.query.filter_by(email=email).first()
+@app.route('/user/<int:user_id>', methods=['GET'])
+def get_user_profile(user_id):
+    gebruiker = Gebruiker.query.get(user_id)
+
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     return jsonify({
+        "user_id": gebruiker.id,
+        "displaynaam": gebruiker.displaynaam,
         "email": gebruiker.email,
-    })
+        "is_admin": gebruiker.is_admin,
+    }), 200
 
 @app.route('/account', methods=['POST'])
 def update_account():
