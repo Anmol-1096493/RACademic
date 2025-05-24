@@ -168,6 +168,9 @@ def get_favorites(gebruiker_id):
 
     for f in favorieten:
         bron = f.bron
+        reactie = Reactie.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron.id).first()
+        user_reactie = reactie.type if reactie else None
+
         result.append({
             "id": bron.id,
             "user_id": bron.gebruiker_id,
@@ -177,7 +180,7 @@ def get_favorites(gebruiker_id):
             "tags": [tag.naam for tag in bron.tags],
             "like": bron.like,
             "dislike": bron.dislike,
-            "userReaction": None,
+            "userReaction": user_reactie,
             "isFavorite": True
         })
 
@@ -193,25 +196,65 @@ def delete_favorite(gebruiker_id, bron_id):
     return jsonify({"message": "Bron niet gevonden"}), 404
 
 @app.route('/reactions', methods=['POST'])
-def send_reaction():
+def reactions():
     data = request.get_json()
-    bron_id = data.get('bron_id')
-    user_id = data.get('gebruiker_id')
+    try:
+        bron_id = int(data.get('bron_id'))
+        user_id = int(data.get('gebruiker_id'))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Ongeldige bron_id of gebruiker_id"}), 400
+
     reaction = data.get('reactie')
 
-    bron = Bron.query.get(bron_id)
+    print("User ID:", user_id)
+    print("Bron ID:", bron_id)
+    print("Reaction type:", reaction)
+
+    bron = db.session.get(Bron, bron_id)
     if not bron:
         return jsonify({"error": "Bron niet gevonden"}), 404
 
     existing_reaction = Reactie.query.filter_by(bron_id=bron_id, gebruiker_id=user_id).first()
+
     if existing_reaction:
-        db.session.delete(existing_reaction)
+        print("Bestaande reactie gevonden:", existing_reaction.type)
+        if existing_reaction.type != reaction:
+            if existing_reaction.type == 'like':
+                bron.like = max(bron.like - 1, 0)
+            elif existing_reaction.type == 'dislike':
+                bron.dislike = max(bron.dislike - 1, 0)
 
-    new_reaction = Reactie(reactie=reaction, gebruiker_id=user_id, bron_id=bron_id)
-    db.session.add(new_reaction)
-    db.session.commit()
+            if reaction == 'like':
+                bron.like += 1
+            elif reaction == 'dislike':
+                bron.dislike += 1
 
-    return jsonify({"message": "Reactie opgeslagen"}), 200
+            existing_reaction.type = reaction
+        else:
+            print("Reactie onveranderd, geen teller update nodig")
+    else:
+        print("Geen bestaande reactie, toevoegen nieuwe")
+        new_reaction = Reactie(type=reaction, gebruiker_id=user_id, bron_id=bron_id)
+        db.session.add(new_reaction)
+
+        if reaction == 'like':
+            bron.like += 1
+        elif reaction == 'dislike':
+            bron.dislike += 1
+
+    try:
+        db.session.commit()
+        print("Commit succesvol")
+    except Exception as e:
+        print("Fout bij commit:", e)
+        db.session.rollback()
+        return jsonify({"error": "Database fout"}), 500
+
+    return jsonify({
+        "message": "Reactie opgeslagen",
+        "likes": bron.like,
+        "dislikes": bron.dislike
+    }), 200
 
 
 

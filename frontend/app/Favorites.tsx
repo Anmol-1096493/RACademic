@@ -25,7 +25,7 @@ const SendReaction = async (
   bron_id: string,
   gebruiker_id: number,
   reactie: "like" | "dislike" | null
-) => {
+): Promise<{ likes: number; dislikes: number } | null> => {
   try {
     const response = await fetch("http://localhost:5000/reactions", {
       method: "POST",
@@ -35,10 +35,16 @@ const SendReaction = async (
       body: JSON.stringify({ bron_id, gebruiker_id, reactie }),
     });
 
+    if (!response.ok) {
+      console.error("Reactie niet opgeslagen");
+      return null;
+    }
+
     const data = await response.json();
-    console.log("Reactie van server:", data);
+    return { likes: data.likes, dislikes: data.dislikes };
   } catch (err) {
     console.error("Fout bij het versturen van reactie:", err);
+    return null;
   }
 };
 
@@ -72,34 +78,44 @@ export default function FavoritesScreen() {
     const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
 
 
-    const toggleReaction = (id: string, type: "like" | "dislike") => {
-    setFavorites(prev =>
-      prev.map(item => {
-        if (item.id !== id) return item;
-
-        let nieuweReactie: "like" | "dislike" | null = type;
-
-        if (item.userReaction === type) {
-          nieuweReactie = null;
+    const toggleReaction = async (id: string, type: "like" | "dislike") => {
+  setFavorites(prev =>
+    prev.map(item => {
+      if (item.id !== id) return item;
+      let nieuweReactie: "like" | "dislike" | null = type;
+      if (item.userReaction === type) {
+        nieuweReactie = null;
       }
-
-
-      SendReaction(id, gebruiker_id, nieuweReactie);
-
       return {
         ...item,
-        likes:
-          item.likes + (type === "like"
-            ? (item.userReaction === "like" ? -1 : 1)
-            : item.userReaction === "like" ? -1 : 0),
-        dislikes:
-          item.dislikes + (type === "dislike"
-            ? (item.userReaction === "dislike" ? -1 : 1)
-            : item.userReaction === "dislike" ? -1 : 0),
         userReaction: nieuweReactie,
       };
     })
   );
+
+  const result = await SendReaction(id, gebruiker_id, type);
+
+  if (result) {
+
+    setFavorites(prev =>
+      prev.map(item => {
+        if (item.id !== id) return item;
+        return {
+          ...item,
+          likes: result.likes,
+          dislikes: result.dislikes,
+          userReaction: type,
+        };
+      })
+    );
+  } else {
+    setFavorites(prev =>
+      prev.map(item => {
+        if (item.id !== id) return item;
+        return { ...item };
+      })
+    );
+  }
 };
 
     const toggleFavorite = (id: string) => {
