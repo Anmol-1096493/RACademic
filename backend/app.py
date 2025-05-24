@@ -1,3 +1,4 @@
+import app
 from flask import Flask, request, jsonify, Blueprint
 from backend.databases.db import init_db, db
 from backend.models.gebruiker import Gebruiker
@@ -10,13 +11,15 @@ from backend.models.favorites import Favoriet
 
 
 sources_bp = Blueprint('sources', __name__)
-favorieten_bp = Blueprint('favorieten', __name__)
+
 
 app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
 CORS(app)
+
+
 
 @sources_bp.route('/sources', methods=['GET'])
 def get_sources():
@@ -157,8 +160,9 @@ def login_user():
     }), 200
 
 
-@favorieten_bp.route('/favorites/<int:gebruiker_id>', methods=['GET'])
+@app.route('/favorites/<int:gebruiker_id>', methods=['GET'])
 def get_favorites(gebruiker_id):
+    print(f"Favorieten opgehaald voor gebruiker: {gebruiker_id}")
     favorieten = Favoriet.query.filter_by(gebruiker_id=gebruiker_id).all()
     result = []
 
@@ -166,20 +170,19 @@ def get_favorites(gebruiker_id):
         bron = f.bron
         result.append({
             "id": bron.id,
-            "user": bron.gebruiker.displaynaam if bron.gebruiker else "Onbekend",
-            "time": bron.timestamp.strftime("%Y-%m-%d %H:%M") if bron.timestamp else None,
+            "user": bron.gebruiker.displaynaam if bron.gebruiker_id else "Onbekend",
             "title": bron.titel,
             "description": bron.beschrijving,
             "tags": [tag.naam for tag in bron.tags],
-            "likes": bron.likes,
-            "dislikes": bron.dislikes,
+            "like": bron.like,
+            "dislike": bron.dislike,
             "userReaction": None,
             "isFavorite": True
         })
 
     return jsonify(result), 200
 
-@favorieten_bp.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
+@app.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
 def delete_favorite(gebruiker_id, bron_id):
     favoriet = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
     if favoriet:

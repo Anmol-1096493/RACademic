@@ -27,10 +27,18 @@ export default function FavoritesScreen() {
   useEffect(() => {
     fetch(`http://localhost:5000/favorites/${gebruiker_id}`)
       .then(res => res.json())
-      .then(data => setFavorites(data))
+      .then((data: any[]) => {
+        const mappedData: FavoriteItem[] = data.map((item: any): FavoriteItem => ({
+          ...item,
+          likes: item.like,
+          dislikes: item.dislike,
+          time: item.time || item.timestamp || "",
+          id: item.id.toString()
+        }));
+        setFavorites(mappedData);
+      })
       .catch(err => console.error("Fout bij ophalen favorieten:", err));
   }, []);
-
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
