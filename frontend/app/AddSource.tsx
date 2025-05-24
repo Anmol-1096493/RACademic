@@ -201,6 +201,7 @@ export default function AddSourceScreen() {
                 onValueChange={itemValue => setType(itemValue)}
                 mode="dialog"
                 style={styles.picker}>
+                <Picker.Item label="Selecteer type" value=""/>
                 <Picker.Item label="Boek" value="boek"/>
                 <Picker.Item label="Artikel" value="artikel"/>
                 <Picker.Item label="Video" value="video"/>
