@@ -171,6 +171,11 @@ export default function HomeScreen() {
                                     <Text style={{color: "blue", fontSize: 18}}>Adding source</Text>
                                 </TouchableOpacity>
                             </Link>
+                            <Link href="/ViewProfile" asChild>
+                                <TouchableOpacity>
+                                    <Text style={{color: "blue", fontSize: 18}}>View profile</Text>
+                                </TouchableOpacity>
+                            </Link>
                             <BasicButton
                                 text="Log in"
                                 onPress={handleLogin}
