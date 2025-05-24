@@ -21,6 +21,27 @@ interface FavoriteItem {
 
 const screenWidth = Dimensions.get('window').width;
 
+const SendReaction = async (
+  bron_id: string,
+  gebruiker_id: number,
+  reactie: "like" | "dislike" | null
+) => {
+  try {
+    const response = await fetch("http://localhost:5000/reactions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ bron_id, gebruiker_id, reactie }),
+    });
+
+    const data = await response.json();
+    console.log("Reactie van server:", data);
+  } catch (err) {
+    console.error("Fout bij het versturen van reactie:", err);
+  }
+};
+
 export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
   const gebruiker_id = 1;
