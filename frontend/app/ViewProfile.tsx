@@ -68,11 +68,6 @@ const styles = StyleSheet.create({
         paddingBottom: 20,
         alignItems: "center",
     },
-    headerText: {
-        color: 'white',
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
     container: {
         flex: 1,
         paddingHorizontal: 20,
@@ -105,26 +100,6 @@ const styles = StyleSheet.create({
     email: {
         fontSize: 16,
         color: '#525252',
-    },
-    section: {
-        backgroundColor: "#F7EEDF",
-        borderRadius: 3,
-        padding: 1,
-        marginBottom: 20,
-    },
-    row: {
-        paddingVertical: 12,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingHorizontal: 20,
-        backgroundColor: 'white',
-        borderBottomWidth: 1,
-        borderBottomColor: '#eee',
-    },
-    rowText: {
-        fontSize: 16,
-        color: '#232121',
     },
 });
 
