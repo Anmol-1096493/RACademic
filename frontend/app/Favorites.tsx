@@ -3,6 +3,7 @@ import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput, Dimensi
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../components/GradientHeart';
+import {BASE_URL} from "@/src/constants";
 
 
 interface FavoriteItem {
@@ -27,7 +28,7 @@ const SendReaction = async (
   reactie: "like" | "dislike" | null
 ): Promise<{ likes: number; dislikes: number } | null> => {
   try {
-    const response = await fetch("http://localhost:5000/reactions", {
+    const response = await fetch(`${BASE_URL}/reactions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -53,7 +54,7 @@ export default function FavoritesScreen() {
   const gebruiker_id = 1;
 
   useEffect(() => {
-    fetch(`http://localhost:5000/favorites/${gebruiker_id}`)
+    fetch(`${BASE_URL}/favorites/${gebruiker_id}`)
       .then(res => res.json())
       .then((data: any[]) => {
         const mappedData: FavoriteItem[] = data.map((item: any): FavoriteItem => ({
@@ -129,7 +130,7 @@ export default function FavoritesScreen() {
     const confirmRemoveFavorite = () => {
   if (!selectedItemId) return;
 
-  fetch(`http://localhost:5000/favorites/${gebruiker_id}/${selectedItemId}`, {
+  fetch(`${BASE_URL}/favorites/${gebruiker_id}/${selectedItemId}`, {
     method: "DELETE",
   })
     .then(res => {
