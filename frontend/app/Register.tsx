@@ -15,6 +15,8 @@ import {
 } from "react-native";
 import BasicButton from "@/components/Button";
 import {Feather} from "@expo/vector-icons";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect } from 'react';
 import { BASE_URL } from "@/src/constants";
 
 export default function Register() {
@@ -24,6 +26,16 @@ export default function Register() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [isCurrentUserAdmin, setIsCurrentUserAdmin] = useState(false);
+    useEffect(() => {
+    const checkAdmin = async () => {
+        const rol = await AsyncStorage.getItem("userRole");
+        setIsCurrentUserAdmin(rol === "admin");
+    };
+    checkAdmin();
+    }, []);
+
+    const [maakAdminAan, setMaakAdminAan] = useState(false);
 
     // Wachtwoord oog-icon en state
     const [showPassword, setShowPassword] = useState(false);
@@ -93,12 +105,12 @@ export default function Register() {
             Alert.alert("Wachtwoorden komen niet overeen")
             return;
         }
-        // De data die verstuurd wordt
+
         const payload = {
             email,
             wachtwoord: password,
             displaynaam,
-            is_admin: false,
+            is_admin: maakAdminAan,
         };
 
         try {
@@ -219,6 +231,27 @@ export default function Register() {
                                 />
                             </TouchableOpacity>
                         </View>
+                        {isCurrentUserAdmin && (
+    <View style={{ marginVertical: 16 }}>
+        <Text>Admin aanmaken?</Text>
+        <TouchableOpacity
+            onPress={() => setMaakAdminAan(!maakAdminAan)}
+            style={{
+                marginTop: 8,
+                padding: 10,
+                borderWidth: 1,
+                borderColor: "#888",
+                backgroundColor: maakAdminAan ? "#4CAF50" : "#f0f0f0",
+                borderRadius: 6,
+            }}
+        >
+            <Text style={{ textAlign: "center", color: maakAdminAan ? "#fff" : "#000" }}>
+                {maakAdminAan ? "Ja, maak admin" : "Nee"}
+            </Text>
+        </TouchableOpacity>
+    </View>
+)}
+
                         <BasicButton
                             text="Aanmelden"
                             onPress={onSubmit}

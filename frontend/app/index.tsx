@@ -52,6 +52,7 @@ export default function HomeScreen() {
             if (response.ok) {
                 await AsyncStorage.setItem("userEmail", data.user.email);
                 await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
+                await AsyncStorage.setItem("userRole", data.user.rol);
                 Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
                 setEmail("");
                 setPassword("");
