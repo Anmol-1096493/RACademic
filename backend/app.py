@@ -2,6 +2,8 @@ from flask import Flask, request, jsonify, Blueprint
 from backend.databases.db import init_db, db
 from backend.models.gebruiker import Gebruiker
 import os
+from flask_session import Session
+from flask import session
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from backend.models.bron import Bron
@@ -19,6 +21,9 @@ load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
 CORS(app)
+app.secret_key = "acces"
+app.config["SESSION_TYPE"] = "filesystem"
+Session(app)
 
 @sources_bp.route('/sources', methods=['GET'])
 def get_sources():
@@ -199,11 +204,16 @@ def login_user():
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
         return jsonify({"message": "Wachtwoord is onjuist."}), 404
+
+    session['user'] = gebruiker.email
+    session['role'] = "admin" if gebruiker.is_admin else "user"
+
     return jsonify({
         "message": "Succesvol ingelogd",
         "user": {
             "email": gebruiker.email,
             "displaynaam": gebruiker.displaynaam,
+            "rol": session['role']
         }
     }), 200
 
