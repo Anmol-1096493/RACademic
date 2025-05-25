@@ -17,7 +17,7 @@ export default function userScreen() {
     const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
     const [modal, setModal] = useState(false);
     const [reason, setReason] = useState<string | null>(null);
-
+    const [isBlocked, setIsBlocked] = useState(false);
     useEffect(() => {
         (async () => {
             try {
@@ -26,6 +26,8 @@ export default function userScreen() {
                     name: response.data.displaynaam,
                     email: response.data.email,
                 });
+                const checkBlocked = await axios.get(`${BASE_URL}/blocked-users?email=${response.data.email}`);
+                setIsBlocked(checkBlocked.data.isBlocked);
             } catch (error) {
                 console.log("Fout bij ophalen profielgegevens:", error);
             }
@@ -40,10 +42,25 @@ export default function userScreen() {
                 reden: reason,
             });
             Alert.alert("Voltooid", "Gebruiker is geblokkeerd");
+            setIsBlocked(true);
             setModal(false);
         } catch (error) {
             console.log("Fout bij blokkeren gebruiker:", error);
             Alert.alert("Fout", "Fout bij blokkeren gebruiker");
+        }
+    }
+
+    const unblockUser = async () => {
+        try {
+            await axios.post(`${BASE_URL}/unblock-user`, {
+                email: userData.email,
+            });
+            Alert.alert("Voltooid", "Gebruiker is gedeblokkeerd");
+            setIsBlocked(false);
+            setModal(false);
+        } catch (error) {
+            console.log("Fout bij deblokkeren gebruiker:", error);
+            Alert.alert("Fout", "Fout bij deblokkeren gebruiker");
         }
     }
 
@@ -95,11 +112,17 @@ export default function userScreen() {
                 </View>
             </Modal>
             <BasicButton
-                text="Blokkeer gebruiker"
+                text={isBlocked ? "Deblokkeren" : "Blokkeer gebruiker"}
                 iconName="slash"
-                onPress={() => setModal(true)}
-                accessibilityLabel="blokkeer gebruiker"
-                accessibilityHint="Druk om de gebruiker te blokkeren"
+                onPress={() => {
+                    if (isBlocked) {
+                        unblockUser()
+                    } else {
+                        setModal(true)
+                    }
+                }}
+                accessibilityLabel={isBlocked ? "deblokkeer gebruiker" : "blokkeer gebruiker"}
+                accessibilityHint="Druk om de gebruiker te blokkeren of the deblokkeren"
                 containerStyle={{width: 250, alignSelf: 'center', marginBottom: 25}}
             />
         </View>

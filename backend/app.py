@@ -163,12 +163,31 @@ def block_user():
     data = request.get_json()
     email = data.get('email')
     reden = data.get('reden')
-    if not email:
-        return jsonify({"message": "Email niet gevonden"}), 400
     blocked = BlockedEmail(email=email, reden=reden)
     db.session.add(blocked)
     db.session.commit()
     return jsonify({"message": "Gebruiker geblokkeerd"}), 201
+
+@app.route('/blocked-users', methods=['GET'])
+def blocked_users():
+    email=request.args.get('email')
+    if not email:
+        return jsonify({"isBlocked": False})
+    blocked = BlockedEmail.query.filter_by(email=email).first() is not None
+    return jsonify({"isBlocked": blocked})
+
+@app.route('/unblock-user', methods=['POST'])
+def unblock_user():
+    data = request.get_json()
+    email = data.get('email')
+    if not email:
+        return jsonify({"message": "Email niet gevonden"}), 400
+    blocked = BlockedEmail.query.filter_by(email=email).first()
+    if not blocked:
+        return jsonify({"message": "Gebruiker niet geblokkeerd"}), 404
+    db.session.delete(blocked)
+    db.session.commit()
+    return jsonify({"message": "Gebruiker gedeblokkeerd"}), 200
 
 @app.route('/login', methods=['POST'])
 def login_user():
