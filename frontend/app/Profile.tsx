@@ -9,142 +9,154 @@ import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
 import {BASE_URL} from "@/src/constants";
 import { useNavigation } from 'expo-router';
+import { useRouter } from "expo-router";
 import axios from 'axios';
 import { Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
+export default function ProfileScreen() {
+  const router = useRouter();
+  const [userData, setUserData] = useState({ name: "Naam", email: "email@hr.nl" });
+  const [userRole, setUserRole] = useState<string | null>(null);
 
-export default function profileScreen() {
-    // kunnen navigeren naar andere pagina's || gebruikerinfo en als het aangepast wordt.
-    const navigation = useNavigation();
-    const [userData, setUserData] = useState({ name: 'Naam', email: 'email@hr.nl'})
-    const [userRole, setUserRole] = useState(null);
-
-
-    //backend.
-    useEffect(() => {
+  useEffect(() => {
     const fetchProfileData = async () => {
-        try {
-            const storedRole = await AsyncStorage.getItem('userRole');
-            const storedEmail = await AsyncStorage.getItem('userEmail');
-            if (!storedEmail) {
-                console.log("Geen email gevonden");
-                return;
-            }
-            const response = await axios.get(`${BASE_URL || "http://localhost:8080"}/profile?email=${storedEmail}`);
-            setUserData({
-                name: response.data.displaynaam,
-                email: response.data.email,
-            });
-            setUserRole(storedRole);
-        } catch (error) {
-            console.log("Fout bij ophalen profielgegevens:", error);
+      try {
+        const storedRole = await AsyncStorage.getItem("userRole");
+        const storedEmail = await AsyncStorage.getItem("userEmail");
+        if (!storedEmail) {
+          console.log("Geen email gevonden");
+          return;
         }
+        const response = await axios.get(`${BASE_URL}/profile?email=${storedEmail}`);
+        setUserData({
+          name: response.data.displaynaam,
+          email: response.data.email,
+        });
+        setUserRole(storedRole);
+      } catch (error) {
+        console.log("Fout bij ophalen profielgegevens:", error);
+      }
     };
     fetchProfileData();
-}, []);
+  }, []);
 
-    const handleLogout = () => {
-        (navigation as any).replace('login');
-    }
+  const handleLogout = () => {
+    router.replace('/login');
+  };
 
-    return (
-        <View style={{ flex: 1 }}>
-        <View style={styles.header}/>
-        <ScrollView contentContainerStyle={styles.container}>
-            <View style={styles.profilePicture}>
-                <View style={styles.avatar}>
-                    <Image
-                        source={require("../assets/images/profile.png")}
-                        style={styles.avatarImage}
-                    />
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={styles.header} />
+      <ScrollView contentContainerStyle={styles.container}>
+        <View style={styles.profilePicture}>
+          <View style={styles.avatar}>
+            <Image
+              source={require("../assets/images/profile.png")}
+              style={styles.avatarImage}
+            />
+          </View>
+          <Text style={styles.name}>{userData.name}</Text>
+          <Text style={styles.email}>{userData.email}</Text>
+        </View>
+
+        <View style={styles.section}>
+          <Link href="/PersonalInfo" asChild>
+            <Pressable style={styles.row}>
+              <View style={{ flexDirection: "row", alignItems: "center" }}>
+                <Image
+                  source={require("../assets/images/info.png")}
+                  style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
+                />
+                <Text style={styles.rowText}> Persoonlijke informatie</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="gray" />
+            </Pressable>
+          </Link>
+
+          <Link href="/Account" asChild>
+            <Pressable style={styles.row}>
+              <View style={{ flexDirection: "row", alignItems: "center" }}>
+                <Image
+                  source={require("../assets/images/account.png")}
+                  style={{ width: 25, height: 25, marginRight: 15, resizeMode: "contain" }}
+                />
+                <Text style={styles.rowText}>Account</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="gray" />
+            </Pressable>
+          </Link>
+        </View>
+
+        {userRole === "admin" && (
+          <>
+            <Link href="/admin/BlockedAccounts" asChild>
+              <Pressable style={styles.row}>
+                <View style={{ flexDirection: "row", alignItems: "center" }}>
+                  <Image
+                    source={require("../assets/images/blockedusers.png")}
+                    style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
+                  />
+                  <Text style={styles.rowText}>Geblokkeerde accounts</Text>
                 </View>
-                <Text  style={styles.name}>{userData.name}</Text>
-                <Text style={styles.email}>{userData.email}</Text>
-            </View>
+                <Ionicons name="chevron-forward" size={20} color="gray" />
+              </Pressable>
+            </Link>
 
-            <View style={styles.section}>
-                <Link href="/PersonalInfo" asChild>
-                <Pressable style={styles.row}>
-                    <View style={{ flexDirection: "row", alignItems: "center" }}>
-                        <Image
-                            source={require("../assets/images/info.png")}
-                            style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
-                        />
-                        <Text style={styles.rowText}> Persoonlijke informatie</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={20} color="gray" />
-                </Pressable>
-                </Link>
+            <Link href="/admin/Register" asChild>
+              <Pressable style={styles.row}>
+                <View style={{ flexDirection: "row", alignItems: "center" }}>
+                  <Image
+                    source={require("../assets/images/admintools.png")}
+                    style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
+                  />
+                  <Text style={styles.rowText}>Admin tools</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color="gray" />
+              </Pressable>
+            </Link>
+          </>
+        )}
 
-                <Link href="/Account" asChild>
-                <Pressable style={styles.row}>
-                    <View style={{ flexDirection: "row", alignItems: "center" }}>
-                        <Image
-                            source={require("../assets/images/account.png")}
-                            style={{ width: 25, height: 25, marginRight: 15, resizeMode: "contain" }}
-                        />
-                        <Text style={styles.rowText}>Account</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={20} color="gray" />
-                </Pressable>
-                </Link>
-            </View>
-
-            {{userRole === "admin" && (
-                <>
-                <Link href="/admin/BlockedAccounts" asChild>
-                    <Pressable style={styles.row}>
-                        <View style={{ flexDirection: "row", alignItems: "center" }}>
-                            <Image
-                                source={require("../assets/images/blockedusers.png")}
-                                style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
-                            />
-                            <Text style={styles.rowText}>Geblokkeerde accounts</Text>
-                        </View>
-                        <Ionicons name="chevron-forward" size={20} color="gray" />
-                    </Pressable>
-                </Link>
-
+        {userRole !== "admin" && (
+          <>
             <Text style={styles.support}>Support</Text>
             <View style={styles.section}>
-                <Link href="/Contact" asChild>
+              <Link href="/Contact" asChild>
                 <Pressable style={styles.row}>
-                    <View style={{ flexDirection: "row", alignItems: "center" }}>
-                        <Image
-                            source={require("../assets/images/contact.png")}
-                            style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
-                        />
-                        <Text style={styles.rowText}> Contact</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={20} color="gray" />
+                  <View style={{ flexDirection: "row", alignItems: "center" }}>
+                    <Image
+                      source={require("../assets/images/contact.png")}
+                      style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
+                    />
+                    <Text style={styles.rowText}> Contact</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
-                    </Link>
+              </Link>
 
-
-                <Link href="/Help" asChild>
+              <Link href="/Help" asChild>
                 <Pressable style={styles.row}>
-                    <View style={{ flexDirection: "row", alignItems: "center" }}>
-                        <Image
-                            source={require("../assets/images/help.png")}
-                            style={{ width: 23, height: 23, marginRight: 13, resizeMode: "contain" }}
-                        />
-                        <Text style={styles.rowText}> Help</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={20} color="gray" />
+                  <View style={{ flexDirection: "row", alignItems: "center" }}>
+                    <Image
+                      source={require("../assets/images/help.png")}
+                      style={{ width: 23, height: 23, marginRight: 13, resizeMode: "contain" }}
+                    />
+                    <Text style={styles.rowText}> Help</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={20} color="gray" />
                 </Pressable>
-                </Link>
+              </Link>
             </View>
 
-            <BasicButton
-                text="Uitloggen"
-                onPress={handleLogout}
-            />
-        </ScrollView>
-        </View>
-    );
+            <BasicButton text="Uitloggen" onPress={handleLogout} />
+          </>
+        )}
+      </ScrollView>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
