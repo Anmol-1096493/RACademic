@@ -12,8 +12,7 @@ import {Feather} from "@expo/vector-icons";
 
 export default function userScreen() {
     const navigation = useNavigation();
-    const id = 10
-    // const {id} = useLocalSearchParams();
+    const {id} = useLocalSearchParams();
     const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
     const [modal, setModal] = useState(false);
     const [reason, setReason] = useState<string | null>(null);
