@@ -10,22 +10,29 @@ import axios from 'axios';
 import {Picker} from '@react-native-picker/picker';
 import {Feather} from "@expo/vector-icons";
 
+axios.defaults.withCredentials = true;
+
 export default function userScreen() {
     const navigation = useNavigation();
     const {id} = useLocalSearchParams();
+    const [rol, setRol] = useState("user");
     const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
     const [modal, setModal] = useState(false);
     const [reason, setReason] = useState<string | null>(null);
     const [isBlocked, setIsBlocked] = useState(false);
+
     useEffect(() => {
         (async () => {
             try {
-                const response = await axios.get(`${BASE_URL}/user/${id}`);
+                const meResponse = await axios.get(`${BASE_URL}/me`, { withCredentials: true } );
+                setRol(meResponse.data.role);
+
+                const userResponse = await axios.get(`${BASE_URL}/user/${id}`);
                 setUserData({
-                    name: response.data.displaynaam,
-                    email: response.data.email,
+                    name: userResponse.data.displaynaam,
+                    email: userResponse.data.email,
                 });
-                const checkBlocked = await axios.get(`${BASE_URL}/blocked-users?email=${response.data.email}`);
+                const checkBlocked = await axios.get(`${BASE_URL}/blocked-users?email=${userResponse.data.email}`);
                 setIsBlocked(checkBlocked.data.isBlocked);
             } catch (error) {
                 console.log("Fout bij ophalen profielgegevens:", error);
@@ -110,6 +117,7 @@ export default function userScreen() {
                     </View>
                 </View>
             </Modal>
+            {rol === "admin" && (
             <BasicButton
                 text={isBlocked ? "Deblokkeren" : "Blokkeer gebruiker"}
                 iconName="slash"
@@ -123,7 +131,7 @@ export default function userScreen() {
                 accessibilityLabel={isBlocked ? "deblokkeer gebruiker" : "blokkeer gebruiker"}
                 accessibilityHint="Druk om de gebruiker te blokkeren of the deblokkeren"
                 containerStyle={{width: 250, alignSelf: 'center', marginBottom: 25}}
-            />
+            />)}
         </View>
     );
 }

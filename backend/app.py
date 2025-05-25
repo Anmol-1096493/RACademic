@@ -25,6 +25,17 @@ app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
 
+@app.route('/me', methods=['GET'])
+def get_me():
+    if 'user' not in session:
+        return jsonify({"message": "Geen ingelogd user."}), 401
+    user = Gebruiker.query.filter_by(email=session['user']).first()
+    return jsonify({
+        "email": user.email,
+        "displaynaam": user.displaynaam,
+        "rol": session.get('role')
+    }), 200
+
 @sources_bp.route('/sources', methods=['GET'])
 def get_sources():
     bronnen = Bron.query.all()
@@ -165,6 +176,8 @@ def update_account():
 
 @app.route('/block-user', methods=['POST'])
 def block_user():
+    if session.get('role') != 'admin':
+        return jsonify({"message": "Geen toegang tot deze functie."}), 403
     data = request.get_json()
     email = data.get('email')
     reden = data.get('reden')
@@ -183,6 +196,8 @@ def blocked_users():
 
 @app.route('/unblock-user', methods=['POST'])
 def unblock_user():
+    if session.get('role') != 'admin':
+        return jsonify({"message": "Geen toegang tot deze functie."}), 403
     data = request.get_json()
     email = data.get('email')
     if not email:
