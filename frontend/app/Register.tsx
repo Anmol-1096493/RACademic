@@ -232,25 +232,25 @@ export default function Register() {
                             </TouchableOpacity>
                         </View>
                         {isCurrentUserAdmin && (
-    <View style={{ marginVertical: 16 }}>
-        <Text>Admin aanmaken?</Text>
-        <TouchableOpacity
-            onPress={() => setMaakAdminAan(!maakAdminAan)}
-            style={{
-                marginTop: 8,
-                padding: 10,
-                borderWidth: 1,
-                borderColor: "#888",
-                backgroundColor: maakAdminAan ? "#4CAF50" : "#f0f0f0",
-                borderRadius: 6,
-            }}
-        >
-            <Text style={{ textAlign: "center", color: maakAdminAan ? "#fff" : "#000" }}>
-                {maakAdminAan ? "Ja, maak admin" : "Nee"}
-            </Text>
-        </TouchableOpacity>
-    </View>
-)}
+                            <View style={{ marginVertical: 16 }}>
+                                <Text>Admin aanmaken?</Text>
+                                <TouchableOpacity
+                                    onPress={() => setMaakAdminAan(!maakAdminAan)}
+                                    style={{
+                                        marginTop: 8,
+                                        padding: 10,
+                                        borderWidth: 1,
+                                        borderColor: "#888",
+                                        backgroundColor: maakAdminAan ? "#4CAF50" : "#f0f0f0",
+                                        borderRadius: 6,
+                                    }}
+                                >
+                                    <Text style={{ textAlign: "center", color: maakAdminAan ? "#fff" : "#000" }}>
+                                        {maakAdminAan ? "Ja, maak admin" : "Nee"}
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+                        )}
 
                         <BasicButton
                             text="Aanmelden"

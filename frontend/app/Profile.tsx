@@ -20,12 +20,14 @@ export default function profileScreen() {
     // kunnen navigeren naar andere pagina's || gebruikerinfo en als het aangepast wordt.
     const navigation = useNavigation();
     const [userData, setUserData] = useState({ name: 'Naam', email: 'email@hr.nl'})
+    const [userRole, setUserRole] = useState(null);
 
 
     //backend.
     useEffect(() => {
     const fetchProfileData = async () => {
         try {
+            const storedRole = await AsyncStorage.getItem('userRole');
             const storedEmail = await AsyncStorage.getItem('userEmail');
             if (!storedEmail) {
                 console.log("Geen email gevonden");
@@ -36,11 +38,11 @@ export default function profileScreen() {
                 name: response.data.displaynaam,
                 email: response.data.email,
             });
+            setUserRole(storedRole);
         } catch (error) {
             console.log("Fout bij ophalen profielgegevens:", error);
         }
     };
-
     fetchProfileData();
 }, []);
 
@@ -90,6 +92,21 @@ export default function profileScreen() {
                 </Pressable>
                 </Link>
             </View>
+
+            {{userRole === "admin" && (
+                <>
+                <Link href="/admin/BlockedAccounts" asChild>
+                    <Pressable style={styles.row}>
+                        <View style={{ flexDirection: "row", alignItems: "center" }}>
+                            <Image
+                                source={require("../assets/images/blockedusers.png")}
+                                style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
+                            />
+                            <Text style={styles.rowText}>Geblokkeerde accounts</Text>
+                        </View>
+                        <Ionicons name="chevron-forward" size={20} color="gray" />
+                    </Pressable>
+                </Link>
 
             <Text style={styles.support}>Support</Text>
             <View style={styles.section}>
