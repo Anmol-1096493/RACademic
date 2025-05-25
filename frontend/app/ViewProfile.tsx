@@ -1,6 +1,5 @@
 import {
-    View, ScrollView,
-    Text, StyleSheet
+    View, Text, StyleSheet, Alert
 } from "react-native";
 import BasicButton from "../components/Button";
 import React, {useState, useEffect} from "react";
@@ -13,7 +12,7 @@ import {Feather} from "@expo/vector-icons";
 
 export default function userScreen() {
     const navigation = useNavigation();
-    const id = 1
+    const id = 10
     // const {id} = useLocalSearchParams();
     const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
     const [modal, setModal] = useState(false);
@@ -33,8 +32,23 @@ export default function userScreen() {
         })();
     }, [id]);
 
+    const blockUser = async () => {
+        if (!reason) return Alert.alert("Geen reden opgegeven", "Selecteer een reden");
+        try {
+            await axios.post(`${BASE_URL}/block-user`, {
+                email: userData.email,
+                reden: reason,
+            });
+            Alert.alert("Voltooid", "Gebruiker is geblokkeerd");
+            setModal(false);
+        } catch (error) {
+            console.log("Fout bij blokkeren gebruiker:", error);
+            Alert.alert("Fout", "Fout bij blokkeren gebruiker");
+        }
+    }
+
     return (
-        <ScrollView style={styles.container}>
+        <View style={styles.container}>
             <TouchableOpacity
                 onPress={() => navigation.goBack()}>
                 <Feather name="x-circle" size={30} color="#d3104c" style={{marginTop: 40, marginLeft: 15}}/>
@@ -70,10 +84,10 @@ export default function userScreen() {
                             <Picker.Item label="Andere reden" value="Andere reden"/>
                         </Picker>
                         <View style={styles.modalButtonContainer}>
-                            <TouchableOpacity>
+                            <TouchableOpacity onPress={() => setModal(false)}>
                                 <Text style={styles.cancelButton}>Annuleren</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity>
+                            <TouchableOpacity onPress={blockUser}>
                                 <Text style={styles.blockButton}>Blokkeren</Text>
                             </TouchableOpacity>
                         </View>
@@ -88,12 +102,13 @@ export default function userScreen() {
                 accessibilityHint="Druk om de gebruiker te blokkeren"
                 containerStyle={{width: 250, alignSelf: 'center', marginBottom: 25}}
             />
-        </ScrollView>
-);
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
     container: {
+        flex: 1,
         backgroundColor: "#FFFFFF",
     },
     profilePicture: {

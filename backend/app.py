@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from backend.models.bron import Bron
 from backend.models.tag import Tag
+from backend.models.blocked import BlockedEmail
 from flask_cors import CORS
 from backend.models.favorites import Favoriet
 
@@ -157,6 +158,17 @@ def update_account():
     db.session.commit()
     return jsonify({"message": "Accountgegevens succesvol bijgewerkt."}), 200
 
+@app.route('/block-user', methods=['POST'])
+def block_user():
+    data = request.get_json()
+    email = data.get('email')
+    reden = data.get('reden')
+    if not email:
+        return jsonify({"message": "Email niet gevonden"}), 400
+    blocked = BlockedEmail(email=email, reden=reden)
+    db.session.add(blocked)
+    db.session.commit()
+    return jsonify({"message": "Gebruiker geblokkeerd"}), 201
 
 @app.route('/login', methods=['POST'])
 def login_user():
@@ -175,7 +187,6 @@ def login_user():
             "displaynaam": gebruiker.displaynaam,
         }
     }), 200
-
 
 @favorieten_bp.route('/favorites/<int:gebruiker_id>', methods=['GET'])
 def get_favorites(gebruiker_id):
