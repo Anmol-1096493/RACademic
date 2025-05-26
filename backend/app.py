@@ -20,7 +20,7 @@ app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
-CORS(app)
+CORS(app, origins='*')
 app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
@@ -43,13 +43,13 @@ def get_sources():
     for b in bronnen:
         result.append({
             "id": b.id,
-            "user": b.gebruiker_displaynaam,
-            "time": b.timestamp.strftime("%H:%M"),
+            "user": b.gebruiker.displaynaam if b.gebruiker else "Onbekend",
+            "time": b.aangemaakt_op.strftime("%H:%M") if b.aangemaakt_op else "onbekend",
             "title": b.titel,
-            "description": b.omschrijving,
-            "tags": b.tags.split(","),
-            "likes": b.likes,
-            "dislikes": b.dislikes,
+            "description": b.beschrijving,
+            "tags": [tag.naam for tag in b.tags],
+            "likes": b.like,
+            "dislikes": b.dislike,
             "userReaction": None  # Later kun je dit koppelen aan login
         })
     return jsonify(result), 200
@@ -268,7 +268,9 @@ def delete_favorite(gebruiker_id, bron_id):
         return jsonify({"message": "Bron verwijderd"}), 200
     return jsonify({"message": "Bron niet gevonden"}), 404
 
+app.register_blueprint(sources_bp)
+app.register_blueprint(favorieten_bp)
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=True, host='0.0.0.0', port=5001)
