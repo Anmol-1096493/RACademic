@@ -117,6 +117,30 @@ def create_user():
         "message": "Gebruiker toegevoegd"
     }), 201
 
+@app.route('/login', methods=['POST'])
+def login_user():
+    data = request.get_json()
+    email = data.get('email')
+    wachtwoord = data.get('wachtwoord')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
+        return jsonify({"message": "Wachtwoord is onjuist."}), 404
+
+    session['user'] = gebruiker.email
+    session['role'] = "admin" if gebruiker.is_admin else "user"
+
+    return jsonify({
+        "message": "Succesvol ingelogd",
+        "user": {
+            "email": gebruiker.email,
+            "displaynaam": gebruiker.displaynaam,
+            "rol": session['role']
+        }
+    }), 200
+
+
 @app.route('/profile', methods=['GET'])
 def get_user():
     email = request.args.get('email')
@@ -213,29 +237,6 @@ def unblock_user():
     db.session.delete(blocked)
     db.session.commit()
     return jsonify({"message": "Gebruiker gedeblokkeerd"}), 200
-
-@app.route('/login', methods=['POST'])
-def login_user():
-    data = request.get_json()
-    email = data.get('email')
-    wachtwoord = data.get('wachtwoord')
-    gebruiker = Gebruiker.query.filter_by(email=email).first()
-    if not gebruiker:
-        return jsonify({"message": "Gebruiker niet gevonden."}), 404
-    if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
-        return jsonify({"message": "Wachtwoord is onjuist."}), 404
-
-    session['user'] = gebruiker.email
-    session['role'] = "admin" if gebruiker.is_admin else "user"
-
-    return jsonify({
-        "message": "Succesvol ingelogd",
-        "user": {
-            "email": gebruiker.email,
-            "displaynaam": gebruiker.displaynaam,
-            "rol": session['role']
-        }
-    }), 200
 
 @favorieten_bp.route('/favorites/<int:gebruiker_id>', methods=['GET'])
 def get_favorites(gebruiker_id):
