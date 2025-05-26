@@ -3,11 +3,13 @@ import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput, Dimensi
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../components/GradientHeart';
+import {BASE_URL} from "@/src/constants";
 
 
 interface FavoriteItem {
   id: string;
-  user: string;
+  user_id: number | string;
+  user_displaynaam: string;
   time: string;
   title: string;
   description: string;
@@ -20,17 +22,54 @@ interface FavoriteItem {
 
 const screenWidth = Dimensions.get('window').width;
 
+const SendReaction = async (
+  bron_id: string,
+  gebruiker_id: number,
+  reactie: "like" | "dislike" | null
+): Promise<{ likes: number; dislikes: number } | null> => {
+  try {
+    const response = await fetch(`${BASE_URL}/reactions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ bron_id, gebruiker_id, reactie }),
+    });
+
+    if (!response.ok) {
+      console.error("Reactie niet opgeslagen");
+      return null;
+    }
+
+    const data = await response.json();
+    return { likes: data.likes, dislikes: data.dislikes };
+  } catch (err) {
+    console.error("Fout bij het versturen van reactie:", err);
+    return null;
+  }
+};
+
 export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
   const gebruiker_id = 1;
 
   useEffect(() => {
-    fetch(`http://localhost:5000/favorites/${gebruiker_id}`)
+    fetch(`${BASE_URL}/favorites/${gebruiker_id}`)
       .then(res => res.json())
-      .then(data => setFavorites(data))
+      .then((data: any[]) => {
+        const mappedData: FavoriteItem[] = data.map((item: any): FavoriteItem => ({
+          ...item,
+          likes: item.like,
+          dislikes: item.dislike,
+          time: item.time || item.timestamp || "",
+          id: item.id.toString(),
+          user_id: item.user_id,
+          user_displaynaam: item.user_displaynaam
+        }));
+        setFavorites(mappedData);
+      })
       .catch(err => console.error("Fout bij ophalen favorieten:", err));
   }, []);
-
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -40,28 +79,45 @@ export default function FavoritesScreen() {
     const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
 
 
-    const toggleReaction = (id: string, type: "like" | "dislike") => {
+    const toggleReaction = async (id: string, type: "like" | "dislike") => {
+  setFavorites(prev =>
+    prev.map(item => {
+      if (item.id !== id) return item;
+      let nieuweReactie: "like" | "dislike" | null = type;
+      if (item.userReaction === type) {
+        nieuweReactie = null;
+      }
+      return {
+        ...item,
+        userReaction: nieuweReactie,
+      };
+    })
+  );
+
+  const result = await SendReaction(id, gebruiker_id, type);
+
+  if (result) {
+
     setFavorites(prev =>
       prev.map(item => {
         if (item.id !== id) return item;
-
-        if (item.userReaction === type) {
-          return {
-            ...item,
-            [type === "like" ? "likes" : "dislikes"]: item[type === "like" ? "likes" : "dislikes"] - 1,
-            userReaction: null
-          };
-        } else {
-          return {
-            ...item,
-            likes: item.likes + (type === "like" ? 1 : item.userReaction === "like" ? -1 : 0),
-            dislikes: item.dislikes + (type === "dislike" ? 1 : item.userReaction === "dislike" ? -1 : 0),
-            userReaction: type
-          };
-        }
+        return {
+          ...item,
+          likes: result.likes,
+          dislikes: result.dislikes,
+          userReaction: type,
+        };
       })
     );
-  };
+  } else {
+    setFavorites(prev =>
+      prev.map(item => {
+        if (item.id !== id) return item;
+        return { ...item };
+      })
+    );
+  }
+};
 
     const toggleFavorite = (id: string) => {
       setFavorites(prev =>
@@ -74,7 +130,7 @@ export default function FavoritesScreen() {
     const confirmRemoveFavorite = () => {
   if (!selectedItemId) return;
 
-  fetch(`http://localhost:5000/favorites/${gebruiker_id}/${selectedItemId}`, {
+  fetch(`${BASE_URL}/favorites/${gebruiker_id}/${selectedItemId}`, {
     method: "DELETE",
   })
     .then(res => {
@@ -197,7 +253,7 @@ export default function FavoritesScreen() {
           .map((item) => (
         <View key={item.id} style={styles.card}>
           <View style={styles.cardHeader}>
-            <Text style={styles.user}>{item.user}</Text>
+            <Text style={styles.user}>{item.user_displaynaam}</Text>
             <Text style={styles.time}>{item.time}</Text>
           </View>
 
