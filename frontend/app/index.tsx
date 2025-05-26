@@ -44,7 +44,6 @@ export default function HomeScreen() {
                     email: email,
                     wachtwoord: password
                 }),
-                credentials: "include"
             });
 
             const data = await response.json();
