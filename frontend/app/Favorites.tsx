@@ -6,6 +6,8 @@ import GradientHeart from '../components/GradientHeart';
 import {BASE_URL} from "@/src/constants";
 
 
+
+
 interface FavoriteItem {
   id: string;
   user_id: number | string;
@@ -57,6 +59,7 @@ export default function FavoritesScreen() {
     fetch(`${BASE_URL}/favorites/${gebruiker_id}`)
       .then(res => res.json())
       .then((data: any[]) => {
+        console.log("Favorieten data:", data);
         const mappedData: FavoriteItem[] = data.map((item: any): FavoriteItem => ({
           ...item,
           likes: item.like,

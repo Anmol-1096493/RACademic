@@ -14,7 +14,7 @@ from backend.models.favorites import Favoriet
 
 
 sources_bp = Blueprint('sources', __name__)
-favorieten_bp = Blueprint('favorieten', __name__)
+
 
 app = Flask(__name__)
 load_dotenv()
@@ -238,7 +238,7 @@ def unblock_user():
     db.session.commit()
     return jsonify({"message": "Gebruiker gedeblokkeerd"}), 200
 
-@favorieten_bp.route('/favorites/<int:gebruiker_id>', methods=['GET'])
+@app.route('/favorites/<int:gebruiker_id>', methods=['GET'])
 def get_favorites(gebruiker_id):
     favorieten = Favoriet.query.filter_by(gebruiker_id=gebruiker_id).all()
     result = []
@@ -248,19 +248,19 @@ def get_favorites(gebruiker_id):
         result.append({
             "id": bron.id,
             "user": bron.gebruiker.displaynaam if bron.gebruiker else "Onbekend",
-            "time": bron.timestamp.strftime("%Y-%m-%d %H:%M") if bron.timestamp else None,
+            "time": bron.aangemaakt_op.strftime("%Y-%m-%d %H:%M") if bron.aangemaakt_op else None,
             "title": bron.titel,
             "description": bron.beschrijving,
             "tags": [tag.naam for tag in bron.tags],
-            "likes": bron.likes,
-            "dislikes": bron.dislikes,
+            "like": bron.like,
+            "dislike": bron.dislike,
             "userReaction": None,
             "isFavorite": True
         })
 
     return jsonify(result), 200
 
-@favorieten_bp.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
+@app.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
 def delete_favorite(gebruiker_id, bron_id):
     favoriet = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
     if favoriet:
@@ -269,9 +269,12 @@ def delete_favorite(gebruiker_id, bron_id):
         return jsonify({"message": "Bron verwijderd"}), 200
     return jsonify({"message": "Bron niet gevonden"}), 404
 
+
+
+
 app.register_blueprint(sources_bp)
-app.register_blueprint(favorieten_bp)
+
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5001)
+    app.run(debug=True, host='0.0.0.0', port=5000)
