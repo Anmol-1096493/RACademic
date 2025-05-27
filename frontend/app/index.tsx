@@ -44,7 +44,6 @@ export default function HomeScreen() {
                     email: email,
                     wachtwoord: password
                 }),
-                credentials: "include"
             });
 
             const data = await response.json();
@@ -138,7 +137,8 @@ export default function HomeScreen() {
                                     />
                                 </TouchableOpacity>
                             </View>
-                            <View style={styles.optionsRow}>
+
+                            {/* } <View style={styles.optionsRow}>
                                 <TouchableOpacity
                                     style={styles.checkboxContainer}
                                     onPress={() => setRememberMe(!rememberMe)}
@@ -150,7 +150,7 @@ export default function HomeScreen() {
                                     )}
                                     <Text style={styles.checkboxLabel}>Onthoud mij</Text>
                                 </TouchableOpacity>
-                            </View>
+                            </View> */}
 
                             <Link href="/Favorites" asChild>
                                 <TouchableOpacity>

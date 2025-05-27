@@ -19,4 +19,7 @@ class Bron(db.Model):
     like = db.Column(db.Integer, default=DEFAULT_RATING)
     dislike = db.Column(db.Integer, default=DEFAULT_RATING)
     isbn = db.Column(db.String(13))
+
+    # relaties
     tags = db.relationship('Tag', secondary=bronnen_tags, backref=db.backref('bronnen', lazy='dynamic'))
+    gebruiker = db.relationship('Gebruiker', backref='bronnen')

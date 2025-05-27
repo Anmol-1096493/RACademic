@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../components/GradientHeart';
 import { useRouter } from "expo-router";
+import { BASE_URL } from "@/src/constants";
 
 interface Resource {
   id: string;
@@ -20,43 +21,45 @@ interface Resource {
 
 export default function SourcesScreen() {
   const router = useRouter();
-
-  const [resources, setResources] = useState<Resource[]>([
-    {
-      id: "1",
-      user: "Sophie Dev",
-      time: "3 min geleden",
-      title: "Inleiding tot Python",
-      description: "Een YouTube-video die basisprincipes van Python behandelt.",
-      tags: ["python", "programmeren"],
-      likes: 120,
-      dislikes: 3,
-      userReaction: null,
-      isFavorite: false,
-    },
-    {
-      id: "2",
-      user: "Artur Code",
-      time: "15 min geleden",
-      title: "React Native Tutorial",
-      description: "Uitlegvideo over het bouwen van apps met React Native.",
-      tags: ["react", "mobile"],
-      likes: 98,
-      dislikes: 1,
-      userReaction: null,
-      isFavorite: false,
-    },
-  ]);
-
+  const [resources, setResources] = useState<Resource[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchSources = async () => {
+      try {
+        const response = await fetch(`${BASE_URL}/sources`);
+        if (!response.ok) {
+          console.error("Fout bij ophalen bronnen:", response.status);
+          return;
+        }
+        const data = await response.json();
+        const mapped = data.map((item: any) => ({
+          id: item.id.toString(),
+          user: item.user,
+          time: item.time,
+          title: item.title,
+          description: item.description,
+          tags: item.tags || [],
+          likes: item.likes ?? 0,
+          dislikes: item.dislikes ?? 0,
+          userReaction: null,
+          isFavorite: false,
+        }));
+        setResources(mapped);
+      } catch (error) {
+        console.error("Fout bij ophalen bronnen:", error);
+      }
+    };
+    fetchSources();
+  }, []);
+
   const allTags = Array.from(new Set(resources.flatMap(r => r.tags)));
 
   const toggleReaction = (id: string, type: "like" | "dislike") => {
     setResources((prev) =>
       prev.map((item) => {
         if (item.id !== id) return item;
-
         if (item.userReaction === type) {
           return { ...item, [type === "like" ? "likes" : "dislikes"]: item[type === "like" ? "likes" : "dislikes"] - 1, userReaction: null };
         } else {
@@ -88,14 +91,8 @@ export default function SourcesScreen() {
   );
 
   return (
-    <LinearGradient
-      colors={["#B41E4B", "#D3104C", "#F53C46"]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 0, y: 1 }}
-      style={styles.container}
-    >
+    <LinearGradient colors={["#B41E4B", "#D3104C", "#F53C46"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.container}>
       <Text style={styles.title}>Bronnenoverzicht</Text>
-
       <View style={styles.searchRow}>
         <TextInput
           style={styles.searchBar}
@@ -104,7 +101,6 @@ export default function SourcesScreen() {
           onChangeText={setSearchQuery}
         />
       </View>
-
       <ScrollView>
         {filtered.map(item => (
           <TouchableOpacity
@@ -144,15 +140,14 @@ export default function SourcesScreen() {
             <View style={styles.footer}>
               <View style={styles.statsRow}>
                 <View style={styles.stat}>
-                <Ionicons name="eye" size={16} color="#444" />
-                <Text style={styles.statText}>125</Text>
+                  <Ionicons name="eye" size={16} color="#444" />
+                  <Text style={styles.statText}>125</Text>
+                </View>
+                <View style={styles.stat}>
+                  <Ionicons name="thumbs-up" size={16} color="#444" />
+                  <Text style={styles.statText}>{item.likes}</Text>
+                </View>
               </View>
-              <View style={styles.stat}>
-                <Ionicons name="thumbs-up" size={16} color="#444" />
-                <Text style={styles.statText}>{item.likes}</Text>
-              </View>
-            </View>
-
               <TouchableOpacity onPress={() => toggleFavorite(item.id)}>
                 {item.isFavorite ? (
                   <GradientHeart size={24} animate={true} />
