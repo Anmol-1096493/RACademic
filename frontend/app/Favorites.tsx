@@ -59,7 +59,6 @@ export default function FavoritesScreen() {
     fetch(`${BASE_URL}/favorites/${gebruiker_id}`)
       .then(res => res.json())
       .then((data: any[]) => {
-        console.log("Favorieten data:", data);
         const mappedData: FavoriteItem[] = data.map((item: any): FavoriteItem => ({
           ...item,
           likes: item.like,
@@ -88,15 +87,16 @@ export default function FavoritesScreen() {
       if (item.id !== id) return item;
       let nieuweReactie: "like" | "dislike" | null = type;
       if (item.userReaction === type) {
-        nieuweReactie = null;
+                 nieuweReactie = null;
       }
+
+
       return {
         ...item,
         userReaction: nieuweReactie,
       };
     })
   );
-
   const result = await SendReaction(id, gebruiker_id, type);
 
   if (result) {
@@ -121,6 +121,7 @@ export default function FavoritesScreen() {
     );
   }
 };
+
 
     const toggleFavorite = (id: string) => {
       setFavorites(prev =>
