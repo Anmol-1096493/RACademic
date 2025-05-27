@@ -271,7 +271,6 @@ def delete_favorite(gebruiker_id, bron_id):
 
 
 
-
 app.register_blueprint(sources_bp)
 
 
