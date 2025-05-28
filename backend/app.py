@@ -19,7 +19,7 @@ app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
-CORS(app, origins='*')
+CORS(app)
 app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
@@ -43,6 +43,7 @@ def get_sources():
         result.append({
             "id": b.id,
             "user": b.gebruiker.displaynaam if b.gebruiker else "Onbekend",
+            "user_Id": b.gebruiker.id if b.gebruiker else None,
             "time": b.aangemaakt_op.strftime("%H:%M") if b.aangemaakt_op else "onbekend",
             "title": b.titel,
             "description": b.beschrijving,
