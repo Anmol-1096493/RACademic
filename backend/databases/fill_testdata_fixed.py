@@ -1,5 +1,5 @@
-
 import psycopg2
+from backend.password_hashing import hash_password
 
 # Verbind met de PostgreSQL database
 conn = psycopg2.connect(
@@ -11,62 +11,64 @@ conn = psycopg2.connect(
 
 cur = conn.cursor()
 
+password_1 = hash_password('test123')
+password_2 = hash_password('test123')
+password_3 = hash_password('test123')
+
 try:
-    # Voeg likes en dislikes toe aan bestaande bronnen
     cur.execute('UPDATE bronnen SET "like" = 120, "dislike" = 3 WHERE id = 3;')
     cur.execute('UPDATE bronnen SET "like" = 98, "dislike" = 1 WHERE id = 4;')
 
-    # Voeg extra tags toe
-    cur.execute("INSERT INTO tags (naam) VALUES ('vue') ON CONFLICT DO NOTHING;")
-    cur.execute("INSERT INTO tags (naam) VALUES ('sql') ON CONFLICT DO NOTHING;")
+    cur.execute("INSERT INTO tags (naam) VALUES (%s) ON CONFLICT DO NOTHING;", ('vue',))
+    cur.execute("INSERT INTO tags (naam) VALUES (%s) ON CONFLICT DO NOTHING;", ('sql',))
 
-    # Haal de IDs van de net ingevoegde tags op
-    cur.execute("SELECT id FROM tags WHERE naam = 'vue'")
+    cur.execute("SELECT id FROM tags WHERE naam = %s;", ('vue',))
     vue_tag_id = cur.fetchone()[0]
-    cur.execute("SELECT id FROM tags WHERE naam = 'sql'")
+
+    cur.execute("SELECT id FROM tags WHERE naam = %s;", ('sql',))
     sql_tag_id = cur.fetchone()[0]
 
-    # Voeg extra gebruikers toe
     cur.execute("""
         INSERT INTO gebruikers (email, wachtwoord_hash, displaynaam, is_admin)
         VALUES
-        ('testuser1@hr.nl', 'test123', 'Test User 1', false),
-        ('testuser2@hr.nl', 'test123', 'Test User 2', false),
-        ('adminextra@hr.nl', 'admin123', 'Extra Admin', true)
+            (%s, %s, %s, %s),
+            (%s, %s, %s, %s),
+            (%s, %s, %s, %s)
         ON CONFLICT (email) DO NOTHING;
-    """)
+    """, (
+        'testuser1@hr.nl', password_1, 'Test User 1', False,
+        'testuser2@hr.nl', password_2, 'Test User 2', False,
+        'adminextra@hr.nl', password_3, 'Extra Admin', True
+    ))
 
-    # Voeg extra bronnen toe en bewaar hun gegenereerde IDs
     cur.execute("""
         INSERT INTO bronnen (titel, beschrijving, type, url, afbeelding_url, gebruiker_id, "like", "dislike")
-        VALUES ('Vue.js Inleiding', 'Leer Vue.js stap voor stap.', 'video', 'https://vuejs.org', '', 1, 33, 1)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         RETURNING id;
-    """)
+    """, ('Vue.js Inleiding', 'Leer Vue.js stap voor stap.', 'video', 'https://vuejs.org', '', 1, 33, 1))
     vue_bron_id = cur.fetchone()[0]
 
     cur.execute("""
         INSERT INTO bronnen (titel, beschrijving, type, url, afbeelding_url, gebruiker_id, "like", "dislike")
-        VALUES ('SQL Expert Tips', 'Geavanceerde tips voor SQL queries.', 'boek', 'https://sql.com', '', 1, 72, 4)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         RETURNING id;
-    """)
+    """, ('SQL Expert Tips', 'Geavanceerde tips voor SQL queries.', 'boek', 'https://sql.com', '', 1, 72, 4))
     sql_bron_id = cur.fetchone()[0]
 
-    # Voeg koppelingen toe aan bronnen_tags met correcte ID's
-    cur.execute("INSERT INTO bronnen_tags (bron_id, tag_id) VALUES (%s, %s)", (vue_bron_id, vue_tag_id))
-    cur.execute("INSERT INTO bronnen_tags (bron_id, tag_id) VALUES (%s, %s)", (sql_bron_id, sql_tag_id))
+    cur.execute("INSERT INTO bronnen_tags (bron_id, tag_id) VALUES (%s, %s);", (vue_bron_id, vue_tag_id))
+    cur.execute("INSERT INTO bronnen_tags (bron_id, tag_id) VALUES (%s, %s);", (sql_bron_id, sql_tag_id))
 
-    # Voeg favorieten toe (gebruik bestaande gebruikers en bovenstaande bron_id's)
     cur.execute("""
         INSERT INTO favorieten (gebruiker_id, bron_id)
-        VALUES (1, %s), (2, %s)
+        VALUES (%s, %s), (%s, %s)
         ON CONFLICT DO NOTHING;
-    """, (vue_bron_id, sql_bron_id))
+    """, (1, vue_bron_id, 2, sql_bron_id))
 
     conn.commit()
-    print("✅ Testdata succesvol toegevoegd.")
+    print("Testdata succesvol toegevoegd.")
 except Exception as e:
     conn.rollback()
-    print("❌ Fout tijdens toevoegen van testdata:", e)
+    print("Fout tijdens toevoegen van testdata:", e)
 finally:
     cur.close()
     conn.close()
