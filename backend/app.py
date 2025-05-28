@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify, Blueprint, session
-from db import init_db, db
+from db import init_db, db, add_testdata
 from gebruiker import Gebruiker
 import os
 from flask_session import Session
@@ -11,17 +11,17 @@ from blocked import BlockedEmail
 from flask_cors import CORS
 from favorites import Favoriet, Reactie
 
-sources_bp = Blueprint('sources', __name__)
-
-
 app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
-CORS(app, origins='*')
+CORS(app, supports_credentials=True)
 app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
+
+#with app.app_context():
+    #add_testdata()
 
 @app.route('/me', methods=['GET'])
 def get_me():
@@ -34,7 +34,7 @@ def get_me():
         "rol": session.get('role')
     }), 200
 
-@sources_bp.route('/sources', methods=['GET'])
+@app.route('/sources', methods=['GET'])
 def get_sources():
     bronnen = Bron.query.all()
     result = []
@@ -326,13 +326,6 @@ def reactions():
         "likes": bron.like,
         "dislikes": bron.dislike
     }), 200
-
-
-
-
-app.register_blueprint(sources_bp)
-
-
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
