@@ -9,17 +9,17 @@ from bron import Bron
 from tag import Tag
 from blocked import BlockedEmail
 from flask_cors import CORS
-from favorites import Favoriet
+from favorites import Favoriet, Reactie
 
 
 sources_bp = Blueprint('sources', __name__)
-favorieten_bp = Blueprint('favorieten', __name__)
+
 
 app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
-CORS(app)
+CORS(app, origins='*')
 app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
@@ -42,13 +42,13 @@ def get_sources():
     for b in bronnen:
         result.append({
             "id": b.id,
-            "user": b.gebruiker_displaynaam,
-            "time": b.timestamp.strftime("%H:%M"),
+            "user": b.gebruiker.displaynaam if b.gebruiker else "Onbekend",
+            "time": b.aangemaakt_op.strftime("%H:%M") if b.aangemaakt_op else "onbekend",
             "title": b.titel,
-            "description": b.omschrijving,
-            "tags": b.tags.split(","),
-            "likes": b.likes,
-            "dislikes": b.dislikes,
+            "description": b.beschrijving,
+            "tags": [tag.naam for tag in b.tags],
+            "likes": b.like,
+            "dislikes": b.dislike,
             "userReaction": None  # Later kun je dit koppelen aan login
         })
     return jsonify(result), 200
@@ -100,6 +100,11 @@ def create_user():
         return jsonify({"message": "Deze profielnaam is al in gebruik"}), 409
     if Gebruiker.query.filter_by(email=email).first():
         return jsonify({"message": "Deze e-mail is al in gebruik"}), 409
+    user_is_admin = session.get('is_admin', False)
+    if user_is_admin:
+        is_admin = data.get('is_admin', False)
+    else:
+        is_admin = False
     new_user = Gebruiker(
         email=data.get('email'),
         wachtwoord_hash=generate_password_hash(wachtwoord),
@@ -110,6 +115,30 @@ def create_user():
     return jsonify({
         "message": "Gebruiker toegevoegd"
     }), 201
+
+@app.route('/login', methods=['POST'])
+def login_user():
+    data = request.get_json()
+    email = data.get('email')
+    wachtwoord = data.get('wachtwoord')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
+        return jsonify({"message": "Wachtwoord is onjuist."}), 404
+
+    session['user'] = gebruiker.email
+    session['role'] = "admin" if gebruiker.is_admin else "user"
+
+    return jsonify({
+        "message": "Succesvol ingelogd",
+        "user": {
+            "email": gebruiker.email,
+            "displaynaam": gebruiker.displaynaam,
+            "rol": session['role']
+        }
+    }), 200
+
 
 @app.route('/profile', methods=['GET'])
 def get_user():
@@ -208,52 +237,33 @@ def unblock_user():
     db.session.commit()
     return jsonify({"message": "Gebruiker gedeblokkeerd"}), 200
 
-@app.route('/login', methods=['POST'])
-def login_user():
-    data = request.get_json()
-    email = data.get('email')
-    wachtwoord = data.get('wachtwoord')
-    gebruiker = Gebruiker.query.filter_by(email=email).first()
-    if not gebruiker:
-        return jsonify({"message": "Gebruiker niet gevonden."}), 404
-    if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
-        return jsonify({"message": "Wachtwoord is onjuist."}), 404
-
-    session['user'] = gebruiker.email
-    session['role'] = "admin" if gebruiker.is_admin else "user"
-
-    return jsonify({
-        "message": "Succesvol ingelogd",
-        "user": {
-            "email": gebruiker.email,
-            "displaynaam": gebruiker.displaynaam,
-            "rol": session['role']
-        }
-    }), 200
-
-@favorieten_bp.route('/favorites/<int:gebruiker_id>', methods=['GET'])
+@app.route('/favorites/<int:gebruiker_id>', methods=['GET'])
 def get_favorites(gebruiker_id):
     favorieten = Favoriet.query.filter_by(gebruiker_id=gebruiker_id).all()
     result = []
 
     for f in favorieten:
         bron = f.bron
+        reactie = Reactie.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron.id).first()
+        user_reactie = reactie.type if reactie else None
+
         result.append({
             "id": bron.id,
-            "user": bron.gebruiker.displaynaam if bron.gebruiker else "Onbekend",
-            "time": bron.timestamp.strftime("%Y-%m-%d %H:%M") if bron.timestamp else None,
+            "user_id": bron.gebruiker_id,
+            "user_displaynaam": bron.gebruiker.displaynaam if bron.gebruiker_id else "Onbekend",
+            "time": bron.aangemaakt_op.strftime("%Y-%m-%d %H:%M") if bron.aangemaakt_op else None,
             "title": bron.titel,
             "description": bron.beschrijving,
             "tags": [tag.naam for tag in bron.tags],
-            "likes": bron.likes,
-            "dislikes": bron.dislikes,
-            "userReaction": None,
+            "like": bron.like,
+            "dislike": bron.dislike,
+            "userReaction": user_reactie,
             "isFavorite": True
         })
 
     return jsonify(result), 200
 
-@favorieten_bp.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
+@app.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
 def delete_favorite(gebruiker_id, bron_id):
     favoriet = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
     if favoriet:
@@ -261,6 +271,72 @@ def delete_favorite(gebruiker_id, bron_id):
         db.session.commit()
         return jsonify({"message": "Bron verwijderd"}), 200
     return jsonify({"message": "Bron niet gevonden"}), 404
+
+@app.route('/reactions', methods=['POST'])
+def reactions():
+    data = request.get_json()
+    try:
+        bron_id = int(data.get('bron_id'))
+        user_id = int(data.get('gebruiker_id'))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Ongeldige bron_id of gebruiker_id"}), 400
+
+    reaction = data.get('reactie')
+
+    print("User ID:", user_id)
+    print("Bron ID:", bron_id)
+    print("Reaction type:", reaction)
+
+    bron = db.session.get(Bron, bron_id)
+    if not bron:
+        return jsonify({"error": "Bron niet gevonden"}), 404
+
+    existing_reaction = Reactie.query.filter_by(bron_id=bron_id, gebruiker_id=user_id).first()
+    if existing_reaction:
+        print("Bestaande reactie gevonden:", existing_reaction.type)
+        if existing_reaction.type != reaction:
+            if existing_reaction.type == 'like':
+                bron.like = max(bron.like - 1, 0)
+            elif existing_reaction.type == 'dislike':
+                bron.dislike = max(bron.dislike - 1, 0)
+
+            if reaction == 'like':
+                bron.like += 1
+            elif reaction == 'dislike':
+                bron.dislike += 1
+
+            existing_reaction.type = reaction
+            print("Reactie geüpdatet")
+        else:
+            print("Reactie onveranderd, geen teller update nodig")
+    else:
+        print("Geen bestaande reactie, toevoegen nieuwe")
+        new_reaction = Reactie(type=reaction, gebruiker_id=user_id, bron_id=bron_id)
+        db.session.add(new_reaction)
+
+        if reaction == 'like':
+            bron.like += 1
+        elif reaction == 'dislike':
+            bron.dislike += 1
+
+    try:
+        db.session.commit()
+        print("Commit succesvol")
+    except Exception as e:
+        print("Fout bij commit:", e)
+        db.session.rollback()
+        return jsonify({"error": "Database fout"}), 500
+
+    return jsonify({
+        "message": "Reactie opgeslagen",
+        "likes": bron.like,
+        "dislikes": bron.dislike
+    }), 200
+
+
+
+
+app.register_blueprint(sources_bp)
 
 
 

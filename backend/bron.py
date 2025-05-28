@@ -14,8 +14,12 @@ class Bron(db.Model):
     url = db.Column(db.Text, nullable=True)
     afbeelding_url = db.Column(db.Text)
     gebruiker_id = db.Column(db.Integer, db.ForeignKey('gebruikers.id'))
+    gebruiker = db.relationship('Gebruiker', backref=db.backref('bronnen', lazy=True))
     aangemaakt_op = db.Column(db.DateTime(timezone=True), server_default=func.now())
     like = db.Column(db.Integer, default=DEFAULT_RATING)
     dislike = db.Column(db.Integer, default=DEFAULT_RATING)
     isbn = db.Column(db.String(13))
+
+    # relaties
     tags = db.relationship('Tag', secondary=bronnen_tags, backref=db.backref('bronnen', lazy='dynamic'))
+    gebruiker = db.relationship('Gebruiker', backref='bronnen')
