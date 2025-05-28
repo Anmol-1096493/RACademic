@@ -99,11 +99,6 @@ def create_user():
         return jsonify({"message": "Deze profielnaam is al in gebruik"}), 409
     if Gebruiker.query.filter_by(email=email).first():
         return jsonify({"message": "Deze e-mail is al in gebruik"}), 409
-    user_is_admin = session.get('is_admin', False)
-    if user_is_admin:
-        is_admin = data.get('is_admin', False)
-    else:
-        is_admin = False
     new_user = Gebruiker(
         email=data.get('email'),
         wachtwoord_hash=generate_password_hash(wachtwoord),
