@@ -22,4 +22,3 @@ class Bron(db.Model):
 
     # relaties
     tags = db.relationship('Tag', secondary=bronnen_tags, backref=db.backref('bronnen', lazy='dynamic'))
-    gebruiker = db.relationship('Gebruiker', backref='bronnen')

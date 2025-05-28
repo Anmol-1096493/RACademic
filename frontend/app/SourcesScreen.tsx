@@ -8,6 +8,7 @@ import { BASE_URL } from "@/src/constants";
 
 interface Resource {
   id: string;
+  user_id: number;
   user: string;
   time: string;
   title: string;
@@ -34,9 +35,11 @@ export default function SourcesScreen() {
           return;
         }
         const data = await response.json();
+        console.log("Data van backend:", data);
         const mapped = data.map((item: any) => ({
           id: item.id.toString(),
           user: item.user,
+          user_id: item.user_id,
           time: item.time,
           title: item.title,
           description: item.description,
@@ -114,6 +117,7 @@ export default function SourcesScreen() {
                   title: item.title,
                   description: item.description,
                   user: item.user,
+                  userId: item.user_id,
                   time: item.time,
                   tags: item.tags,
                   likes: item.likes,
@@ -124,10 +128,9 @@ export default function SourcesScreen() {
               })
             }
           >
-            <View style={styles.cardHeader}>
+            <TouchableOpacity onPress={() => router.push(`/user/${item.user_id}`)}>
               <Text style={styles.user}>{item.user}</Text>
-              <Text style={styles.time}>{item.time}</Text>
-            </View>
+            </TouchableOpacity>
             <Text style={styles.postTitle}>{item.title}</Text>
             <Text style={styles.description}>{item.description}</Text>
             <View style={styles.tagsContainer}>
