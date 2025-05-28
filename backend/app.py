@@ -1,8 +1,9 @@
-from flask import Flask, request, jsonify, Blueprint, session
+from flask import Flask, request, jsonify, Blueprint
 from db import init_db, db
 from gebruiker import Gebruiker
 import os
 from flask_session import Session
+from flask import session
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from bron import Bron
@@ -168,7 +169,6 @@ def get_user_info():
 @app.route('/user/<int:user_id>', methods=['GET'])
 def get_user_profile(user_id):
     gebruiker = Gebruiker.query.get(user_id)
-
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     return jsonify({
@@ -341,4 +341,4 @@ app.register_blueprint(sources_bp)
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=True, host='0.0.0.0', port=8000)
