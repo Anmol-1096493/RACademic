@@ -17,11 +17,11 @@ services:
     image: postgres:latest
     container_name: db
     env_file: [.env]
-    ports: ["5432:5432"]
+    ports: ["5433:5432"]
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres -d database_wp4" ]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d WP4" ]
       interval: 5s
       timeout: 5s
       retries: 5
