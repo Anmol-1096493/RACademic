@@ -14,7 +14,7 @@ from password_hashing import hash_password, check_password
 
 sources_bp = Blueprint('sources', __name__)
 
-
+#reset
 app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")

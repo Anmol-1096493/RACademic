@@ -11,3 +11,4 @@ class Gebruiker(db.Model):
     is_admin = db.Column(db.Boolean, default=False)
     aangemaakt_op = db.Column(db.DateTime(timezone=True), server_default=func.now())
 
+#reset test
