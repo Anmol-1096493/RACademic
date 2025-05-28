@@ -5,12 +5,12 @@ import os
 from flask_session import Session
 from flask import session
 from dotenv import load_dotenv
-from werkzeug.security import generate_password_hash, check_password_hash
 from bron import Bron
 from tag import Tag
 from blocked import BlockedEmail
 from flask_cors import CORS
 from favorites import Favoriet, Reactie
+from password_hashing import hash_password, check_password
 
 
 sources_bp = Blueprint('sources', __name__)
@@ -108,7 +108,7 @@ def create_user():
         is_admin = False
     new_user = Gebruiker(
         email=data.get('email'),
-        wachtwoord_hash=generate_password_hash(wachtwoord),
+        wachtwoord_hash=hash_password(wachtwoord),
         displaynaam=data.get('displaynaam')
     )
     db.session.add(new_user)
@@ -119,13 +119,15 @@ def create_user():
 
 @app.route('/login', methods=['POST'])
 def login_user():
+    print("hallo")
     data = request.get_json()
     email = data.get('email')
     wachtwoord = data.get('wachtwoord')
     gebruiker = Gebruiker.query.filter_by(email=email).first()
+    print(gebruiker.wachtwoord_hash)
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
-    if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
+    if not check_password(wachtwoord, gebruiker.wachtwoord_hash):
         return jsonify({"message": "Wachtwoord is onjuist."}), 404
 
     session['user'] = gebruiker.email
@@ -193,12 +195,12 @@ def update_account():
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     if gebruiker.displaynaam != current_displaynaam:
         return jsonify({"message": "Huidige displaynaam klopt niet."}), 400
-    if not check_password_hash(gebruiker.wachtwoord_hash, current_password):
+    if not check_password(current_password, gebruiker.wachtwoord_hash):
         return jsonify({"message": "Huidig wachtwoord is onjuist."}), 400
     if new_displaynaam and new_displaynaam.strip() != "":
         gebruiker.displaynaam = new_displaynaam
     if new_password and new_password.strip() != "":
-        gebruiker.wachtwoord_hash = generate_password_hash(new_password)
+        gebruiker.wachtwoord_hash = hash_password(new_password)
     db.session.commit()
     return jsonify({"message": "Accountgegevens succesvol bijgewerkt."}), 200
 
