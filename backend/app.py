@@ -11,7 +11,6 @@ from blocked import BlockedEmail
 from flask_cors import CORS
 from favorites import Favoriet, Reactie
 
-
 sources_bp = Blueprint('sources', __name__)
 
 
