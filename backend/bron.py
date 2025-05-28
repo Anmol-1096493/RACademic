@@ -1,6 +1,6 @@
-from backend.databases.db import db
+from db import db
 from sqlalchemy.sql import func
-from backend.models.tagbron import bronnen_tags
+from tagbron import bronnen_tags
 
 DEFAULT_RATING = 0
 

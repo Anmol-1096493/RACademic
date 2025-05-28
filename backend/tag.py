@@ -1,4 +1,4 @@
-from backend.databases.db import db
+from db import db
 
 class Tag(db.Model):
     __tablename__ = 'tags'

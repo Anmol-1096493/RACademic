@@ -1,8 +1,8 @@
-from flask import Flask, request, jsonify, Blueprint
+from flask import Flask, request, jsonify, Blueprint, session
 from db import init_db, db
 from gebruiker import Gebruiker
 import os
-from flask import Session
+from flask_session import Session
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from bron import Bron
@@ -26,13 +26,13 @@ Session(app)
 
 @app.route('/me', methods=['GET'])
 def get_me():
-    if 'user' not in Session:
+    if 'user' not in session:
         return jsonify({"message": "Geen ingelogd user."}), 401
-    user = Gebruiker.query.filter_by(email=Session['user']).first()
+    user = Gebruiker.query.filter_by(email=session['user']).first()
     return jsonify({
         "email": user.email,
         "displaynaam": user.displaynaam,
-        "rol": Session.get('role')
+        "rol": session.get('role')
     }), 200
 
 @sources_bp.route('/sources', methods=['GET'])
@@ -219,15 +219,15 @@ def login_user():
     if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
         return jsonify({"message": "Wachtwoord is onjuist."}), 404
 
-    Session['user'] = gebruiker.email
-    Session['role'] = "admin" if gebruiker.is_admin else "user"
+    session['user'] = gebruiker.email
+    session['role'] = "admin" if gebruiker.is_admin else "user"
 
     return jsonify({
         "message": "Succesvol ingelogd",
         "user": {
             "email": gebruiker.email,
             "displaynaam": gebruiker.displaynaam,
-            "rol": Session['role']
+            "rol": session['role']
         }
     }), 200
 

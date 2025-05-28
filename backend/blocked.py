@@ -1,4 +1,4 @@
-from backend.databases.db import db
+from db import db
 from sqlalchemy.sql import func
 
 class BlockedEmail(db.Model):

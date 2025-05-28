@@ -1,4 +1,4 @@
-from backend.databases.db import db
+from db import db
 
 bronnen_tags = db.Table(
     'bronnen_tags',

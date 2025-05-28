@@ -1,5 +1,4 @@
-from backend.databases.db import db
-from sqlalchemy.sql import func
+from db import db
 from datetime import datetime
 
 class Favoriet(db.Model):
