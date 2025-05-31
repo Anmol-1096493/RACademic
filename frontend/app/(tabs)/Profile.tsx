@@ -44,7 +44,7 @@ export default function ProfileScreen() {
   }, []);
 
   const handleLogout = () => {
-    router.replace('/login');
+    router.replace('..//Login');
   };
 
   return (
