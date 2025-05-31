@@ -25,6 +25,7 @@ export default function SourcesScreen() {
   const [resources, setResources] = useState<Resource[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const gebruiker_id = 1;
 
   useEffect(() => {
     const fetchSources = async () => {
@@ -77,13 +78,30 @@ export default function SourcesScreen() {
     );
   };
 
-  const toggleFavorite = (id: string) => {
-    setResources((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
+const toggleFavorite = async (resourceId: string) => {
+  const resource = resources.find(r => r.id === resourceId);
+  if (!resource || resource.isFavorite) return;
+
+  try {
+    const response = await fetch(`${BASE_URL}/favorites/${gebruiker_id}/${resourceId}`, {
+      method: "POST",
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error("Serverfout bij toevoegen favoriet:", errorData.message);
+      return;
+    }
+
+    setResources(prev =>
+      prev.map(item =>
+        item.id === resourceId ? { ...item, isFavorite: true } : item
       )
     );
-  };
+  } catch(err) {
+    console.error("Netwerkfout bij toevoegen favoriet:", err);
+  }
+};
 
   const filtered = resources.filter(r =>
     (r.title + r.description + r.tags.join(" "))
