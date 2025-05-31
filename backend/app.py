@@ -20,8 +20,8 @@ app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
 
-#with app.app_context():
-    #add_testdata()
+with app.app_context():
+    add_testdata()
 
 @app.route('/me', methods=['GET'])
 def get_me():
@@ -256,6 +256,19 @@ def get_favorites(gebruiker_id):
         })
 
     return jsonify(result), 200
+
+
+@app.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['POST'])
+def add_favorite(gebruiker_id, bron_id):
+    existing = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
+    if existing:
+        return jsonify({"message": "Bron staat al in favorieten"}), 409
+
+    favoriet = Favoriet(gebruiker_id=gebruiker_id, bron_id=bron_id)
+    db.session.add(favoriet)
+    db.session.commit()
+    return jsonify({"message": "Bron toegevoegd aan favorieten"}), 201
+
 
 @app.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
 def delete_favorite(gebruiker_id, bron_id):
