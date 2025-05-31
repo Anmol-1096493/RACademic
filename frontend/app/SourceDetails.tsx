@@ -11,6 +11,7 @@ export default function SourceDetailScreen() {
     title,
     description,
     user,
+    userId,
     time,
     tags,
     likes,
@@ -75,7 +76,9 @@ export default function SourceDetailScreen() {
           {/* Gebruiker + tijd */}
           <View style={styles.metaRow}>
             <View style={styles.metaLeft}>
-                <Text style={styles.username}>{user}</Text>
+                <TouchableOpacity onPress={() => router.push({ pathname: "/ViewProfile", params: { id: userId?.toString() } })}>
+                  <Text style={styles.username}>{user}</Text>
+                </TouchableOpacity>
                 <Text style={styles.time}>{time}</Text>
             </View>
             <TouchableOpacity onPress={toggleFavorite}>

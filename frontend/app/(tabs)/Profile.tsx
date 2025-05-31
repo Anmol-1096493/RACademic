@@ -4,7 +4,7 @@ import {
     Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
     Alert, Platform, Keyboard, Linking
 } from "react-native";
-import BasicButton from "../components/Button";
+import BasicButton from "../../components/Button";
 import React, {useState, useEffect} from "react";
 import {Image} from "react-native";
 import {BASE_URL} from "@/src/constants";
@@ -54,7 +54,7 @@ export default function ProfileScreen() {
         <View style={styles.profilePicture}>
           <View style={styles.avatar}>
             <Image
-              source={require("../assets/images/profile.png")}
+              source={require("../../assets/images/profile.png")}
               style={styles.avatarImage}
             />
           </View>
@@ -67,7 +67,7 @@ export default function ProfileScreen() {
             <Pressable style={styles.row}>
               <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Image
-                  source={require("../assets/images/info.png")}
+                  source={require("../../assets/images/info.png")}
                   style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
                 />
                 <Text style={styles.rowText}> Persoonlijke informatie</Text>
@@ -80,7 +80,7 @@ export default function ProfileScreen() {
             <Pressable style={styles.row}>
               <View style={{ flexDirection: "row", alignItems: "center" }}>
                 <Image
-                  source={require("../assets/images/account.png")}
+                  source={require("../../assets/images/account.png")}
                   style={{ width: 25, height: 25, marginRight: 15, resizeMode: "contain" }}
                 />
                 <Text style={styles.rowText}>Account</Text>
@@ -96,7 +96,7 @@ export default function ProfileScreen() {
               <Pressable style={styles.row}>
                 <View style={{ flexDirection: "row", alignItems: "center" }}>
                   <Image
-                    source={require("../assets/images/blockedusers.png")}
+                    source={require("../../assets/images/blockedusers.png")}
                     style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
                   />
                   <Text style={styles.rowText}>Geblokkeerde accounts</Text>
@@ -109,7 +109,7 @@ export default function ProfileScreen() {
               <Pressable style={styles.row}>
                 <View style={{ flexDirection: "row", alignItems: "center" }}>
                   <Image
-                    source={require("../assets/images/admintools.png")}
+                    source={require("../../assets/images/admintools.png")}
                     style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
                   />
                   <Text style={styles.rowText}>Admin tools</Text>
@@ -128,7 +128,7 @@ export default function ProfileScreen() {
                 <Pressable style={styles.row}>
                   <View style={{ flexDirection: "row", alignItems: "center" }}>
                     <Image
-                      source={require("../assets/images/contact.png")}
+                      source={require("../../assets/images/contact.png")}
                       style={{ width: 20, height: 20, marginRight: 15, resizeMode: "contain" }}
                     />
                     <Text style={styles.rowText}> Contact</Text>
@@ -141,7 +141,7 @@ export default function ProfileScreen() {
                 <Pressable style={styles.row}>
                   <View style={{ flexDirection: "row", alignItems: "center" }}>
                     <Image
-                      source={require("../assets/images/help.png")}
+                      source={require("../../assets/images/help.png")}
                       style={{ width: 23, height: 23, marginRight: 13, resizeMode: "contain" }}
                     />
                     <Text style={styles.rowText}> Help</Text>
