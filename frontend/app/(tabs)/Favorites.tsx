@@ -2,7 +2,7 @@ import React, {useState, useEffect} from "react";
 import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput, Dimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
-import GradientHeart from '../components/GradientHeart';
+import GradientHeart from '../../components/GradientHeart';
 import {BASE_URL} from "@/src/constants";
 
 
