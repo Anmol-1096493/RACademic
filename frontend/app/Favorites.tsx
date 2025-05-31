@@ -4,7 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../components/GradientHeart';
 import {BASE_URL} from "@/src/constants";
-
+import { useRouter } from "expo-router";
 
 
 
@@ -54,6 +54,7 @@ const SendReaction = async (
 export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
   const gebruiker_id = 1;
+  const router = useRouter();
 
   useEffect(() => {
     fetch(`${BASE_URL}/favorites/${gebruiker_id}`)
@@ -253,57 +254,81 @@ export default function FavoritesScreen() {
           .toLowerCase()
           .includes(searchQuery.toLowerCase())
         )
-          .filter(item =>selectedTags.length === 0 || selectedTags.every(tag => item.tags.includes(tag)))
-          .map((item) => (
-        <View key={item.id} style={styles.card}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.user}>{item.user_displaynaam}</Text>
-            <Text style={styles.time}>{item.time}</Text>
-          </View>
+                    .filter(item => selectedTags.length === 0 || selectedTags.every(tag => item.tags.includes(tag)))
+          .map(item => (
+            <TouchableOpacity
+              key={item.id}
+              style={styles.card}
+              onPress={() =>
+                router.push({
+                  pathname: "/[id]",
+                  params: {
+                    id: item.id,
+                    title: item.title,
+                    description: item.description,
+                    user: item.user_displaynaam,
+                    userId: item.user_id,
+                    time: item.time,
+                    tags: item.tags,
+                    likes: item.likes,
+                    dislikes: item.dislikes,
+                    userReaction: item.userReaction,
+                    isFavorite: item.isFavorite ? "true" : "false",
+                  },
+                })
+              }
+            >
+              <TouchableOpacity
+                onPress={e => {
+                  e.stopPropagation();
+                  router.push(`/user/${item.user_id}`);
+                }}
+              >
+                <Text style={styles.user}>{item.user_displaynaam}</Text>
+              </TouchableOpacity>
 
-          <Text style={styles.postTitle}>{item.title}</Text>
-          <Text style={styles.description}>{item.description}</Text>
+              <Text style={styles.postTitle}>{item.title}</Text>
+              <Text style={styles.description}>{item.description}</Text>
 
-           <View style={styles.tagsContainer}>
-            {item.tags.map((tag) => (
-              <View key={tag} style={styles.tag}>
-                <Text style={styles.tagText}>{tag}</Text>
+              <View style={styles.tagsContainer}>
+                {item.tags.map(tag => (
+                  <View key={tag} style={styles.tag}>
+                    <Text style={styles.tagText}>{tag}</Text>
+                  </View>
+                ))}
               </View>
-            ))}
-          </View>
 
-          <View style={styles.footer}>
-
-          <View style={styles.stats}>
-            <TouchableOpacity onPress={() => toggleReaction(item.id, "like")} style={styles.iconButton}>
-              <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
-              <Text>{item.likes}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => toggleReaction(item.id, "dislike")} style={styles.iconButton}>
-              <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
-              <Text>{item.dislikes}</Text>
-            </TouchableOpacity>
-          </View>
+              <View style={styles.footer}>
+                <View style={styles.stats}>
+                  <TouchableOpacity onPress={() => toggleReaction(item.id, "like")} style={styles.iconButton}>
+                    <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
+                    <Text>{item.likes}</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={() => toggleReaction(item.id, "dislike")} style={styles.iconButton}>
+                    <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
+                    <Text>{item.dislikes}</Text>
+                  </TouchableOpacity>
+                </View>
 
                 <TouchableOpacity
-                    onPress={() => {
-                      setSelectedItemId(item.id);
-                      setShowConfirm(true);
-                    }}>
-
+                  onPress={() => {
+                    setSelectedItemId(item.id);
+                    setShowConfirm(true);
+                  }}
+                >
+                  {item.isFavorite ? (
                     <GradientHeart size={24} animate={true} />
+                  ) : (
+                    <Ionicons name="heart-outline" size={24} color="crimson" />
+                  )}
                 </TouchableOpacity>
-          </View>
-
-        </View>
-        ))}
-        </ScrollView>
-
+              </View>
+            </TouchableOpacity>
+          ))}
+      </ScrollView>
     </LinearGradient>
-
-    );
-
-    }
+  );
+}
 
 const styles = StyleSheet.create({
   container: {
