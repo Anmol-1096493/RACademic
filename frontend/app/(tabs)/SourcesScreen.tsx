@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
-import GradientHeart from '../components/GradientHeart';
+import GradientHeart from '../../components/GradientHeart';
 import { useRouter } from "expo-router";
 import { BASE_URL } from "@/src/constants";
 
@@ -111,7 +111,7 @@ export default function SourcesScreen() {
             style={styles.card}
             onPress={() =>
               router.push({
-                pathname: "/[id]",
+                pathname: "/SourceDetails",
                 params: {
                   id: item.id,
                   title: item.title,
@@ -128,7 +128,7 @@ export default function SourcesScreen() {
               })
             }
           >
-            <TouchableOpacity onPress={() => router.push(`/user/${item.user_id}`)}>
+            <TouchableOpacity onPress={() => router.push({ pathname: "/ViewProfile", params: { id: item.user_id.toString() } })} >
               <Text style={styles.user}>{item.user}</Text>
             </TouchableOpacity>
             <Text style={styles.postTitle}>{item.title}</Text>
