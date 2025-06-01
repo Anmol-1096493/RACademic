@@ -23,9 +23,8 @@ export default function userScreen() {
 
     useEffect(() => {
         (async () => {
-            try {
-                const meResponse = await axios.get(`${BASE_URL}/me`, { withCredentials: true } );
-                setRol(meResponse.data.role);
+            try { const meResponse = await axios.get(`${BASE_URL}/me`, { withCredentials: true } );
+                setRol(meResponse.data.rol);
 
                 const userResponse = await axios.get(`${BASE_URL}/user/${id}`);
                 setUserData({

@@ -21,13 +21,16 @@ app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
 
-#with app.app_context():
-    #add_testdata()
+# with app.app_context():
+#     add_testdata()
 
 @app.route('/me', methods=['GET'])
 def get_me():
     if 'user' not in session:
-        return jsonify({"message": "Geen ingelogd user."}), 401
+        # Weghalen zodra login functie werkt, dit is statisch ophalen van de ingelogde user.
+        session['user'] = "adminextra@hr.nl"
+        session['role'] = "admin"
+        # return jsonify({"message": "Geen ingelogde user."}), 401
     user = Gebruiker.query.filter_by(email=session['user']).first()
     return jsonify({
         "email": user.email,
