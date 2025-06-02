@@ -9,6 +9,7 @@ import {useNavigation, useLocalSearchParams} from 'expo-router';
 import axios from 'axios';
 import {Picker} from '@react-native-picker/picker';
 import {Feather} from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 axios.defaults.withCredentials = true;
 
@@ -23,8 +24,11 @@ export default function userScreen() {
 
     useEffect(() => {
         (async () => {
-            try { const meResponse = await axios.get(`${BASE_URL}/me`, { withCredentials: true } );
-                setRol(meResponse.data.rol);
+            try {
+                const temp_rol= await AsyncStorage.getItem("userRole");
+                setRol(temp_rol || "user");
+                // const meResponse = await axios.get(`${BASE_URL}/me`, { withCredentials: true } );
+                // setRol(meResponse.data.rol);
 
                 const userResponse = await axios.get(`${BASE_URL}/user/${id}`);
                 setUserData({
