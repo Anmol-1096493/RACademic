@@ -54,6 +54,7 @@ export default function HomeScreen() {
                 await AsyncStorage.setItem("userEmail", data.user.email);
                 await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
                 await AsyncStorage.setItem("userRole", data.user.rol);
+
                 Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
                 router.replace('/SourcesScreen');
                 setEmail("");
@@ -155,11 +156,6 @@ export default function HomeScreen() {
                                 </TouchableOpacity>
                             </View> */}
 
-                            <Link href="/SourcesScreen" asChild>
-                                <TouchableOpacity>
-                                    <Text style={{color: "blue", fontSize: 18}}>Ga naar bronnen</Text>
-                                </TouchableOpacity>
-                            </Link>
                             <BasicButton
                                 text="Log in"
                                 onPress={handleLogin}
