@@ -122,7 +122,7 @@ export default function AddSourceScreen() {
             style={styles.container}>
             <TouchableOpacity
                 onPress={() => navigation.goBack()}>
-                <Feather name="x-circle" size={30} color="#d3104c" style={{marginTop: 40, marginLeft: 15}}/>
+                <Feather name="x" size={28} color="#d3104c" style={{marginTop: 40, marginLeft: 15}}/>
             </TouchableOpacity>
             <View style={styles.icons}>
                 <TouchableOpacity style={{marginRight: 11}} onPress={() => {
