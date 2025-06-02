@@ -21,8 +21,8 @@ app.secret_key = "acces"
 app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
 
-# with app.app_context():
-#     add_testdata()
+with app.app_context():
+    add_testdata()
 
 @app.route('/me', methods=['GET'])
 def get_me():
