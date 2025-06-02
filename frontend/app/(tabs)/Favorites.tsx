@@ -261,7 +261,7 @@ export default function FavoritesScreen() {
               style={styles.card}
               onPress={() =>
                 router.push({
-                  pathname: "/[id]",
+                  pathname: "/SourceDetails",
                   params: {
                     id: item.id,
                     title: item.title,
@@ -279,11 +279,7 @@ export default function FavoritesScreen() {
               }
             >
               <TouchableOpacity
-                onPress={e => {
-                  e.stopPropagation();
-                  router.push(`/user/${item.user_id}`);
-                }}
-              >
+                onPress={e => router.push({ pathname: "/ViewProfile", params: { id: item.user_id.toString() } })} >
                 <Text style={styles.user}>{item.user_displaynaam}</Text>
               </TouchableOpacity>
 

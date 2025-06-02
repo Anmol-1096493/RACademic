@@ -12,7 +12,7 @@ export default function Layout() {
         borderTopWidth: 0.5,
         borderTopColor: "#ccc",
         paddingVertical: 6,
-        height: 60,
+        height: 100,
       },
       tabBarIcon: ({ color, size }) => {
         let iconName;

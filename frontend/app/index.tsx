@@ -155,29 +155,9 @@ export default function HomeScreen() {
                                 </TouchableOpacity>
                             </View> */}
 
-                            <Link href="/(tabs)/Favorites" asChild>
-                                <TouchableOpacity>
-                                    <Text style={{color: "blue", fontSize: 18}}>Go to Favorites</Text>
-                                </TouchableOpacity>
-                            </Link>
                             <Link href="/SourcesScreen" asChild>
                                 <TouchableOpacity>
                                     <Text style={{color: "blue", fontSize: 18}}>Ga naar bronnen</Text>
-                                </TouchableOpacity>
-                            </Link>
-                            <Link href="/(tabs)/Profile" asChild>
-                                <TouchableOpacity>
-                                    <Text style={{color: "blue", fontSize: 18}}>Ga naar profiel</Text>
-                                </TouchableOpacity>
-                            </Link>
-                            <Link href="/(tabs)/AddSource" asChild>
-                                <TouchableOpacity>
-                                    <Text style={{color: "blue", fontSize: 18}}>Adding source</Text>
-                                </TouchableOpacity>
-                            </Link>
-                            <Link href="/ViewProfile" asChild>
-                                <TouchableOpacity>
-                                    <Text style={{color: "blue", fontSize: 18}}>View profile</Text>
                                 </TouchableOpacity>
                             </Link>
                             <BasicButton

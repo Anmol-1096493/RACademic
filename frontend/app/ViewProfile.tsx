@@ -73,7 +73,7 @@ export default function userScreen() {
         <View style={styles.container}>
             <TouchableOpacity
                 onPress={() => navigation.goBack()}>
-                <Feather name="x-circle" size={30} color="#d3104c" style={{marginTop: 40, marginLeft: 15}}/>
+                <Feather name="x" size={28} color="#d3104c" style={{marginTop: 40, marginLeft: 15}}/>
             </TouchableOpacity>
             <View style={styles.profilePicture}>
                 <View style={styles.avatar}>
