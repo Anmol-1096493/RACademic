@@ -1,10 +1,10 @@
-from flask import Flask, request, jsonify, Blueprint, session
+from flask import Flask, request, jsonify, session
 from db import init_db, db, add_testdata
 from gebruiker import Gebruiker
 import os
 from flask_session import Session
 from dotenv import load_dotenv
-from werkzeug.security import generate_password_hash, check_password_hash
+from password_hashing import check_password, hash_password
 from bron import Bron
 from tag import Tag
 from blocked import BlockedEmail
@@ -27,10 +27,7 @@ with app.app_context():
 @app.route('/me', methods=['GET'])
 def get_me():
     if 'user' not in session:
-        # Weghalen zodra login functie werkt, dit is statisch ophalen van de ingelogde user.
-        session['user'] = "adminextra@hr.nl"
-        session['role'] = "admin"
-        # return jsonify({"message": "Geen ingelogde user."}), 401
+        return jsonify({"message": "Geen ingelogde user."}), 401
     user = Gebruiker.query.filter_by(email=session['user']).first()
     return jsonify({
         "email": user.email,
@@ -106,7 +103,7 @@ def create_user():
         return jsonify({"message": "Deze e-mail is al in gebruik"}), 409
     new_user = Gebruiker(
         email=data.get('email'),
-        wachtwoord_hash=generate_password_hash(wachtwoord),
+        wachtwoord_hash=hash_password(wachtwoord),
         displaynaam=data.get('displaynaam')
     )
     db.session.add(new_user)
@@ -123,7 +120,7 @@ def login_user():
     gebruiker = Gebruiker.query.filter_by(email=email).first()
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
-    if not check_password_hash(gebruiker.wachtwoord_hash, wachtwoord):
+    if not check_password(gebruiker.wachtwoord_hash, wachtwoord):
         return jsonify({"message": "Wachtwoord is onjuist."}), 404
 
     session['user'] = gebruiker.email
@@ -137,7 +134,6 @@ def login_user():
             "rol": session['role']
         }
     }), 200
-
 
 @app.route('/profile', methods=['GET'])
 def get_user():
@@ -192,12 +188,12 @@ def update_account():
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     if gebruiker.displaynaam != current_displaynaam:
         return jsonify({"message": "Huidige displaynaam klopt niet."}), 400
-    if not check_password_hash(gebruiker.wachtwoord_hash, current_password):
+    if not check_password(gebruiker.wachtwoord_hash, current_password):
         return jsonify({"message": "Huidig wachtwoord is onjuist."}), 400
     if new_displaynaam and new_displaynaam.strip() != "":
         gebruiker.displaynaam = new_displaynaam
     if new_password and new_password.strip() != "":
-        gebruiker.wachtwoord_hash = generate_password_hash(new_password)
+        gebruiker.wachtwoord_hash = hash_password(new_password)
     db.session.commit()
     return jsonify({"message": "Accountgegevens succesvol bijgewerkt."}), 200
 
