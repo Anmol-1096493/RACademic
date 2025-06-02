@@ -7,6 +7,7 @@ import {
 import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
+import { useRouter } from 'expo-router';
 import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
 import Register from './Register';
@@ -16,6 +17,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 export default function HomeScreen() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const router = useRouter();
     const [rememberMe, setRememberMe] = useState(false);
     const placeholderColor = "#888";
     const [showPassword, setShowPassword] = useState(false);
@@ -53,6 +55,7 @@ export default function HomeScreen() {
                 await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
                 await AsyncStorage.setItem("userRole", data.user.rol);
                 Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
+                router.replace('/SourcesScreen');
                 setEmail("");
                 setPassword("");
             } else {
