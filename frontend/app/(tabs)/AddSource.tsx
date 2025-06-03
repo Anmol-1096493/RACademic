@@ -7,10 +7,11 @@ import {
     StyleSheet,
     TouchableOpacity,
     AccessibilityInfo,
+    Image,
     Alert
 } from "react-native";
 import {Feather} from "@expo/vector-icons";
-import {launchImageLibrary} from 'react-native-image-picker';
+import * as ImagePicker from 'expo-image-picker';
 import {Picker} from '@react-native-picker/picker';
 import {useNavigation} from '@react-navigation/native';
 import BasicButton from "@/components/Button";
@@ -21,10 +22,28 @@ export default function AddSourceScreen() {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
 
-    //Tags
+    //Afbeelding kiezen
+    const [image, setImage] = useState<string | null>(null);
+    const deleteImage = () => {
+        setImage(null);
+    };
+    const pickImage = async () => {
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ['images'],
+            quality: 1,
+            aspect: [16, 9],
+            allowsEditing: true,
+        });
+
+        if (!result.canceled) {
+            setImage(result.assets[0].uri)
+        }
+    };
+
+//Tags
     const [tags, setTags] = useState<{ id: number; name: string }[]>([]);
     const [selectId, setSelectId] = useState<number[]>([]);
-    // Bijhouden van tag selectie
+// Bijhouden van tag selectie
     const tagPress = (tagId: number) => {
         if (selectId.includes(tagId)) {
             setSelectId(prev => prev.filter(t => t !== tagId));
@@ -32,7 +51,7 @@ export default function AddSourceScreen() {
             setSelectId(prev => [...prev, tagId]);
         }
     };
-    // Tags renderen
+// Tags renderen
     const renderTag = (tag: { id: number; name: string }) => {
         const isSelected = selectId.includes(tag.id);
         return (
@@ -50,7 +69,7 @@ export default function AddSourceScreen() {
             </TouchableOpacity>
         );
     }
-    // Tags eenmalig laden
+// Tags eenmalig laden
     useEffect(() => {
         (async () => {
             const response = await fetch(`${BASE_URL}/tags`);
@@ -63,7 +82,7 @@ export default function AddSourceScreen() {
         })();
     }, []);
 
-    // URL en ISBN
+// URL en ISBN
     const [url, setUrl] = useState('');
     const [showUrl, setShowUrl] = useState(false);
     const addUrl = () => {
@@ -139,6 +158,9 @@ export default function AddSourceScreen() {
                                   }}>
                     <Feather name="video" size={25}/>
                 </TouchableOpacity>
+                <TouchableOpacity style={{marginRight: 11}} onPress={pickImage}>
+                    <Feather name={"image"} size={25}/>
+                </TouchableOpacity>
                 <TouchableOpacity onPress={() => {
                     setShowUrl(true);
                 }}>
@@ -187,7 +209,13 @@ export default function AddSourceScreen() {
                     </TouchableOpacity>
                 </View>
             )}
-
+            {image && (
+            <View style={styles.imageContainer}>
+                <Image source={{uri: image}} style={styles.image}/>
+                <TouchableOpacity style={styles.trashIconContainer} onPress={deleteImage}>
+                    <Feather name="trash" size={24} color="#B41E4B"/>
+                </TouchableOpacity>
+            </View> )}
             <TextInput
                 style={styles.descriptionInput}
                 placeholder="Beschrijving (optioneel)"
@@ -221,7 +249,8 @@ export default function AddSourceScreen() {
                 containerStyle={{width: 200, alignSelf: 'center', marginBottom: 25}}
             />
         </ScrollView>
-    );
+    )
+        ;
 }
 
 const styles = StyleSheet.create({
@@ -298,5 +327,41 @@ const styles = StyleSheet.create({
         width: '50%',
         marginLeft: 15,
         backgroundColor: '#F5EBDD',
-    }
+    },
+    imageContainer: {
+        width: '93%',
+        height: 200,
+        backgroundColor: '#E0E0E0',
+        alignSelf: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginVertical: 10,
+        borderRadius: 8,
+        overflow: 'hidden'
+    },
+    placeholder: {
+        width: '100%',
+        height: '100%',
+        backgroundColor: '#D8D8D8',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    placeholderText: {
+        color: '#888',
+        fontSize: 18,
+        fontWeight: 'bold',
+    },
+    image: {
+        width: '100%',
+        height: '100%',
+        resizeMode: 'cover',
+    },
+    trashIconContainer: {
+        position: "absolute",
+        top: 8,
+        right: 8,
+        backgroundColor: "rgba(255,255,255,0.7)", // licht doorzichtige achtergrond zodat je ‘m op donkere en lichte foto's ziet
+        borderRadius: 16,
+        padding: 4,
+    },
 })
