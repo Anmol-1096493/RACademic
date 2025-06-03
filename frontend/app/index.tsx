@@ -84,8 +84,8 @@ export default function HomeScreen() {
                 >
                     <View style={styles.topSection}>
                         <Image source={require("../assets/images/logo.png")} resizeMode="contain" style={styles.logo}/>
-                        <Text style={styles.title}>Get started now</Text>
-                        <Text style={styles.subtitle}>Create an account or log in to explore our app</Text>
+                        <Text style={styles.title}>Begin meteen!</Text>
+                        <Text style={styles.subtitle}>Creëer een account of log in om de app te gebruiken</Text>
                     </View>
                     <View style={styles.toggleButtons}>
                         <TouchableOpacity
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
         height: 200,
         alignSelf: 'center',
         marginBottom: 0,
-        marginTop: 25,
+        marginTop: 50,
     },
     gradient: {
         flex: 1,
