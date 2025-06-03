@@ -153,10 +153,9 @@ export default function ProfileScreen() {
                 </Pressable>
               </Link>
             </View>
-
-            <BasicButton text="Uitloggen" onPress={handleLogout} />
           </>
         )}
+          <BasicButton text="Uitloggen" onPress={handleLogout} />
       </ScrollView>
     </View>
   );
