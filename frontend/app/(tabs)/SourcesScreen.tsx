@@ -203,6 +203,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     padding: 10,
     borderRadius: 10,
+    marginTop: 15,
+    marginBottom: 10,
   },
   tagScroll: {
     marginTop: 10,
