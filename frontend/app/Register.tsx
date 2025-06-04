@@ -11,18 +11,20 @@ import {
     AccessibilityInfo,
     Alert,
     Platform,
-    Keyboard
+    Keyboard, Pressable
 } from "react-native";
 import BasicButton from "@/components/Button";
 import { Switch } from 'react-native';
-import {Feather} from "@expo/vector-icons";
+import {Feather, Ionicons} from "@expo/vector-icons";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect } from 'react';
 import { BASE_URL } from "@/src/constants";
+import { useNavigation } from '@react-navigation/native';
 
 export default function Register() {
     // Formulier state
     const [displaynaam, setDisplaynaam] = useState("");
+    const navigation = useNavigation();
     const placeholderColor = "#888";
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -141,6 +143,11 @@ export default function Register() {
         <KeyboardAvoidingView
             style={styles.container}
         >
+            {isCurrentUserAdmin && (
+                <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
+                    <Ionicons name="arrow-back" size={24} color="#004" />
+                </Pressable>
+            )}
             {Platform.OS === 'web' ? (
                 <ScrollView
                     contentContainerStyle={styles.wrapper}
@@ -234,8 +241,8 @@ export default function Register() {
                             </TouchableOpacity>
                         </View>
                         {isCurrentUserAdmin && (
-                            <View style={{ marginVertical: 16 }}>
-                                <Text>Admin aanmaken?</Text>
+                            <View style={{ marginVertical: 20}}>
+                                <Text>Admin maken?</Text>
                                 <Switch
                                     value={maakAdminAan}
                                     onValueChange={setMaakAdminAan}
@@ -385,6 +392,7 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
+        backgroundColor: "#F7EEDF",
     },
     passwordContainer: {
         flexDirection: "row",
@@ -408,6 +416,13 @@ const styles = StyleSheet.create({
     feedbackContainer: {
         flexDirection: "row",
         flexWrap: "wrap",
+    },
+    backButton: {
+    position: 'absolute',
+    top:10,
+    left:20,
+    zIndex: 1,
+    padding: 10,
     },
     ok: {
         color: "green",
