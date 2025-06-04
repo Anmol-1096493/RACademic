@@ -54,7 +54,7 @@ export default function AccountScreen() {
         }
         setCurrentPassword("");
         setNewPassword('');
-        router.push('/profile');
+        router.push('/Profile');
       }
     } catch (error) {
       Alert.alert('Er is iets misgegaan.');
