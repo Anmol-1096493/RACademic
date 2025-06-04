@@ -30,6 +30,7 @@ def get_me():
         return jsonify({"message": "Geen ingelogde user."}), 401
     user = Gebruiker.query.filter_by(email=session['user']).first()
     return jsonify({
+        "id": user.id,
         "email": user.email,
         "displaynaam": user.displaynaam,
         "rol": session.get('role')
@@ -61,17 +62,22 @@ def get_tags():
 
 @app.route('/add-source', methods=['POST'])
 def add_source():
-    data = request.get_json()
+    if 'user' not in session:
+        return jsonify({"error": "Geen ingelogde user."}), 401
 
+    data = request.get_json()
     titel = data.get('titel')
+    user = Gebruiker.query.filter_by(email=session['user']).first()
     bron_type = data.get('type')
     if not titel:
         return jsonify({"error": "Titel is verplicht."}), 400
     if not bron_type:
         return jsonify({"error": "Bron type is verplicht."}), 400
+    if not user:
+        return jsonify({"error": "Gebruiker niet gevonden."}), 401
 
     bron = Bron(
-        gebruiker_id=1, #later veranderen
+        gebruiker_id=user.id,
         titel=titel,
         beschrijving=data.get('beschrijving'),
         type=bron_type,

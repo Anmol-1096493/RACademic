@@ -13,7 +13,6 @@ import {
 import {Feather} from "@expo/vector-icons";
 import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system';
-import { File } from 'expo-file-system/next';
 import {Picker} from '@react-native-picker/picker';
 import {useNavigation} from '@react-navigation/native';
 import BasicButton from "@/components/Button";
@@ -21,6 +20,7 @@ import {BASE_URL} from "@/src/constants";
 
 export default function AddSourceScreen() {
     const navigation = useNavigation();
+    const [userId, setUserId] = useState(null)
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
 
@@ -71,7 +71,24 @@ export default function AddSourceScreen() {
             </TouchableOpacity>
         );
     }
-// Tags eenmalig laden
+    useEffect(() => {
+        (async () => {
+            try {
+                const response = await fetch(`${BASE_URL}/me`, {
+                    credentials: "include"
+                });
+                if (!response.ok) {
+                    Alert.alert('Ongeldige gebruiker', 'Log (opnieuw) in.');
+                    return; }
+                const data = await response.json();
+                setUserId(data.id);
+            } catch (error) {
+                Alert.alert('Fout', 'Kan gebruiker niet ophalen.');
+            }
+        })();
+    }, []);
+
+// Tags laden
     useEffect(() => {
         (async () => {
             const response = await fetch(`${BASE_URL}/tags`);
@@ -95,6 +112,9 @@ export default function AddSourceScreen() {
     const [isbn, setIsbn] = useState('');
 
     const onSubmit = async () => {
+        if (!userId) {
+            return Alert.alert('Gebruiker onbekend', 'Log eerst (opnieuw) in.')
+        }
         if (!title.trim()) {
             return Alert.alert('Titel ontbreekt', 'Vul een titel in.');
         }
@@ -120,6 +140,7 @@ export default function AddSourceScreen() {
             beschrijving: description,
             tags: selectId,
             afbeelding: image_uri,
+            userId: userId
         };
         if (showUrl) {
             payload.url = url
