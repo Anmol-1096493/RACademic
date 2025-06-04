@@ -11,7 +11,6 @@ import {Picker} from '@react-native-picker/picker';
 import {Feather} from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-axios.defaults.withCredentials = true;
 
 export default function userScreen() {
     const navigation = useNavigation();
@@ -27,8 +26,6 @@ export default function userScreen() {
             try {
                 const temp_rol= await AsyncStorage.getItem("userRole");
                 setRol(temp_rol || "user");
-                // const meResponse = await axios.get(`${BASE_URL}/me`, { withCredentials: true } );
-                // setRol(meResponse.data.rol);
 
                 const userResponse = await axios.get(`${BASE_URL}/user/${id}`);
                 setUserData({

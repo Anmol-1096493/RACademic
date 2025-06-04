@@ -77,7 +77,7 @@ def add_source():
         type=bron_type,
         url=data.get('url'),
         isbn=data.get('isbn'),
-        afbeelding_url="https://example.com/nier.jpg" #later weghalen
+        afbeelding_url=data.get('afbeelding')
     )
     tag_ids= data.get('tags', [])
     if tag_ids:
