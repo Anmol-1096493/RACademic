@@ -25,7 +25,11 @@ Remember or note down your user, password and database name, because you need th
 5. Setup the virtual environment in Pycharm
 6. In the .env file change the database url from the <b>backend folder </b>, add the user, password and database name from postgreSQL. 
    >Should look like this: DATABASE_URL=postgresql+psycopg2://USERNAME:PASSWORD@db:5432/DATABASENAME
-7. Do the same for the .env file from the <b> root directory</b> 
+7. Edit the docker-compose.yaml from the <b> root directory </b>:
+   In Test, you should add you username and database name.
+   >Should look like this: \
+    test: [ "CMD-SHELL", "pg_isready -U USERNAME -d DATABASE_NAME" ]
+8. Do the same for the .env file from the <b> root directory</b> 
    >Should look like this: <br>
 POSTGRES_USER=USERNAME <br>
 POSTGRES_PASSWORD=PASSWORD <br>
@@ -33,7 +37,7 @@ POSTGRES_DB=DATABASENAME
 8. Check your IPv4 address by typing "ipconfig" in your terminal and write it down somewhere or copy it.
 9. Add this IPv4 address to the .env file from the <b>frontend folder. </b>
    >Should look like this: EXPO_PUBLIC_API_URL=http://YOUR_IP_ADDRESS:8000/
-10. Start up docker by typing in the terminal: 
+11. Start up docker by typing in the terminal: 
     >docker-compose up --build
 11. Start up expo by typing in the terminal: 
     >cd frontend ; npx expo start
