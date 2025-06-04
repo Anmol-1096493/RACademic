@@ -113,7 +113,7 @@ export default function Register() {
             email,
             wachtwoord: password,
             displaynaam,
-            is_admin: maakAdminAan,
+            is_admin: isCurrentUserAdmin ? maakAdminAan : false,
         };
 
             try {

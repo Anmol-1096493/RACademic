@@ -43,8 +43,14 @@ export default function ProfileScreen() {
     fetchProfileData();
   }, []);
 
-  const handleLogout = () => {
-    router.replace('..//Login');
+  const handleLogout = async () => {
+      try {
+          await AsyncStorage.removeItem("userRole");
+          await AsyncStorage.removeItem("userEmail");
+          router.replace('..//Login');
+      } catch (error) {
+          console.error(error);
+      }
   };
 
   return (
