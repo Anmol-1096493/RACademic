@@ -12,6 +12,8 @@ import {
 } from "react-native";
 import {Feather} from "@expo/vector-icons";
 import * as ImagePicker from 'expo-image-picker';
+import * as FileSystem from 'expo-file-system';
+import { File } from 'expo-file-system/next';
 import {Picker} from '@react-native-picker/picker';
 import {useNavigation} from '@react-navigation/native';
 import BasicButton from "@/components/Button";
@@ -106,11 +108,18 @@ export default function AddSourceScreen() {
             return Alert.alert('ISBN ontbreekt', 'Vul een ISBN in.');
         }
 
+        let image_uri = null;
+        if (image) {
+            image_uri = await FileSystem.readAsStringAsync(image, {
+                encoding: "base64",
+            });
+        }
         const payload: any = {
             titel: title,
             type,
             beschrijving: description,
             tags: selectId,
+            afbeelding: image_uri,
         };
         if (showUrl) {
             payload.url = url
@@ -210,12 +219,12 @@ export default function AddSourceScreen() {
                 </View>
             )}
             {image && (
-            <View style={styles.imageContainer}>
-                <Image source={{uri: image}} style={styles.image}/>
-                <TouchableOpacity style={styles.trashIconContainer} onPress={deleteImage}>
-                    <Feather name="trash" size={24} color="#B41E4B"/>
-                </TouchableOpacity>
-            </View> )}
+                <View style={styles.imageContainer}>
+                    <Image source={{uri: image}} style={styles.image}/>
+                    <TouchableOpacity style={styles.trashIconContainer} onPress={deleteImage}>
+                        <Feather name="trash" size={24} color="#B41E4B"/>
+                    </TouchableOpacity>
+                </View>)}
             <TextInput
                 style={styles.descriptionInput}
                 placeholder="Beschrijving (optioneel)"
@@ -249,8 +258,7 @@ export default function AddSourceScreen() {
                 containerStyle={{width: 200, alignSelf: 'center', marginBottom: 25}}
             />
         </ScrollView>
-    )
-        ;
+    );
 }
 
 const styles = StyleSheet.create({
