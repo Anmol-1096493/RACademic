@@ -101,6 +101,7 @@ def create_user():
     wachtwoord = data.get('wachtwoord')
     displaynaam = data.get('displaynaam')
     email = data.get('email')
+    is_admin = data.get('is_admin', False)
     if not wachtwoord:
         return jsonify({"message": "Wachtwoord ontbreekt"}), 400
     if Gebruiker.query.filter_by(displaynaam=displaynaam).first():

@@ -14,6 +14,7 @@ import {
     Keyboard
 } from "react-native";
 import BasicButton from "@/components/Button";
+import { Switch } from 'react-native';
 import {Feather} from "@expo/vector-icons";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect } from 'react';
@@ -235,21 +236,13 @@ export default function Register() {
                         {isCurrentUserAdmin && (
                             <View style={{ marginVertical: 16 }}>
                                 <Text>Admin aanmaken?</Text>
-                                <TouchableOpacity
-                                    onPress={() => setMaakAdminAan(!maakAdminAan)}
-                                    style={{
-                                        marginTop: 8,
-                                        padding: 10,
-                                        borderWidth: 1,
-                                        borderColor: "#888",
-                                        backgroundColor: maakAdminAan ? "#4CAF50" : "#f0f0f0",
-                                        borderRadius: 6,
-                                    }}
-                                >
-                                    <Text style={{ textAlign: "center", color: maakAdminAan ? "#fff" : "#000" }}>
-                                        {maakAdminAan ? "Ja, maak admin" : "Nee"}
-                                    </Text>
-                                </TouchableOpacity>
+                                <Switch
+                                    value={maakAdminAan}
+                                    onValueChange={setMaakAdminAan}
+                                    trackColor={{ false: "#767577", true: "#00b0eb" }}
+                                    thumbColor={maakAdminAan ? "#00b0eb" : "#d3104c"}
+                                    accessibilityLabel="Toggle admin aanmaken"
+                                />
                             </View>
                         )}
 
