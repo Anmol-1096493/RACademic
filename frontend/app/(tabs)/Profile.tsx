@@ -99,7 +99,6 @@ export default function ProfileScreen() {
 
         {userRole === "admin" && (
           <>
-              {/*
             <Link href="/BlockedAccounts" asChild>
               <Pressable style={styles.row}>
                 <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -112,7 +111,7 @@ export default function ProfileScreen() {
                 <Ionicons name="chevron-forward" size={20} color="gray" />
               </Pressable>
             </Link>
-            */}
+
 
             <Link href="/Register" asChild>
               <Pressable style={styles.row}>
