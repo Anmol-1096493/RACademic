@@ -176,12 +176,26 @@ def get_all_blocked_accounts():
             results.append({
                 "email": account.email,
                 "reden": account.reden,
-                "geblokkeerd_op": account.geblokkeerd_op if account.geblokkeerd_op else None
+                "geblokkeerd_op": account.geblokkeerd_op.isoformat() if account.geblokkeerd_op else None
             })
         return jsonify(results), 200
     except Exception as e:
         print("Fout bij ophalen geblokkeerde accounts:", e)
         return jsonify({"message": "Interne serverfout"}), 500
+
+@app.route('/user/by-email', methods=['GET'])
+def get_user_by_email():
+    email = request.args.get('email')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    return jsonify({
+        "id": gebruiker.id,
+        "displaynaam": gebruiker.displaynaam,
+        "email": gebruiker.email,
+        "is_admin": gebruiker.is_admin,
+    }), 200
+
 
 @app.route('/user/<int:user_id>', methods=['GET'])
 def get_user_profile(user_id):
