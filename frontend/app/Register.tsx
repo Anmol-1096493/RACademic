@@ -144,6 +144,8 @@ export default function Register() {
             style={styles.container}
         >
             {isCurrentUserAdmin && (
+                <View style={styles.header}></View>)}
+            {isCurrentUserAdmin && (
                 <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
                     <Ionicons name="arrow-back" size={24} color="#004" />
                 </Pressable>
@@ -366,6 +368,12 @@ export default function Register() {
 
 // Styling van de inputvelden en pagina
 const styles = StyleSheet.create({
+    header: {
+        backgroundColor: "#d3104c",
+        paddingTop: 50,
+        paddingBottom: 20,
+        alignItems: "center",
+    },
     wrapper: {
         flexGrow: 1,
         padding: 24,
@@ -418,11 +426,11 @@ const styles = StyleSheet.create({
         flexWrap: "wrap",
     },
     backButton: {
-    position: 'absolute',
-    top:10,
-    left:20,
-    zIndex: 1,
-    padding: 10,
+        position: 'absolute',
+        top:10,
+        left:20,
+        zIndex: 1,
+        padding: 10,
     },
     ok: {
         color: "green",
