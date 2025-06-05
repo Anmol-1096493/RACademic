@@ -52,6 +52,31 @@ export default function BlockedAccounts() {
   }
 };
 
+  const renderItem = ({ item }: { item: any }) => (
+    <TouchableOpacity
+      onPress={() => handlePress(item.email)}
+      style={styles.card}
+    >
+      <View style={styles.cardHeader}>
+        <Text style={styles.email}>{item.email}</Text>
+      </View>
+      <Text style={styles.label}>
+        Reden: <Text style={styles.value}>{item.reden}</Text>
+      </Text>
+      <Text style={styles.label}>
+        Geblokkeerd op:{" "}
+        <Text style={styles.value}>
+          {new Date(item.geblokkeerd_op).toLocaleDateString("nl-NL", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          })}
+        </Text>
+      </Text>
+    </TouchableOpacity>
+  );
+
+
 
   return (
     <View style={styles.container}>
