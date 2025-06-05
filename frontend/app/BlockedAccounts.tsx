@@ -11,6 +11,13 @@ import {Picker} from '@react-native-picker/picker';
 import {Feather} from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+export default function BlockedAccounts() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [blockedAccounts, setBlockedAccounts] = useState([]);
+  const [filteredAccounts, setFilteredAccounts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const navigation = useNavigation();
+
 
   return (
     <View style={styles.container}>
