@@ -210,7 +210,7 @@ def get_user_profile(user_id):
         "is_admin": gebruiker.is_admin,
     }), 200
 
-@app.route('/account', methods=['POST'])
+@app.route('/update_account', methods=['POST'])
 def update_account():
     data = request.get_json()
     email = data.get('email')
@@ -219,18 +219,20 @@ def update_account():
     current_password = data.get('current_password')
     new_password = data.get('new_password')
 
-    # checken of juiste gebruiker is die naam/wachtwoord wil aanpassen.
     gebruiker = Gebruiker.query.filter_by(email=email).first()
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
-    if gebruiker.displaynaam != current_displaynaam:
-        return jsonify({"message": "Huidige displaynaam klopt niet."}), 400
-    if not check_password(gebruiker.wachtwoord_hash, current_password):
-        return jsonify({"message": "Huidig wachtwoord is onjuist."}), 400
     if new_displaynaam and new_displaynaam.strip() != "":
+        if gebruiker.displaynaam != current_displaynaam:
+            return jsonify({"message": "Huidige displaynaam klopt niet."}), 400
         gebruiker.displaynaam = new_displaynaam
     if new_password and new_password.strip() != "":
+        if not check_password(gebruiker.wachtwoord_hash, current_password):
+            return jsonify({"message": "Huidig wachtwoord is onjuist."}), 400
         gebruiker.wachtwoord_hash = hash_password(new_password)
+    if not (new_displaynaam or new_password):
+        return jsonify({"message": "Geen wijzigingen opgegeven."}), 400
+
     db.session.commit()
     return jsonify({"message": "Accountgegevens succesvol bijgewerkt."}), 200
 

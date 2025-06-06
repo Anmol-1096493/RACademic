@@ -92,7 +92,6 @@ export default function AccountScreen() {
                         placeholder="Vul in (optioneel)"
                         placeholderTextColor={placeholderColor}
                         value={currentDisplaynaam}
-                        onChangeText={setCurrentDisplaynaam}
                         returnKeyType="next"
                     />
 
