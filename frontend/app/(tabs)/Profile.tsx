@@ -103,7 +103,7 @@ export default function ProfileScreen() {
               <Pressable style={styles.row}>
                 <View style={{ flexDirection: "row", alignItems: "center" }}>
                   <Image
-                    source={require("../../assets/images/blockedusers.png")}
+                    source={require("../../assets/images/block.png")}
                     style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
                   />
                   <Text style={styles.rowText}>Geblokkeerde accounts</Text>

@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
         flexWrap: "wrap",
     },
     backButton: {
-        position: 'absolute',
+        alignSelf: "flex-start",
         top:10,
         left:20,
         zIndex: 1,
