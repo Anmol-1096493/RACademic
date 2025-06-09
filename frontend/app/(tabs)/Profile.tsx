@@ -113,7 +113,7 @@ export default function ProfileScreen() {
             </Link>
 
 
-            <Link href="/Register" asChild>
+            <Link href={"/Register?adminMode=true"} asChild>
               <Pressable style={styles.row}>
                 <View style={{ flexDirection: "row", alignItems: "center" }}>
                   <Image
