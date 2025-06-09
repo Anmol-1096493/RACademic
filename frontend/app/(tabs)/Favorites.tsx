@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../../components/GradientHeart';
 import {BASE_URL} from "@/src/constants";
 import { useRouter } from "expo-router";
-
+import FilterModal from "../../app/(tabs)/Filter";
 
 
 interface FavoriteItem {
@@ -80,7 +80,7 @@ export default function FavoritesScreen() {
     const allTags = Array.from(new Set(favorites.flatMap(item => item.tags)));
     const [showConfirm, setShowConfirm] = useState(false);
     const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
-
+    const [modalVisible, setModalVisible] = useState(false);
 
     const toggleReaction = async (id: string, type: "like" | "dislike") => {
   setFavorites(prev =>
@@ -198,11 +198,12 @@ export default function FavoritesScreen() {
         />
 
         <TouchableOpacity
-          style={styles.dropdownButton}
-          onPress={() => setShowDropdown(prev => !prev)}
+            style={styles.dropdownButton}
+              onPress={() => setModalVisible(true)}
         >
-          <Ionicons name="filter" size={20} color="#333" />
+            <Ionicons name="filter" size={20} color="#333" />
         </TouchableOpacity>
+
     </View>
 
     {selectedTags.length > 0 && (
@@ -219,42 +220,21 @@ export default function FavoritesScreen() {
       </View>
     )}
 
-    {showDropdown && (
-    <View style={styles.dropdown}>
-
-       <ScrollView style={{ maxHeight: 150 }}>
-      {allTags.map(tag => (
-        <TouchableOpacity
-          key={tag}
-          style={[
-            styles.dropdownItem,
-            selectedTags.includes(tag) && { backgroundColor: "#ddd", borderRadius: 6 },
-          ]}
-          onPress={() => {
-            if (selectedTags.includes(tag)) {
-              setSelectedTags(selectedTags.filter(t => t !== tag));
-            } else {
-              setSelectedTags([...selectedTags, tag]);
-            }
-          }}
-        >
-          <Text style={styles.dropdownItemText}>
-            {selectedTags.includes(tag) ? "✓ " : ""}
-            {tag}
-          </Text>
-        </TouchableOpacity>
-      ))}
-    </ScrollView>
-  </View>
-)}
+      <FilterModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onApply={(tags) => {setSelectedTags(tags); setModalVisible(false);
+        }}
+      />
 
       <ScrollView style={{ marginTop: 10 }}>
         {favorites.filter(item =>
         (item.title + item.description + item.tags.join(" "))
           .toLowerCase()
           .includes(searchQuery.toLowerCase())
-        )
-                    .filter(item => selectedTags.length === 0 || selectedTags.every(tag => item.tags.includes(tag)))
+        ).filter(item => selectedTags.length === 0 || selectedTags.every(tag => item.tags.includes(tag)))
+
+
           .map(item => (
             <TouchableOpacity
               key={item.id}
