@@ -1,13 +1,28 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View,Text, StyleSheet, TouchableOpacity, Modal, Pressable,} from "react-native";
 import { Feather } from "@expo/vector-icons";
+import {BASE_URL} from "@/src/constants";
 
 type FilterModalProps = { visible: boolean; onClose: () => void; onApply: (tags: string[]) => void; };
 
 export default function FilterModal({ visible, onClose, onApply }: FilterModalProps) {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [availableTags, setAvailableTags] = useState<string[]>([]);
 
-  const availableTags = ["test", "test1", "test2"];
+  useEffect(() => {
+    if (visible) {
+      fetch(`${BASE_URL}/tags`)
+        .then((response) => response.json())
+        .then((data) => {
+          const tags = data.map((tag: { id: number; name: string }) => tag.name);
+          setAvailableTags(tags);
+        })
+        .catch((error) => {
+          console.error("Fout bij ophalen tags:", error);
+        });
+    }
+  }, [visible]);
+
 
   const toggleTag = (tag: string) => {
     setSelectedTags(prev =>
