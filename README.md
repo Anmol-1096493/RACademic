@@ -76,6 +76,7 @@ The app will <b> not </b> function properly on IOS or Expo web, if you do then s
   - image picker: https://docs.expo.dev/versions/latest/sdk/imagepicker/
   - Custom tabs: https://medium.com/@amolakapadi/build-custom-tabs-for-registration-and-login-react-native-46312fd5f69e
   - Filesystem + base64: https://docs.expo.dev/versions/latest/sdk/filesystem/ en https://stackoverflow.com/questions/67780721/convert-image-to-base64-in-expo-react-nativeonly-in-the-frontend-payloadtoola
+  - React Native Modal: https://www.youtube.com/watch?v=cPgB8GkH_d4 en https://reactnative.dev/docs/modal 
 <br><br>
 - <b>Flask and PostgreSQL:</b>
   - https://dev.to/francescoxx/python-crud-rest-api-using-flask-sqlalchemy-postgres-docker-docker-compose-3kh4
