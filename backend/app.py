@@ -111,7 +111,8 @@ def create_user():
     new_user = Gebruiker(
         email=data.get('email'),
         wachtwoord_hash=hash_password(wachtwoord),
-        displaynaam=data.get('displaynaam')
+        displaynaam=data.get('displaynaam'),
+        is_admin = is_admin
     )
     db.session.add(new_user)
     db.session.commit()
