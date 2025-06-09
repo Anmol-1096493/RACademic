@@ -64,10 +64,21 @@ The app will <b> not </b> function properly on IOS or Expo web, if you do then s
 - Expo router, useLocalSearchParams: https://www.youtube.com/watch?v=Z20nUdAUGmM
 <br><br>
 - <b>React Native:</b>
+  - tutorial beginners: https://www.youtube.com/playlist?list=PLC3y8-rFHvwhiQJD1di4eRVN30WWCXkg1 en https://www.youtube.com/watch?v=f8Z9JyB2EIE&t=132s
+  - Components and API's: https://reactnative.dev/docs/components-and-apis
+  - fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+  - navigation: https://reactnavigation.org/docs/use-navigation/
+  - useState: https://react.dev/learn/state-a-components-memory
+  - useEffect: https://react.dev/learn/synchronizing-with-effects
   - E-mail validation: https://mailtrap.io/blog/react-native-email-validation/
   - styling: https://reactnative.dev/docs/style
+  - icons: https://icons.expo.fyi/Index
+  - gesture handler: https://www.youtube.com/playlist?list=PLjHsmVtnAr9QnQ8f5PD67ThU2VS7SenC_ en https://docs.expo.dev/tutorial/gestures/
+  - layout animation: https://reactnative.dev/docs/layoutanimation
   - form examples: https://www.npmjs.com/package/@coffeebeanslabs/react-native-form-builder
   - scrollview: https://reactnative.dev/docs/scrollview
+  - async storage: https://react-native-async-storage.github.io/async-storage/docs/usage/
+  - axios: https://axios-http.com/docs/example
   - keyboard avoiding view: https://reactnative.dev/docs/keyboardavoidingview
   - keyboard handling: https://docs.expo.dev/guides/keyboard-handling/
   - lists and keys: https://react.dev/learn/rendering-lists
@@ -86,6 +97,9 @@ The app will <b> not </b> function properly on IOS or Expo web, if you do then s
   - https://chatgpt.com/share/68090cf7-b554-8008-84b2-4622bf5dcfef (web bugfix)
   - https://chatgpt.com/share/6821d324-9410-8008-baa7-4949da5dcc4b (debug + bugfix)
   - https://chatgpt.com/share/683ee937-1928-8008-ba02-5192abe74b03 (aspect ratio)
+  - https://chatgpt.com/share/684718f0-5f5c-8013-84d6-c9f098dfab48 (debug)
+  - https://chatgpt.com/share/68471a04-0294-8013-8e79-71eaaaa201ee (dropdown function FAQ)
+  - https://chatgpt.com/share/68471eb6-ec18-8013-b906-1e62b6938bb0 (help backend + explanation)
   <br><br>
 - <b>SQLAlchemy </b>
     - default datetime:</b> https://stackoverflow.com/questions/13370317/sqlalchemy-default-datetime

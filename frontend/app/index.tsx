@@ -18,7 +18,6 @@ export default function HomeScreen() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const router = useRouter();
-    const [rememberMe, setRememberMe] = useState(false);
     const placeholderColor = "#888";
     const [showPassword, setShowPassword] = useState(false);
     const toggleShowPassword = () => {
@@ -141,21 +140,6 @@ export default function HomeScreen() {
                                     />
                                 </TouchableOpacity>
                             </View>
-
-                            {/* } <View style={styles.optionsRow}>
-                                <TouchableOpacity
-                                    style={styles.checkboxContainer}
-                                    onPress={() => setRememberMe(!rememberMe)}
-                                >
-                                    {rememberMe ? (
-                                        <Feather name="check-square" size={17} color="black"/>
-                                    ) : (
-                                        <Feather name="square" size={17} color="black"/>
-                                    )}
-                                    <Text style={styles.checkboxLabel}>Onthoud mij</Text>
-                                </TouchableOpacity>
-                            </View> */}
-
                             <BasicButton
                                 text="Log in"
                                 onPress={handleLogin}

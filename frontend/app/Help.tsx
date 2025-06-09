@@ -18,7 +18,6 @@ if (Platform.OS === "android") {
     UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
-// ik ga later nog meer vragen erbij toevoegen.
 const questions = [
     { question: "Hoe verander ik mijn wachtwoord?",
     answer: "Ga naar je profiel, druk op 'account', vul je huidige en nieuwe wachtwoord in en klik op 'Bijwerken'."},
