@@ -20,6 +20,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect } from 'react';
 import { BASE_URL } from "@/src/constants";
 import { useNavigation } from '@react-navigation/native';
+import { useLocalSearchParams } from "expo-router";
 
 export default function Register() {
     // Formulier state
@@ -30,13 +31,17 @@ export default function Register() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isCurrentUserAdmin, setIsCurrentUserAdmin] = useState(false);
+    const { adminMode } = useLocalSearchParams();
+    const [showAdminElements, setShowAdminElements] = useState(false);
     useEffect(() => {
-    const checkAdmin = async () => {
-        const rol = await AsyncStorage.getItem("userRole");
-        setIsCurrentUserAdmin(rol === "admin");
-    };
-    checkAdmin();
-    }, []);
+        const checkAdminContext = async () => {
+            const rol = await AsyncStorage.getItem("userRole");
+            const isAdmin = rol === "admin";
+            setIsCurrentUserAdmin(isAdmin);
+            setShowAdminElements(isAdmin && adminMode === "true");
+        };
+        checkAdminContext();
+        }, [adminMode]);
 
     const [maakAdminAan, setMaakAdminAan] = useState(false);
 
@@ -142,10 +147,12 @@ export default function Register() {
     return (
         <KeyboardAvoidingView
             style={styles.container}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            keyboardVerticalOffset={80}
         >
-            {isCurrentUserAdmin && (
+            {showAdminElements && (
                 <View style={styles.header}></View>)}
-            {isCurrentUserAdmin && (
+            {showAdminElements && (
                 <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
                     <Ionicons name="arrow-back" size={24} color="#004" />
                 </Pressable>
@@ -242,7 +249,7 @@ export default function Register() {
                                 />
                             </TouchableOpacity>
                         </View>
-                        {isCurrentUserAdmin && (
+                        {showAdminElements && (
                             <View style={{ marginVertical: 20}}>
                                 <Text>Admin maken?</Text>
                                 <Switch
@@ -355,6 +362,18 @@ export default function Register() {
                                 />
                             </TouchableOpacity>
                         </View>
+                            {showAdminElements && (
+                            <View style={{ marginVertical: 20}}>
+                                <Text>Admin maken?</Text>
+                                <Switch
+                                    value={maakAdminAan}
+                                    onValueChange={setMaakAdminAan}
+                                    trackColor={{ false: "#767577", true: "#00b0eb" }}
+                                    thumbColor={maakAdminAan ? "#00b0eb" : "#d3104c"}
+                                    accessibilityLabel="Toggle admin aanmaken"
+                                />
+                            </View>
+                        )}
                         <BasicButton
                             text="Aanmelden"
                             onPress={onSubmit}
