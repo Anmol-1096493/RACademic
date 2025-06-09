@@ -142,6 +142,8 @@ export default function Register() {
     return (
         <KeyboardAvoidingView
             style={styles.container}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            keyboardVerticalOffset={80}
         >
             {isCurrentUserAdmin && (
                 <View style={styles.header}></View>)}
@@ -355,6 +357,18 @@ export default function Register() {
                                 />
                             </TouchableOpacity>
                         </View>
+                            {isCurrentUserAdmin && (
+                            <View style={{ marginVertical: 20}}>
+                                <Text>Admin maken?</Text>
+                                <Switch
+                                    value={maakAdminAan}
+                                    onValueChange={setMaakAdminAan}
+                                    trackColor={{ false: "#767577", true: "#00b0eb" }}
+                                    thumbColor={maakAdminAan ? "#00b0eb" : "#d3104c"}
+                                    accessibilityLabel="Toggle admin aanmaken"
+                                />
+                            </View>
+                        )}
                         <BasicButton
                             text="Aanmelden"
                             onPress={onSubmit}
