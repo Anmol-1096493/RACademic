@@ -68,11 +68,14 @@ The app will <b> not </b> function properly on IOS or Expo web, if you do then y
   - Components and API's: https://reactnative.dev/docs/components-and-apis
   - fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
   - navigation: https://reactnavigation.org/docs/use-navigation/
-  - useState: https://react.dev/learn/state-a-components-memory
+  - useState: https://react.dev/learn/state-a-components-memory en https://react.dev/reference/react/useState
   - useEffect: https://react.dev/learn/synchronizing-with-effects
+  - Filter: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+  - Searchbar: https://www.youtube.com/watch?v=Q4S9M9rJAxk
+  - ReactState Update: https://legacy.reactjs.org/docs/hooks-reference.html#functional-updates
   - E-mail validation: https://mailtrap.io/blog/react-native-email-validation/
   - styling: https://reactnative.dev/docs/style
-  - icons: https://icons.expo.fyi/Index
+  - icons: https://icons.expo.fyi/Index en https://docs.expo.dev/guides/icons/
   - gesture handler: https://www.youtube.com/playlist?list=PLjHsmVtnAr9QnQ8f5PD67ThU2VS7SenC_ en https://docs.expo.dev/tutorial/gestures/
   - layout animation: https://reactnative.dev/docs/layoutanimation
   - form examples: https://www.npmjs.com/package/@coffeebeanslabs/react-native-form-builder

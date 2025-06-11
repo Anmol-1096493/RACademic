@@ -21,9 +21,7 @@ export default function Layout() {
           case "SourcesScreen":
             iconName = "home-outline";
             break;
-          case "Filter":
-            iconName = "filter-outline"
-            break;
+
           case "AddSource":
             iconName = "add-circle-outline";
             break;
@@ -39,7 +37,6 @@ export default function Layout() {
       },
     })}>
       <Tabs.Screen name="SourcesScreen" options={{ title: "Home" }} />
-      <Tabs.Screen name="Filter" options={{ title: "Filter" }} />
       <Tabs.Screen name="AddSource" options={{ title: "Toevoegen" }} />
       <Tabs.Screen name="Favorites" options={{ title: "Favorieten" }} />
       <Tabs.Screen name="Profile" options={{ title: "Profiel" }} />
