@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../../components/GradientHeart';
 import { useRouter } from "expo-router";
 import { BASE_URL } from "@/src/constants";
+import FilterModal from "../Filter";
 
 interface Resource {
   id: string;
@@ -59,6 +60,7 @@ export default function SourcesScreen() {
   }, []);
 
   const allTags = Array.from(new Set(resources.flatMap(r => r.tags)));
+  const [modalVisible, setModalVisible] = useState(false);
 
   const toggleReaction = (id: string, type: "like" | "dislike") => {
     setResources((prev) =>
@@ -103,25 +105,58 @@ const toggleFavorite = async (resourceId: string) => {
   }
 };
 
-  const filtered = resources.filter(r =>
-    (r.title + r.description + r.tags.join(" "))
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase())
-  ).filter(r =>
-    selectedTags.length === 0 || selectedTags.every(tag => r.tags.includes(tag))
-  );
+    const filtered = resources
+      .filter(r =>
+        (r.title + r.description + r.tags.join(" "))
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase())
+      )
+      .filter(r =>
+        selectedTags.length === 0 ||
+        selectedTags.every(tag => r.tags.includes(tag))
+      );
 
   return (
     <LinearGradient colors={["#B41E4B", "#D3104C", "#F53C46"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.container}>
       <Text style={styles.title}>Bronnenoverzicht</Text>
       <View style={styles.searchRow}>
         <TextInput
-          style={styles.searchBar}
+          style={[styles.searchBar, { flex: 1 }]}
           placeholder="Zoek op titel, beschrijving of tags..."
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
+        <TouchableOpacity
+          style={styles.dropdownButton}
+          onPress={() => setModalVisible(true)}
+        >
+          <Ionicons name="filter" size={20} color="#333" />
+        </TouchableOpacity>
       </View>
+
+      {selectedTags.length > 0 && (
+      <View style={styles.selectedTagsContainer}>
+        {selectedTags.map(tag => (
+          <TouchableOpacity
+            key={tag}
+            onPress={() => setSelectedTags(prev => prev.filter(t => t !== tag))}
+            style={styles.selectedTag}
+          >
+            <Text style={styles.selectedTagText}>{tag} ✕</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+      )}
+
+      <FilterModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onApply={(tags) => {
+          setSelectedTags(tags);
+          setModalVisible(false);
+        }}
+      />
+
       <ScrollView>
         {filtered.map(item => (
           <TouchableOpacity
@@ -196,9 +231,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginBottom: 10,
   },
-  searchRow: {
-    gap: 10,
-  },
+
   searchBar: {
     backgroundColor: "#fff",
     padding: 10,
@@ -289,4 +322,34 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginRight: 16,
   },
+
+  dropdownButton: {
+    backgroundColor: "#fff",
+    padding: 10,
+    borderRadius: 10,
+    marginTop: 10,
+},
+searchRow: {
+  flexDirection: "row",
+  alignItems: "center",
+  gap: 10,
+},
+selectedTagsContainer: {
+  flexDirection: "row",
+  flexWrap: "wrap",
+  marginTop: 10,
+  gap: 6,
+},
+selectedTag: {
+  backgroundColor: "#fff",
+  paddingHorizontal: 10,
+  paddingVertical: 6,
+  borderRadius: 20,
+  borderWidth: 1,
+  borderColor: "#ccc",
+},
+selectedTagText: {
+  fontSize: 13,
+  color: "#333",
+},
 });

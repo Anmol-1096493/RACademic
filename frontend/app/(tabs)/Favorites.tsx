@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../../components/GradientHeart';
 import {BASE_URL} from "@/src/constants";
 import { useRouter } from "expo-router";
-import FilterModal from "../../app/(tabs)/Filter";
+import FilterModal from "../Filter";
 
 
 interface FavoriteItem {
