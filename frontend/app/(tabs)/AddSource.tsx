@@ -6,9 +6,9 @@ import {
     Text,
     StyleSheet,
     TouchableOpacity,
-    AccessibilityInfo,
     Image,
-    Alert
+    Alert,
+    Platform
 } from "react-native";
 import {Feather} from "@expo/vector-icons";
 import * as ImagePicker from 'expo-image-picker';
@@ -17,19 +17,24 @@ import {Picker} from '@react-native-picker/picker';
 import {useNavigation} from '@react-navigation/native';
 import BasicButton from "@/components/Button";
 import {BASE_URL} from "@/src/constants";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function AddSourceScreen() {
     const navigation = useNavigation();
     const [userId, setUserId] = useState(null)
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
+    const isWeb = Platform.OS === 'web';
 
     //Afbeelding kiezen
     const [image, setImage] = useState<string | null>(null);
-    const deleteImage = () => {
+    const deleteImage = isWeb ? () => {}
+        : () => {
         setImage(null);
     };
-    const pickImage = async () => {
+
+    const pickImage = isWeb ? () => {}
+        : async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ['images'],
             quality: 1,
@@ -74,8 +79,21 @@ export default function AddSourceScreen() {
     useEffect(() => {
         (async () => {
             try {
+                let token;
+                if (Platform.OS === 'web') {
+                    token = localStorage.getItem("accessToken");
+                } else {
+                    token = await AsyncStorage.getItem("accessToken");
+                }
+                if (!token) {
+                    Alert.alert('Geen token', 'Log opnieuw in.');
+                    return;
+                }
                 const response = await fetch(`${BASE_URL}/me`, {
-                    credentials: "include"
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        'Content-Type' : 'application/json'
+                    },
                 });
                 if (!response.ok) {
                     Alert.alert('Ongeldige gebruiker', 'Log (opnieuw) in.');
@@ -149,9 +167,17 @@ export default function AddSourceScreen() {
             payload.isbn = isbn
         }
         try {
+            let token;
+            if (Platform.OS === 'web') {
+                    token = localStorage.getItem("accessToken");
+                } else {
+                    token = await AsyncStorage.getItem("accessToken");
+                }
             const response = await fetch(`${BASE_URL}/add-source`, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json'},
                 body: JSON.stringify(payload),
             });
             if (!response.ok) {
@@ -188,9 +214,10 @@ export default function AddSourceScreen() {
                                   }}>
                     <Feather name="video" size={25}/>
                 </TouchableOpacity>
+                {!isWeb && (
                 <TouchableOpacity style={{marginRight: 11}} onPress={pickImage}>
                     <Feather name={"image"} size={25}/>
-                </TouchableOpacity>
+                </TouchableOpacity> )}
                 <TouchableOpacity onPress={() => {
                     setShowUrl(true);
                 }}>
@@ -239,7 +266,7 @@ export default function AddSourceScreen() {
                     </TouchableOpacity>
                 </View>
             )}
-            {image && (
+            {!isWeb && image && (
                 <View style={styles.imageContainer}>
                     <Image source={{uri: image}} style={styles.image}/>
                     <TouchableOpacity style={styles.trashIconContainer} onPress={deleteImage}>

@@ -57,7 +57,7 @@ Beware! It is <b> case-sensitive! </b> :
 
 ><b>Sidenotes: </b>
 > The Racademic app is specifically made for Android. 
-The app will <b> not </b> function properly on IOS or Expo web, if you do then some functionalities won't work. 
+The app will <b> not </b> function properly on IOS or Expo web, if you do then you might encounter bugs. 
 
 
 # Sources

@@ -7,7 +7,7 @@ import {
 import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
 import React, {useState} from "react";
-import { useRouter } from 'expo-router';
+import {useRouter} from 'expo-router';
 import {Image} from "react-native";
 import {LinearGradient} from 'expo-linear-gradient';
 import Register from './Register';
@@ -49,12 +49,20 @@ export default function HomeScreen() {
 
             const data = await response.json();
 
-            if (response.ok) {
-                await AsyncStorage.setItem("userEmail", data.user.email);
-                await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
-                await AsyncStorage.setItem("userRole", data.user.rol);
+            if (response.ok && data.access_token) {
+                const token = data.access_token;
+                if (Platform.OS === 'web') {
+                    localStorage.setItem("accessToken", token);
+                    localStorage.setItem("userEmail", data.user.email);
+                    localStorage.setItem("userDisplayName", data.user.displaynaam);
+                    localStorage.setItem("userRole", data.user.rol);
+                } else {
+                    await AsyncStorage.setItem("accessToken", token);
+                    await AsyncStorage.setItem("userEmail", data.user.email);
+                    await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
+                    await AsyncStorage.setItem("userRole", data.user.rol);
 
-                Alert.alert("Succesvol ingelogd", "Je bent nu ingelogd!");
+                }
                 router.replace('/SourcesScreen');
                 setEmail("");
                 setPassword("");

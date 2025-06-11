@@ -1,8 +1,7 @@
-from flask import Flask, request, jsonify, session
+from flask import Flask, request, jsonify
 from db import init_db, db, add_testdata
 from gebruiker import Gebruiker
 import os
-from flask_session import Session
 from dotenv import load_dotenv
 from password_hashing import check_password, hash_password
 from bron import Bron
@@ -10,31 +9,30 @@ from tag import Tag
 from blocked import BlockedEmail
 from flask_cors import CORS
 from favorites import Favoriet, Reactie
-
-
+from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity, get_jwt
 
 app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
 init_db(app)
-CORS(app, origins=["*"], supports_credentials=True)
-app.secret_key = "acces"
-app.config["SESSION_TYPE"] = "filesystem"
-Session(app)
+CORS(app, origins="*", allow_headers=["Content-Type", "Authorization"])
+app.config['JWT_SECRET_KEY'] = "supergeheim"
+jwt = JWTManager(app)
 
 with app.app_context():
     add_testdata()
 
 @app.route('/me', methods=['GET'])
+@jwt_required()
 def get_me():
-    if 'user' not in session:
-        return jsonify({"message": "Geen ingelogde user."}), 401
-    user = Gebruiker.query.filter_by(email=session['user']).first()
+    user_id = get_jwt_identity()
+    claims = get_jwt()
+    user = Gebruiker.query.get(user_id)
     return jsonify({
         "id": user.id,
         "email": user.email,
         "displaynaam": user.displaynaam,
-        "rol": session.get('role')
+        "rol": claims.get('role')
     }), 200
 
 @app.route('/sources', methods=['GET'])
@@ -62,23 +60,19 @@ def get_tags():
     return jsonify([{'id': t.id, 'name': t.naam} for t in tags]), 200
 
 @app.route('/add-source', methods=['POST'])
+@jwt_required()
 def add_source():
-    if 'user' not in session:
-        return jsonify({"error": "Geen ingelogde user."}), 401
-
+    user_id = get_jwt_identity()
     data = request.get_json()
     titel = data.get('titel')
-    user = Gebruiker.query.filter_by(email=session['user']).first()
     bron_type = data.get('type')
     if not titel:
         return jsonify({"error": "Titel is verplicht."}), 400
     if not bron_type:
         return jsonify({"error": "Bron type is verplicht."}), 400
-    if not user:
-        return jsonify({"error": "Gebruiker niet gevonden."}), 401
 
     bron = Bron(
-        gebruiker_id=user.id,
+        gebruiker_id=user_id,
         titel=titel,
         beschrijving=data.get('beschrijving'),
         type=bron_type,
@@ -132,15 +126,17 @@ def login_user():
     if not check_password(gebruiker.wachtwoord_hash, wachtwoord):
         return jsonify({"message": "Wachtwoord is onjuist."}), 404
 
-    session['user'] = gebruiker.email
-    session['role'] = "admin" if gebruiker.is_admin else "user"
+    additional_claims= {"role": "admin" if gebruiker.is_admin else "user"}
+    access_token = create_access_token(identity=str(gebruiker.id), additional_claims=additional_claims)
 
     return jsonify({
+        "access_token": access_token,
         "message": "Succesvol ingelogd",
         "user": {
+            "id": gebruiker.id,
             "email": gebruiker.email,
             "displaynaam": gebruiker.displaynaam,
-            "rol": session['role']
+            "rol": additional_claims['role']
         }
     }), 200
 
@@ -202,7 +198,6 @@ def get_user_by_email():
 @app.route('/user/<int:user_id>', methods=['GET'])
 def get_user_profile(user_id):
     gebruiker = Gebruiker.query.get(user_id)
-
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     return jsonify({
@@ -238,13 +233,28 @@ def update_account():
     db.session.commit()
     return jsonify({"message": "Accountgegevens succesvol bijgewerkt."}), 200
 
+@app.before_request
+def log_headers():
+    print("---- Headers ontvangen ----")
+    for key, value in request.headers.items():
+        print(f"{key}: {value}")
+
 @app.route('/block-user', methods=['POST'])
+@jwt_required()
 def block_user():
-    if session.get('role') != 'admin':
-        return jsonify({"message": "Geen toegang tot deze functie."}), 403
-    data = request.get_json()
+    claims = get_jwt()
+    if claims.get('role') != 'admin':
+        return jsonify ({"message": "Geen toegang tot deze functie"}), 403
+    try:
+        data = request.get_json(force=True)
+        print("Ontvangen data:", data)
+    except Exception as e:
+        return jsonify({"message": "JSON kon niet worden gelezen", "error": str(e)}), 422
+
     email = data.get('email')
     reden = data.get('reden')
+    if not email or not reden:
+        return jsonify({"message": "email en reden zijn verplicht"}), 400
     blocked = BlockedEmail(email=email, reden=reden)
     db.session.add(blocked)
     db.session.commit()
@@ -259,8 +269,10 @@ def blocked_users():
     return jsonify({"isBlocked": blocked})
 
 @app.route('/unblock-user', methods=['POST'])
+@jwt_required()
 def unblock_user():
-    if session.get('role') != 'admin':
+    claims = get_jwt()
+    if claims.get('role') != 'admin':
         return jsonify({"message": "Geen toegang tot deze functie."}), 403
     data = request.get_json()
     email = data.get('email')
