@@ -261,7 +261,6 @@ export default function Register() {
                                 />
                             </View>
                         )}
-
                         <BasicButton
                             text="Aanmelden"
                             onPress={onSubmit}
