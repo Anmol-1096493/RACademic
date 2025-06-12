@@ -133,6 +133,9 @@ def login_user():
     email = data.get('email')
     wachtwoord = data.get('wachtwoord')
     gebruiker = Gebruiker.query.filter_by(email=email).first()
+    blocked = BlockedEmail.query.filter_by(email=email).first()
+    if blocked:
+        return jsonify({"message": "Geblokkeerd e-mailadres"}), 409
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     if not check_password(gebruiker.wachtwoord_hash, wachtwoord):
