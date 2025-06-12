@@ -56,11 +56,13 @@ export default function HomeScreen() {
                     localStorage.setItem("userEmail", data.user.email);
                     localStorage.setItem("userDisplayName", data.user.displaynaam);
                     localStorage.setItem("userRole", data.user.rol);
+                    localStorage.setItem("userId", data.user.id.toString());
                 } else {
                     await AsyncStorage.setItem("accessToken", token);
                     await AsyncStorage.setItem("userEmail", data.user.email);
                     await AsyncStorage.setItem("userDisplayName", data.user.displaynaam);
                     await AsyncStorage.setItem("userRole", data.user.rol);
+                    await AsyncStorage.setItem("userId", data.user.id.toString());
 
                 }
                 router.replace('/SourcesScreen');
