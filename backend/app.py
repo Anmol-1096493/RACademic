@@ -11,6 +11,7 @@ from flask_cors import CORS
 from favorites import Favoriet, Reactie
 from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity, get_jwt
 
+
 app = Flask(__name__)
 load_dotenv()
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")
@@ -20,7 +21,8 @@ app.config['JWT_SECRET_KEY'] = "supergeheim"
 jwt = JWTManager(app)
 
 with app.app_context():
-    add_testdata()
+    if not Gebruiker.query.first():
+        add_testdata()
 
 @app.route('/me', methods=['GET'])
 @jwt_required()
@@ -36,10 +38,15 @@ def get_me():
     }), 200
 
 @app.route('/sources', methods=['GET'])
+@jwt_required()
 def get_sources():
+    user_id = get_jwt_identity()
     bronnen = Bron.query.all()
     result = []
     for b in bronnen:
+        reactie = Reactie.query.filter_by(bron_id=b.id, gebruiker_id=user_id).first()
+        user_reactie = reactie.type if reactie else None
+
         result.append({
             "id": b.id,
             "user": b.gebruiker.displaynaam if b.gebruiker else "Onbekend",
@@ -50,7 +57,7 @@ def get_sources():
             "tags": [tag.naam for tag in b.tags],
             "likes": b.like,
             "dislikes": b.dislike,
-            "userReaction": None  # Later kun je dit koppelen aan login
+            "userReaction": user_reactie
         })
     return jsonify(result), 200
 
