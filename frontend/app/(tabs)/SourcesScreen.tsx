@@ -6,6 +6,8 @@ import GradientHeart from '../../components/GradientHeart';
 import { useRouter } from "expo-router";
 import { BASE_URL } from "@/src/constants";
 import FilterModal from "../Filter";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 
 interface Resource {
   id: string;
@@ -26,18 +28,82 @@ export default function SourcesScreen() {
   const [resources, setResources] = useState<Resource[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const gebruiker_id = 1;
+  const [gebruikerId, setGebruikerId] = useState<number | null>(null);
 
+// Dynamisch gebruiker_id ophalen bij opstart
+  useEffect(() => {
+    (async () => {
+      try {
+        let temp_userId;
+        if (Platform.OS === 'web') {
+          temp_userId = localStorage.getItem("userId");
+        } else {
+          temp_userId = await AsyncStorage.getItem("userId");
+        }
+        if (temp_userId) {
+          setGebruikerId(parseInt(temp_userId));
+          console.log("Gebruiker ID geladen:", temp_userId);
+        } else {
+          console.error("Geen gebruikerId gevonden in storage");
+        }
+      } catch (err) {
+        console.error("Fout bij ophalen gebruikerId:", err);
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
+    const fetchGebruikerId = async () => {
+      try {
+        let idString;
+        if (Platform.OS === 'web') {
+          idString = localStorage.getItem("userId");
+        } else {
+          idString = await AsyncStorage.getItem("userId");
+        }
+        if (idString) {
+          const id = parseInt(idString, 10);
+          setGebruikerId(id);
+          console.log("Gebruiker ID uit storage:", id);
+        } else {
+          console.error("⚠️ Geen gebruikerId gevonden in storage");
+        }
+      } catch (err) {
+        console.error("Fout bij ophalen gebruikerId:", err);
+      }
+    };
+
+    fetchGebruikerId();
+  }, []);
+
+    // Sources ophalen (met token)
   useEffect(() => {
     const fetchSources = async () => {
       try {
-        const response = await fetch(`${BASE_URL}/sources`);
+        let token;
+        if (Platform.OS === 'web') {
+          token = localStorage.getItem("accessToken");
+        } else {
+          token = await AsyncStorage.getItem("accessToken");
+        }
+        console.log("Token voor sources:", token);
+
+        const response = await fetch(`${BASE_URL}/sources`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
         if (!response.ok) {
           console.error("Fout bij ophalen bronnen:", response.status);
           return;
         }
+
         const data = await response.json();
         console.log("Data van backend:", data);
+
         const mapped = data.map((item: any) => ({
           id: item.id.toString(),
           user: item.user,
@@ -48,36 +114,73 @@ export default function SourcesScreen() {
           tags: item.tags || [],
           likes: item.likes ?? 0,
           dislikes: item.dislikes ?? 0,
-          userReaction: null,
+          userReaction: item.userReaction ?? null,
           isFavorite: false,
         }));
+
         setResources(mapped);
+
       } catch (error) {
         console.error("Fout bij ophalen bronnen:", error);
       }
     };
+
     fetchSources();
   }, []);
 
   const allTags = Array.from(new Set(resources.flatMap(r => r.tags)));
   const [modalVisible, setModalVisible] = useState(false);
 
-  const toggleReaction = (id: string, type: "like" | "dislike") => {
-    setResources((prev) =>
-      prev.map((item) => {
-        if (item.id !== id) return item;
-        if (item.userReaction === type) {
-          return { ...item, [type === "like" ? "likes" : "dislikes"]: item[type === "like" ? "likes" : "dislikes"] - 1, userReaction: null };
-        } else {
-          return {
-            ...item,
-            likes: item.likes + (type === "like" ? 1 : item.userReaction === "like" ? -1 : 0),
-            dislikes: item.dislikes + (type === "dislike" ? 1 : item.userReaction === "dislike" ? -1 : 0),
-            userReaction: type,
-          };
-        }
-      })
-    );
+  const toggleReaction = async (id: string, type: "like" | "dislike") => {
+    if (gebruikerId === null) {
+      console.error("⚠️ Kan geen reactie sturen zonder gebruiker_id");
+      return;
+    }
+
+    const resource = resources.find(r => r.id === id);
+    if (!resource) return;
+
+    let newReaction: "like" | "dislike" | null = type;
+    if (resource.userReaction === type) {
+      newReaction = null;
+    }
+
+    try {
+      const response = await fetch(`${BASE_URL}/reactions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          bron_id: parseInt(id),
+          gebruiker_id: gebruikerId,
+          reactie: newReaction,
+        }),
+      });
+
+      if (!response.ok) {
+        console.error("Fout bij bijwerken reactie:", response.status);
+        return;
+      }
+
+      const data = await response.json();
+      console.log("Nieuwe backend likes/dislikes:", data);
+
+      setResources(prev =>
+        prev.map(item =>
+          item.id === id
+            ? {
+                ...item,
+                likes: data.likes,
+                dislikes: data.dislikes,
+                userReaction: newReaction,
+              }
+            : item
+        )
+      );
+    } catch (err) {
+      console.error("Netwerkfout bij reactie:", err);
+    }
   };
 
 const toggleFavorite = async (resourceId: string) => {
@@ -85,7 +188,7 @@ const toggleFavorite = async (resourceId: string) => {
   if (!resource || resource.isFavorite) return;
 
   try {
-    const response = await fetch(`${BASE_URL}/favorites/${gebruiker_id}/${resourceId}`, {
+    const response = await fetch(`${BASE_URL}/favorites/${gebruikerId}/${resourceId}`, {
       method: "POST",
     });
 
