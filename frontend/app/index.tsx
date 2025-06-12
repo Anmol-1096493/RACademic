@@ -46,7 +46,11 @@ export default function HomeScreen() {
                     wachtwoord: password
                 }),
             });
-
+            if (response.status === 409) {
+                const {message} = await response.json();
+                Alert.alert("Geblokkeerd e-mailadres", message);
+                return;
+            }
             const data = await response.json();
 
             if (response.ok && data.access_token) {

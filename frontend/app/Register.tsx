@@ -96,7 +96,6 @@ export default function Register() {
 
     // Na het klikken op submit wordt er gecontroleerd op onderstaande.
     const onSubmit = async () => {
-        console.log('Sending POST to', `${BASE_URL}/register`)
         if (!displaynaam.trim() || !email || !password || !confirmPassword) {
             Alert.alert("Ontbrekende gegevens", "Profielnaam, e-mailadres en wachtwoord verplicht");
             return;
