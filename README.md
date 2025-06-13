@@ -37,11 +37,13 @@ POSTGRES_DB=DATABASENAME
 8. Check your IPv4 address by typing "ipconfig" (for Windows) or "ipconfig getifaddr en0" (for MAC) in your terminal and write it down somewhere or copy it.
 9. Add this IPv4 address to the .env file from the <b>frontend folder. </b>
    >Should look like this: EXPO_PUBLIC_API_URL=http://YOUR_IP_ADDRESS:8000/
-11. Start up docker by typing in the terminal: 
+10. Start up docker by typing in the terminal: 
     >docker-compose up --build
-11. Start up expo by typing in the terminal: 
-    >cd frontend ; npx expo start
-12. Scan the QR-code with your phone to enjoy the Racademic app!
+11. Install all packages:
+    >cd frontend ; npm install
+12. And then start up expo by typing in the terminal: 
+    >npx expo start
+13. Finally scan the QR-code with your phone to enjoy the Racademic app!
 
 ### Open the mobile app:
 In this case we will provide a test username and password here for the teacher to check our application.
