@@ -104,6 +104,7 @@ The app will <b> not </b> function properly on IOS or Expo web, if you do then y
   - https://chatgpt.com/share/684718f0-5f5c-8013-84d6-c9f098dfab48 (debug)
   - https://chatgpt.com/share/68471a04-0294-8013-8e79-71eaaaa201ee (dropdown function FAQ)
   - https://chatgpt.com/share/68471eb6-ec18-8013-b906-1e62b6938bb0 (help backend + explanation)
+  - https://chatgpt.com/
   <br><br>
 - <b>SQLAlchemy </b>
     - default datetime:</b> https://stackoverflow.com/questions/13370317/sqlalchemy-default-datetime
