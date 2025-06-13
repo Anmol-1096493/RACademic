@@ -104,12 +104,17 @@ def create_user():
     displaynaam = data.get('displaynaam')
     email = data.get('email')
     is_admin = data.get('is_admin', False)
+    blocked = BlockedEmail.query.filter_by(email=email).first()
+
+    if blocked:
+        return jsonify({"message": "Geblokkeerd e-mailadres"}), 409
     if not wachtwoord:
         return jsonify({"message": "Wachtwoord ontbreekt"}), 400
     if Gebruiker.query.filter_by(displaynaam=displaynaam).first():
         return jsonify({"message": "Deze profielnaam is al in gebruik"}), 409
     if Gebruiker.query.filter_by(email=email).first():
         return jsonify({"message": "Deze e-mail is al in gebruik"}), 409
+
     new_user = Gebruiker(
         email=data.get('email'),
         wachtwoord_hash=hash_password(wachtwoord),
@@ -128,6 +133,9 @@ def login_user():
     email = data.get('email')
     wachtwoord = data.get('wachtwoord')
     gebruiker = Gebruiker.query.filter_by(email=email).first()
+    blocked = BlockedEmail.query.filter_by(email=email).first()
+    if blocked:
+        return jsonify({"message": "Geblokkeerd e-mailadres"}), 409
     if not gebruiker:
         return jsonify({"message": "Gebruiker niet gevonden."}), 404
     if not check_password(gebruiker.wachtwoord_hash, wachtwoord):

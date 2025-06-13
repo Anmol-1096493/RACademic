@@ -28,24 +28,26 @@ export default function AddSourceScreen() {
 
     //Afbeelding kiezen
     const [image, setImage] = useState<string | null>(null);
-    const deleteImage = isWeb ? () => {}
-        : () => {
-        setImage(null);
-    };
-
-    const pickImage = isWeb ? () => {}
-        : async () => {
-        let result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ['images'],
-            quality: 1,
-            aspect: [16, 9],
-            allowsEditing: true,
-        });
-
-        if (!result.canceled) {
-            setImage(result.assets[0].uri)
+    const deleteImage = isWeb ? () => {
         }
-    };
+        : () => {
+            setImage(null);
+        };
+
+    const pickImage = isWeb ? () => {
+        }
+        : async () => {
+            let result = await ImagePicker.launchImageLibraryAsync({
+                mediaTypes: ['images'],
+                quality: 1,
+                aspect: [16, 9],
+                allowsEditing: true,
+            });
+
+            if (!result.canceled) {
+                setImage(result.assets[0].uri)
+            }
+        };
 
 //Tags
     const [tags, setTags] = useState<{ id: number; name: string }[]>([]);
@@ -92,12 +94,13 @@ export default function AddSourceScreen() {
                 const response = await fetch(`${BASE_URL}/me`, {
                     headers: {
                         Authorization: `Bearer ${token}`,
-                        'Content-Type' : 'application/json'
+                        'Content-Type': 'application/json'
                     },
                 });
                 if (!response.ok) {
                     Alert.alert('Ongeldige gebruiker', 'Log (opnieuw) in.');
-                    return; }
+                    return;
+                }
                 const data = await response.json();
                 setUserId(data.id);
             } catch (error) {
@@ -128,6 +131,17 @@ export default function AddSourceScreen() {
     const [type, setType] = useState('');
     const [showIsbn, setShowIsbn] = useState(false);
     const [isbn, setIsbn] = useState('');
+    const resetForm = () => {
+        setTitle('');
+        setDescription('');
+        setType('');
+        setShowUrl(false);
+        setUrl('');
+        setShowIsbn(false);
+        setIsbn('');
+        setSelectId([]);
+        setImage(null);
+    }
 
     const onSubmit = async () => {
         if (!userId) {
@@ -169,20 +183,22 @@ export default function AddSourceScreen() {
         try {
             let token;
             if (Platform.OS === 'web') {
-                    token = localStorage.getItem("accessToken");
-                } else {
-                    token = await AsyncStorage.getItem("accessToken");
-                }
+                token = localStorage.getItem("accessToken");
+            } else {
+                token = await AsyncStorage.getItem("accessToken");
+            }
             const response = await fetch(`${BASE_URL}/add-source`, {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json'},
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify(payload),
             });
             if (!response.ok) {
                 Alert.alert('Fout bij toevoegen bron', `HTTP ${response.status}`);
             } else {
+                resetForm();
                 Alert.alert('Gelukt!', 'De bron is toegevoegd.', [
                     {text: 'OK', onPress: () => navigation.goBack()},
                 ])
@@ -215,9 +231,9 @@ export default function AddSourceScreen() {
                     <Feather name="video" size={25}/>
                 </TouchableOpacity>
                 {!isWeb && (
-                <TouchableOpacity style={{marginRight: 11}} onPress={pickImage}>
-                    <Feather name={"image"} size={25}/>
-                </TouchableOpacity> )}
+                    <TouchableOpacity style={{marginRight: 11}} onPress={pickImage}>
+                        <Feather name={"image"} size={25}/>
+                    </TouchableOpacity>)}
                 <TouchableOpacity onPress={() => {
                     setShowUrl(true);
                 }}>
