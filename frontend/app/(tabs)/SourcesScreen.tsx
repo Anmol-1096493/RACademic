@@ -164,7 +164,7 @@ export default function SourcesScreen() {
     if (gebruiker_id === null) return;
 
     const interval = setInterval(() => {
-      console.log("🔄 Auto-refresh favorites...");
+      console.log("Auto-refresh favorites...");
       fetchFavorites();
     }, 10000); // elke 10 seconden
 
