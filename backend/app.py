@@ -292,8 +292,10 @@ def unblock_user():
     db.session.commit()
     return jsonify({"message": "Gebruiker gedeblokkeerd"}), 200
 
-@app.route('/favorites/<int:gebruiker_id>', methods=['GET'])
-def get_favorites(gebruiker_id):
+@app.route('/favorites', methods=['GET'])
+@jwt_required()
+def get_favorites():
+    gebruiker_id = get_jwt_identity()
     favorieten = Favoriet.query.filter_by(gebruiker_id=gebruiker_id).all()
     result = []
 
@@ -318,9 +320,10 @@ def get_favorites(gebruiker_id):
 
     return jsonify(result), 200
 
-
 @app.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['POST'])
+@jwt_required()
 def add_favorite(gebruiker_id, bron_id):
+    gebruiker_id = get_jwt_identity()
     existing = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
     if existing:
         return jsonify({"message": "Bron staat al in favorieten"}), 409
@@ -332,7 +335,9 @@ def add_favorite(gebruiker_id, bron_id):
 
 
 @app.route('/favorites/<int:gebruiker_id>/<int:bron_id>', methods=['DELETE'])
+@jwt_required()
 def delete_favorite(gebruiker_id, bron_id):
+    gebruiker_id = get_jwt_identity()
     favoriet = Favoriet.query.filter_by(gebruiker_id=gebruiker_id, bron_id=bron_id).first()
     if favoriet:
         db.session.delete(favoriet)
