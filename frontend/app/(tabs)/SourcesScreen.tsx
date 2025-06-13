@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
+import React, { useEffect, useState, useCallback } from "react";
+import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity, RefreshControl } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from 'expo-linear-gradient';
 import GradientHeart from '../../components/GradientHeart';
@@ -28,9 +28,12 @@ export default function SourcesScreen() {
   const [resources, setResources] = useState<Resource[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [gebruikerId, setGebruikerId] = useState<number | null>(null);
+  const [gebruiker_id, setGebruiker_id] = useState<number | null>(null);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
-// Dynamisch gebruiker_id ophalen bij opstart
+  // Gebruiker ID ophalen
   useEffect(() => {
     (async () => {
       try {
@@ -41,7 +44,7 @@ export default function SourcesScreen() {
           temp_userId = await AsyncStorage.getItem("userId");
         }
         if (temp_userId) {
-          setGebruikerId(parseInt(temp_userId));
+          setGebruiker_id(parseInt(temp_userId));
           console.log("Gebruiker ID geladen:", temp_userId);
         } else {
           console.error("Geen gebruikerId gevonden in storage");
@@ -52,172 +55,170 @@ export default function SourcesScreen() {
     })();
   }, []);
 
-  useEffect(() => {
-    const fetchGebruikerId = async () => {
-      try {
-        let idString;
-        if (Platform.OS === 'web') {
-          idString = localStorage.getItem("userId");
-        } else {
-          idString = await AsyncStorage.getItem("userId");
-        }
-        if (idString) {
-          const id = parseInt(idString, 10);
-          setGebruikerId(id);
-          console.log("Gebruiker ID uit storage:", id);
-        } else {
-          console.error("⚠️ Geen gebruikerId gevonden in storage");
-        }
-      } catch (err) {
-        console.error("Fout bij ophalen gebruikerId:", err);
-      }
-    };
-
-    fetchGebruikerId();
-  }, []);
-
-    // Sources ophalen (met token)
-  useEffect(() => {
-    const fetchSources = async () => {
-      try {
-        let token;
-        if (Platform.OS === 'web') {
-          token = localStorage.getItem("accessToken");
-        } else {
-          token = await AsyncStorage.getItem("accessToken");
-        }
-        console.log("Token voor sources:", token);
-
-        const response = await fetch(`${BASE_URL}/sources`, {
-          method: 'GET',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          }
-        });
-
-        if (!response.ok) {
-          console.error("Fout bij ophalen bronnen:", response.status);
-          return;
-        }
-
-        const data = await response.json();
-        console.log("Data van backend:", data);
-
-        const mapped = data.map((item: any) => ({
-          id: item.id.toString(),
-          user: item.user,
-          user_id: item.user_id,
-          time: item.time,
-          title: item.title,
-          description: item.description,
-          tags: item.tags || [],
-          likes: item.likes ?? 0,
-          dislikes: item.dislikes ?? 0,
-          userReaction: item.userReaction ?? null,
-          isFavorite: false,
-        }));
-
-        setResources(mapped);
-
-      } catch (error) {
-        console.error("Fout bij ophalen bronnen:", error);
-      }
-    };
-
-    fetchSources();
-  }, []);
-
-  const allTags = Array.from(new Set(resources.flatMap(r => r.tags)));
-  const [modalVisible, setModalVisible] = useState(false);
-
-  const toggleReaction = async (id: string, type: "like" | "dislike") => {
-    if (gebruikerId === null) {
-      console.error("⚠️ Kan geen reactie sturen zonder gebruiker_id");
-      return;
-    }
-
-    const resource = resources.find(r => r.id === id);
-    if (!resource) return;
-
-    let newReaction: "like" | "dislike" | null = type;
-    if (resource.userReaction === type) {
-      newReaction = null;
-    }
-
+  // Favorites ophalen
+  const fetchFavorites = async () => {
     try {
-      const response = await fetch(`${BASE_URL}/reactions`, {
-        method: "POST",
+      let token;
+      if (Platform.OS === 'web') {
+        token = localStorage.getItem("accessToken");
+      } else {
+        token = await AsyncStorage.getItem("accessToken");
+      }
+
+      const response = await fetch(`${BASE_URL}/favorites`, {
+        method: "GET",
         headers: {
+          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          bron_id: parseInt(id),
-          gebruiker_id: gebruikerId,
-          reactie: newReaction,
-        }),
       });
 
       if (!response.ok) {
-        console.error("Fout bij bijwerken reactie:", response.status);
+        console.error("Fout bij ophalen favorieten:", response.status);
         return;
       }
 
       const data = await response.json();
-      console.log("Nieuwe backend likes/dislikes:", data);
+      const favIds = data.map((item: any) => item.id.toString());
+      setFavoriteIds(favIds);
 
-      setResources(prev =>
-        prev.map(item =>
-          item.id === id
-            ? {
-                ...item,
-                likes: data.likes,
-                dislikes: data.dislikes,
-                userReaction: newReaction,
-              }
-            : item
-        )
-      );
+      console.log("Favoriete IDs geladen:", favIds);
     } catch (err) {
-      console.error("Netwerkfout bij reactie:", err);
+      console.error("Fout bij ophalen favorieten:", err);
     }
   };
 
-const toggleFavorite = async (resourceId: string) => {
-  const resource = resources.find(r => r.id === resourceId);
-  if (!resource || resource.isFavorite) return;
+  // Sources ophalen
+  const fetchSources = async () => {
+    try {
+      let token;
+      if (Platform.OS === 'web') {
+        token = localStorage.getItem("accessToken");
+      } else {
+        token = await AsyncStorage.getItem("accessToken");
+      }
 
-  try {
-    const response = await fetch(`${BASE_URL}/favorites/${gebruikerId}/${resourceId}`, {
-      method: "POST",
-    });
+      const response = await fetch(`${BASE_URL}/sources`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      console.error("Serverfout bij toevoegen favoriet:", errorData.message);
+      if (!response.ok) {
+        console.error("Fout bij ophalen bronnen:", response.status);
+        return;
+      }
+
+      const data = await response.json();
+
+      const mapped = data.map((item: any) => ({
+        id: item.id.toString(),
+        user: item.user,
+        user_id: item.user_id,
+        time: item.time,
+        title: item.title,
+        description: item.description,
+        tags: item.tags || [],
+        likes: item.likes ?? 0,
+        dislikes: item.dislikes ?? 0,
+        userReaction: item.userReaction ?? null,
+        isFavorite: favoriteIds.includes(item.id.toString()),
+      }));
+
+      setResources(mapped);
+    } catch (err) {
+      console.error("Fout bij ophalen bronnen:", err);
+    }
+  };
+
+  // Initieel laden
+  useEffect(() => {
+    const init = async () => {
+      if (gebruiker_id !== null) {
+        await fetchFavorites();
+      }
+    };
+
+    init();
+  }, [gebruiker_id]);
+
+  // Refresh sources na het ophalen van favorites
+  useEffect(() => {
+    if (gebruiker_id !== null) {
+      fetchSources();
+    }
+  }, [favoriteIds, gebruiker_id]);
+
+  // Pull-to-refresh functie
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchFavorites();
+    await fetchSources();
+    setRefreshing(false);
+  }, [gebruiker_id]);
+
+  // AUTO REFRESH elke 10 sec
+  useEffect(() => {
+    if (gebruiker_id === null) return;
+
+    const interval = setInterval(() => {
+      console.log("🔄 Auto-refresh favorites...");
+      fetchFavorites();
+    }, 10000); // elke 10 seconden
+
+    return () => clearInterval(interval);
+  }, [gebruiker_id]);
+
+  // Favorite toevoegen
+  const toggleFavorite = async (resourceId: string) => {
+    if (gebruiker_id === null) {
+      console.error("⚠️ Kan geen favoriet toevoegen zonder gebruiker_id");
       return;
     }
 
-    setResources(prev =>
-      prev.map(item =>
-        item.id === resourceId ? { ...item, isFavorite: true } : item
-      )
-    );
-  } catch(err) {
-    console.error("Netwerkfout bij toevoegen favoriet:", err);
-  }
-};
+    const resource = resources.find(r => r.id === resourceId);
+    if (!resource || resource.isFavorite) return;
 
-    const filtered = resources
-      .filter(r =>
-        (r.title + r.description + r.tags.join(" "))
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase())
-      )
-      .filter(r =>
-        selectedTags.length === 0 ||
-        selectedTags.every(tag => r.tags.includes(tag))
-      );
+    try {
+      const token = Platform.OS === 'web'
+        ? localStorage.getItem("accessToken")
+        : await AsyncStorage.getItem("accessToken");
+
+      const response = await fetch(`${BASE_URL}/favorites/${gebruiker_id}/${resourceId}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error("Serverfout bij toevoegen favoriet:", errorData.message);
+        return;
+      }
+
+      // Refresh favorites zodat het hartje live update
+      await fetchFavorites();
+    } catch (err) {
+      console.error("Netwerkfout bij toevoegen favoriet:", err);
+    }
+  };
+
+  const filtered = resources
+    .filter(r =>
+      (r.title + r.description + r.tags.join(" "))
+        .toLowerCase()
+        .includes(searchQuery.toLowerCase())
+    )
+    .filter(r =>
+      selectedTags.length === 0 ||
+      selectedTags.every(tag => r.tags.includes(tag))
+    );
+
+  const allTags = Array.from(new Set(resources.flatMap(r => r.tags)));
 
   return (
     <LinearGradient colors={["#B41E4B", "#D3104C", "#F53C46"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.container}>
@@ -260,7 +261,11 @@ const toggleFavorite = async (resourceId: string) => {
         }}
       />
 
-      <ScrollView>
+      <ScrollView
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
         {filtered.map(item => (
           <TouchableOpacity
             key={item.id}
