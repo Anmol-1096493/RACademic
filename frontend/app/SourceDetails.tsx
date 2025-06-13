@@ -1,24 +1,30 @@
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Platform } from "react-native";
 import { Feather, Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import GradientHeart from "../components/GradientHeart";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { BASE_URL } from "@/src/constants";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function SourceDetailScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams();
   const {
+    id,
     title,
     description,
     user,
-    userId,
+    user_id,
     time,
     tags,
     likes,
     dislikes,
     userReaction,
-    isFavorite,
-  } = useLocalSearchParams();
+  } = params;
+
+  const [gebruiker_id, setGebruiker_id] = useState<number | null>(null);
+  const [token, setToken] = useState<string | null>(null);
 
   const [reaction, setReaction] = useState<"like" | "dislike" | null>(
     userReaction === "like" || userReaction === "dislike" ? userReaction : null
@@ -26,34 +32,165 @@ export default function SourceDetailScreen() {
   const [likeCount, setLikeCount] = useState(Number(likes));
   const [dislikeCount, setDislikeCount] = useState(Number(dislikes));
 
-  const toggleReaction = (type: "like" | "dislike") => {
-    if (reaction === type) {
-      if (type === "like") setLikeCount(prev => prev - 1);
-      else setDislikeCount(prev => prev - 1);
-      setReaction(null);
-    } else {
-      if (type === "like") {
-        setLikeCount(prev => prev + 1);
-        if (reaction === "dislike") setDislikeCount(prev => prev - 1);
-      } else {
-        setDislikeCount(prev => prev + 1);
-        if (reaction === "like") setLikeCount(prev => prev - 1);
+  const [favorite, setFavorite] = useState(false);
+
+  useEffect(() => {
+    const loadUserData = async () => {
+      try {
+        let temp_userId;
+        let temp_token;
+        if (Platform.OS === "web") {
+          temp_userId = localStorage.getItem("userId");
+          temp_token = localStorage.getItem("accessToken");
+        } else {
+          temp_userId = await AsyncStorage.getItem("userId");
+          temp_token = await AsyncStorage.getItem("accessToken");
+        }
+        if (temp_userId) setGebruiker_id(parseInt(temp_userId));
+        if (temp_token) setToken(temp_token);
+      } catch (err) {
+        console.error("Fout bij ophalen gebruikerId/token:", err);
       }
-      setReaction(type);
+    };
+
+    loadUserData();
+  }, []);
+
+  //Check of bron is favoriet
+  useEffect(() => {
+    const checkFavorite = async () => {
+      if (!gebruiker_id || !token) return;
+
+      try {
+        const response = await fetch(`${BASE_URL}/favorites`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        });
+        const data = await response.json();
+
+        const isFav = data.some((item: any) => item.id.toString() === id?.toString());
+        setFavorite(isFav);
+      } catch (err) {
+        console.error("Fout bij ophalen favorieten:", err);
+      }
+    };
+
+    checkFavorite();
+  }, [id, gebruiker_id, token]);
+
+  const SendReaction = async (
+    bron_id: string,
+    gebruiker_id: number,
+    reactie: "like" | "dislike" | null
+  ): Promise<{ likes: number; dislikes: number } | null> => {
+    try {
+      const response = await fetch(`${BASE_URL}/reactions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ bron_id, gebruiker_id, reactie }),
+      });
+
+      if (!response.ok) {
+        console.error("Reactie niet opgeslagen");
+        return null;
+      }
+
+      const data = await response.json();
+      return { likes: data.likes, dislikes: data.dislikes };
+    } catch (err) {
+      console.error("Fout bij het versturen van reactie:", err);
+      return null;
     }
   };
 
-  const isTrue = (val: any) => val === true || val === "true";
-  const [favorite, setFavorite] = useState(isTrue(isFavorite));
+  const toggleReaction = async (type: "like" | "dislike") => {
+    if (!gebruiker_id) {
+      console.error("Geen gebruiker_id");
+      return;
+    }
+
+    let nieuweReactie: "like" | "dislike" | null = type;
+    if (reaction === type) {
+      nieuweReactie = null;
+    }
+
+    const result = await SendReaction(String(id), gebruiker_id, nieuweReactie);
+
+    if (result) {
+      setReaction(nieuweReactie);
+      setLikeCount(result.likes);
+      setDislikeCount(result.dislikes);
+    } else {
+      console.error("Backend update failed, UI blijft gelijk.");
+    }
+  };
+
+  const toggleFavorite = async () => {
+    if (!gebruiker_id || !token) {
+      console.error("Geen gebruiker_id of token beschikbaar");
+      return;
+    }
+
+    if (favorite) {
+      // Unfavorite
+      try {
+        const response = await fetch(
+          `${BASE_URL}/favorites/${gebruiker_id}/${id}`,
+          {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          console.error("Serverfout bij verwijderen favoriet:", errorData.message);
+          return;
+        }
+
+        setFavorite(false);
+      } catch (err) {
+        console.error("Netwerkfout bij verwijderen favoriet:", err);
+      }
+    } else {
+
+      try {
+        const response = await fetch(
+          `${BASE_URL}/favorites/${gebruiker_id}/${id}`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          console.error("Serverfout bij toevoegen favoriet:", errorData.message);
+          return;
+        }
+
+        setFavorite(true);
+      } catch (err) {
+        console.error("Netwerkfout bij toevoegen favoriet:", err);
+      }
+    }
+  };
 
   const tagList =
     Array.isArray(tags) ? tags :
     typeof tags === "string" ? tags.split(",") :
     [];
-
-  const toggleFavorite = () => {
-    setFavorite((prev) => !prev);
-  };
 
   return (
     <LinearGradient
@@ -62,35 +199,30 @@ export default function SourceDetailScreen() {
       end={{ x: 0, y: 1 }}
       style={styles.container}
     >
-      {/* Topbar over de gradient */}
       <View style={styles.topBar}>
         <TouchableOpacity onPress={() => router.back()}>
           <Feather name="x" size={28} color="#fff" />
         </TouchableOpacity>
       </View>
 
-      {/* Witte kaart met content */}
       <View style={styles.card}>
         <ScrollView contentContainerStyle={styles.content}>
-
-          {/* Gebruiker + tijd */}
           <View style={styles.metaRow}>
             <View style={styles.metaLeft}>
-                <TouchableOpacity onPress={() => router.push({ pathname: "/ViewProfile", params: { id: userId?.toString() } })}>
-                  <Text style={styles.username}>{user}</Text>
-                </TouchableOpacity>
-                <Text style={styles.time}>{time}</Text>
+              <TouchableOpacity onPress={() => router.push({ pathname: "/ViewProfile", params: { id: user_id?.toString() } })}>
+                <Text style={styles.username}>{user}</Text>
+              </TouchableOpacity>
+              <Text style={styles.time}>{time}</Text>
             </View>
             <TouchableOpacity onPress={toggleFavorite}>
-                {favorite ? (
-                    <GradientHeart size={28} animate={true} />
-                ) : (
-                    <Ionicons name="heart-outline" size={28} color="#444" />
-                )}
+              {favorite ? (
+                <GradientHeart size={28} animate={true} />
+              ) : (
+                <Ionicons name="heart-outline" size={28} color="#444" />
+              )}
             </TouchableOpacity>
           </View>
 
-          {/* Tags */}
           <View style={styles.tagsContainer}>
             {tagList.map((tag, index) => (
               <View key={index} style={styles.tag}>
@@ -99,23 +231,20 @@ export default function SourceDetailScreen() {
             ))}
           </View>
 
-          {/* Stats */}
           <View style={styles.statsRow}>
             <View style={styles.stat}>
-                <Feather name="eye" size={16} color="#444" />
-                <Text style={styles.statText}>125</Text>
+              <Feather name="eye" size={16} color="#444" />
+              <Text style={styles.statText}>125</Text>
             </View>
             <View style={styles.stat}>
-                <Feather name="thumbs-up" size={16} color="#444" />
-                <Text style={styles.statText}>{likeCount}</Text>
+              <Feather name="thumbs-up" size={16} color="#444" />
+              <Text style={styles.statText}>{likeCount}</Text>
             </View>
           </View>
 
-          {/* Titel & beschrijving */}
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.description}>{description}</Text>
 
-          {/* Beoordeling */}
           <Text style={styles.section}>Beoordeel deze bron:</Text>
           <View style={styles.reactionButtons}>
             <TouchableOpacity onPress={() => toggleReaction("like")} style={styles.iconButton}>
