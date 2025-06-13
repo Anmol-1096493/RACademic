@@ -1,12 +1,22 @@
-import React, {useState, useEffect} from "react";
-import { View, Text, ScrollView, StyleSheet,TouchableOpacity, TextInput, Dimensions } from "react-native";
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  TextInput,
+  Dimensions,
+  RefreshControl,
+} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { LinearGradient } from 'expo-linear-gradient';
-import GradientHeart from '../../components/GradientHeart';
-import {BASE_URL} from "@/src/constants";
+import { LinearGradient } from "expo-linear-gradient";
+import GradientHeart from "../../components/GradientHeart";
+import { BASE_URL } from "@/src/constants";
 import { useRouter } from "expo-router";
 import FilterModal from "../Filter";
-
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 
 interface FavoriteItem {
   id: string;
@@ -22,7 +32,7 @@ interface FavoriteItem {
   isFavorite: boolean;
 }
 
-const screenWidth = Dimensions.get('window').width;
+const screenWidth = Dimensions.get("window").width;
 
 const SendReaction = async (
   bron_id: string,
@@ -30,9 +40,17 @@ const SendReaction = async (
   reactie: "like" | "dislike" | null
 ): Promise<{ likes: number; dislikes: number } | null> => {
   try {
+    let token;
+    if (Platform.OS === "web") {
+      token = localStorage.getItem("accessToken");
+    } else {
+      token = await AsyncStorage.getItem("accessToken");
+    }
+
     const response = await fetch(`${BASE_URL}/reactions`, {
       method: "POST",
       headers: {
+        Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ bron_id, gebruiker_id, reactie }),
@@ -53,143 +71,222 @@ const SendReaction = async (
 
 export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
-  const gebruiker_id = 1;
+  const [gebruiker_id, setGebruiker_id] = useState<number | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
 
-  useEffect(() => {
-    fetch(`${BASE_URL}/favorites/${gebruiker_id}`)
-      .then(res => res.json())
-      .then((data: any[]) => {
-        const mappedData: FavoriteItem[] = data.map((item: any): FavoriteItem => ({
-          ...item,
-          likes: item.like,
-          dislikes: item.dislike,
-          time: item.time || item.timestamp || "",
-          id: item.id.toString(),
-          user_id: item.user_id,
-          user_displaynaam: item.user_displaynaam
-        }));
-        setFavorites(mappedData);
-      })
-      .catch(err => console.error("Fout bij ophalen favorieten:", err));
-  }, []);
+  const fetchGebruikerId = async () => {
+    try {
+      let idString;
+      if (Platform.OS === "web") {
+        idString = localStorage.getItem("userId");
+      } else {
+        idString = await AsyncStorage.getItem("userId");
+      }
+      if (idString) {
+        const id = parseInt(idString, 10);
+        setGebruiker_id(id);
+        console.log("Gebruiker ID uit storage:", id);
+      } else {
+        console.error("⚠️ Geen gebruikerId gevonden in storage");
+      }
+    } catch (err) {
+      console.error("Fout bij ophalen gebruikerId:", err);
+    }
+  };
 
-    const [searchQuery, setSearchQuery] = useState("");
-    const [selectedTags, setSelectedTags] = useState<string[]>([]);
-    const [showDropdown, setShowDropdown] = useState(false);
-    const allTags = Array.from(new Set(favorites.flatMap(item => item.tags)));
-    const [showConfirm, setShowConfirm] = useState(false);
-    const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
-    const [modalVisible, setModalVisible] = useState(false);
+  const fetchFavorites = async () => {
+    if (gebruiker_id === null) return;
 
-    const toggleReaction = async (id: string, type: "like" | "dislike") => {
-  setFavorites(prev =>
-    prev.map(item => {
-      if (item.id !== id) return item;
-      let nieuweReactie: "like" | "dislike" | null = type;
-      if (item.userReaction === type) {
-                 nieuweReactie = null;
+    try {
+      let token;
+      if (Platform.OS === "web") {
+        token = localStorage.getItem("accessToken");
+      } else {
+        token = await AsyncStorage.getItem("accessToken");
       }
 
+      const response = await fetch(`${BASE_URL}/favorites`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
 
-      return {
+      if (!response.ok) {
+        console.error("Fout bij ophalen favorieten:", response.status);
+        return;
+      }
+
+      const data = await response.json();
+
+      const mappedData: FavoriteItem[] = data.map((item: any): FavoriteItem => ({
         ...item,
-        userReaction: nieuweReactie,
-      };
-    })
-  );
-  const result = await SendReaction(id, gebruiker_id, type);
+        likes: item.like,
+        dislikes: item.dislike,
+        time: item.time || item.timestamp || "",
+        id: item.id.toString(),
+        user_id: item.user_id,
+        user_displaynaam: item.user_displaynaam,
+        isFavorite: true,
+      }));
 
-  if (result) {
+      setFavorites(mappedData);
+    } catch (err) {
+      console.error("Fout bij ophalen favorieten:", err);
+    }
+  };
 
-    setFavorites(prev =>
-      prev.map(item => {
+  useEffect(() => {
+    fetchGebruikerId();
+  }, []);
+
+  useEffect(() => {
+    if (gebruiker_id !== null) {
+      fetchFavorites();
+    }
+  }, [gebruiker_id]);
+
+  // AUTO REFRESH elke 10 sec
+  useEffect(() => {
+    if (gebruiker_id === null) return;
+
+    const interval = setInterval(() => {
+      console.log("🔄 Auto-refresh favorites...");
+      fetchFavorites();
+    }, 10000); // elke 10 seconden
+
+    return () => clearInterval(interval);
+  }, [gebruiker_id]);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await fetchFavorites();
+    setRefreshing(false);
+  };
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const allTags = Array.from(new Set(favorites.flatMap((item) => item.tags)));
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const toggleReaction = async (id: string, type: "like" | "dislike") => {
+    if (gebruiker_id === null) {
+      console.error("⚠️ Kan geen reactie sturen zonder gebruiker_id");
+      return;
+    }
+
+    setFavorites((prev) =>
+      prev.map((item) => {
         if (item.id !== id) return item;
+        let nieuweReactie: "like" | "dislike" | null = type;
+        if (item.userReaction === type) {
+          nieuweReactie = null;
+        }
+
         return {
           ...item,
-          likes: result.likes,
-          dislikes: result.dislikes,
-          userReaction: type,
+          userReaction: nieuweReactie,
         };
       })
     );
-  } else {
-    setFavorites(prev =>
-      prev.map(item => {
-        if (item.id !== id) return item;
-        return { ...item };
-      })
-    );
-  }
-};
 
+    const result = await SendReaction(id, gebruiker_id, type);
 
-    const toggleFavorite = (id: string) => {
-      setFavorites(prev =>
-        prev.map(item =>
-          item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
-        )
+    if (result) {
+      setFavorites((prev) =>
+        prev.map((item) => {
+          if (item.id !== id) return item;
+          return {
+            ...item,
+            likes: result.likes,
+            dislikes: result.dislikes,
+            userReaction: type,
+          };
+        })
       );
-    };
+    } else {
+      console.error("Reactie update niet gelukt");
+    }
+  };
 
-    const confirmRemoveFavorite = () => {
-  if (!selectedItemId) return;
+  const confirmRemoveFavorite = async () => {
+    if (!selectedItemId || gebruiker_id === null) return;
 
-  fetch(`${BASE_URL}/favorites/${gebruiker_id}/${selectedItemId}`, {
-    method: "DELETE",
-  })
-    .then(res => {
-      if (res.ok) {
-        setFavorites(prev => prev.filter(item => item.id !== selectedItemId));
+    try {
+      let token;
+      if (Platform.OS === "web") {
+        token = localStorage.getItem("accessToken");
       } else {
-        console.error("Kon bron niet verwijderen");
+        token = await AsyncStorage.getItem("accessToken");
       }
-    })
-    .catch(err => console.error("Fout bij het verwijderen van de bron:", err))
-    .finally(() => {
+
+      const response = await fetch(
+        `${BASE_URL}/favorites/${gebruiker_id}/${selectedItemId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (response.ok) {
+        setFavorites((prev) =>
+          prev.filter((item) => item.id !== selectedItemId)
+        );
+      } else {
+        console.error("Kon bron niet verwijderen:", response.status);
+      }
+    } catch (err) {
+      console.error("Fout bij het verwijderen van de bron:", err);
+    } finally {
       setSelectedItemId(null);
       setShowConfirm(false);
-    });
-};
+    }
+  };
 
-
-      return (
+  return (
     <LinearGradient
       colors={["#B41E4B", "#D3104C", "#F53C46"]}
       start={{ x: 0, y: 0 }}
       end={{ x: 0, y: 1 }}
-      style={styles.container}>
-
+      style={styles.container}
+    >
       {showConfirm && (
         <View style={styles.popupOverlay}>
-            <View style={styles.popup}>
-                <Text style={styles.popupText}>
-                  Weet je zeker dat je dit wilt verwijderen?
-                </Text>
-                <View style={styles.popupButtons}>
-                  <TouchableOpacity
-                    style={[styles.popupButton, { backgroundColor: "#28a745" }]}
-                    onPress={confirmRemoveFavorite}
-                  >
-                    <Text style={styles.popupButtonText}>Ja</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={[styles.popupButton, { backgroundColor: "#d3104c" }]}
-                    onPress={() => {
-                      setShowConfirm(false);
-                      setSelectedItemId(null);
-                    }}
-                  >
-                    <Text style={styles.popupButtonText}>Nee</Text>
-                  </TouchableOpacity>
-              </View>
+          <View style={styles.popup}>
+            <Text style={styles.popupText}>
+              Weet je zeker dat je dit wilt verwijderen?
+            </Text>
+            <View style={styles.popupButtons}>
+              <TouchableOpacity
+                style={[styles.popupButton, { backgroundColor: "#28a745" }]}
+                onPress={confirmRemoveFavorite}
+              >
+                <Text style={styles.popupButtonText}>Ja</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.popupButton, { backgroundColor: "#d3104c" }]}
+                onPress={() => {
+                  setShowConfirm(false);
+                  setSelectedItemId(null);
+                }}
+              >
+                <Text style={styles.popupButtonText}>Nee</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       )}
 
-    <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
+      <Text style={styles.title}>Mijn Favoriete Bronnen</Text>
 
-    <View style={styles.searchRow}>
+      <View style={styles.searchRow}>
         <TextInput
           style={[styles.searchBar, { flex: 1 }]}
           placeholder="Zoek op titel, beschrijving of tags..."
@@ -198,44 +295,56 @@ export default function FavoritesScreen() {
         />
 
         <TouchableOpacity
-            style={styles.dropdownButton}
-              onPress={() => setModalVisible(true)}
+          style={styles.dropdownButton}
+          onPress={() => setModalVisible(true)}
         >
-            <Ionicons name="filter" size={20} color="#333" />
+          <Ionicons name="filter" size={20} color="#333" />
         </TouchableOpacity>
-
-    </View>
-
-    {selectedTags.length > 0 && (
-      <View style={styles.selectedTagsContainer}>
-        {selectedTags.map(tag => (
-          <TouchableOpacity
-            key={tag}
-            onPress={() => setSelectedTags(selectedTags.filter(t => t !== tag))}
-            style={styles.selectedTag}
-          >
-            <Text style={styles.selectedTagText}>{tag} ✕</Text>
-          </TouchableOpacity>
-        ))}
       </View>
-    )}
+
+      {selectedTags.length > 0 && (
+        <View style={styles.selectedTagsContainer}>
+          {selectedTags.map((tag) => (
+            <TouchableOpacity
+              key={tag}
+              onPress={() =>
+                setSelectedTags(selectedTags.filter((t) => t !== tag))
+              }
+              style={styles.selectedTag}
+            >
+              <Text style={styles.selectedTagText}>{tag} ✕</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
 
       <FilterModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-        onApply={(tags) => {setSelectedTags(tags); setModalVisible(false);
+        onApply={(tags) => {
+          setSelectedTags(tags);
+          setModalVisible(false);
         }}
       />
 
-      <ScrollView style={{ marginTop: 10 }}>
-        {favorites.filter(item =>
-        (item.title + item.description + item.tags.join(" "))
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase())
-        ).filter(item => selectedTags.length === 0 || selectedTags.every(tag => item.tags.includes(tag)))
-
-
-          .map(item => (
+      <ScrollView
+        style={{ marginTop: 10 }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
+        {favorites
+          .filter((item) =>
+            (item.title + item.description + item.tags.join(" "))
+              .toLowerCase()
+              .includes(searchQuery.toLowerCase())
+          )
+          .filter(
+            (item) =>
+              selectedTags.length === 0 ||
+              selectedTags.every((tag) => item.tags.includes(tag))
+          )
+          .map((item) => (
             <TouchableOpacity
               key={item.id}
               style={styles.card}
@@ -259,7 +368,13 @@ export default function FavoritesScreen() {
               }
             >
               <TouchableOpacity
-                onPress={e => router.push({ pathname: "/ViewProfile", params: { id: item.user_id.toString() } })} >
+                onPress={() =>
+                  router.push({
+                    pathname: "/ViewProfile",
+                    params: { id: item.user_id.toString() },
+                  })
+                }
+              >
                 <Text style={styles.user}>{item.user_displaynaam}</Text>
               </TouchableOpacity>
 
@@ -267,7 +382,7 @@ export default function FavoritesScreen() {
               <Text style={styles.description}>{item.description}</Text>
 
               <View style={styles.tagsContainer}>
-                {item.tags.map(tag => (
+                {item.tags.map((tag) => (
                   <View key={tag} style={styles.tag}>
                     <Text style={styles.tagText}>{tag}</Text>
                   </View>
@@ -276,12 +391,34 @@ export default function FavoritesScreen() {
 
               <View style={styles.footer}>
                 <View style={styles.stats}>
-                  <TouchableOpacity onPress={() => toggleReaction(item.id, "like")} style={styles.iconButton}>
-                    <Ionicons name={item.userReaction === "like" ? "thumbs-up" : "thumbs-up-outline"} size={20} color="green" />
+                  <TouchableOpacity
+                    onPress={() => toggleReaction(item.id, "like")}
+                    style={styles.iconButton}
+                  >
+                    <Ionicons
+                      name={
+                        item.userReaction === "like"
+                          ? "thumbs-up"
+                          : "thumbs-up-outline"
+                      }
+                      size={20}
+                      color="green"
+                    />
                     <Text>{item.likes}</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity onPress={() => toggleReaction(item.id, "dislike")} style={styles.iconButton}>
-                    <Ionicons name={item.userReaction === "dislike" ? "thumbs-down" : "thumbs-down-outline"} size={20} color="red" />
+                  <TouchableOpacity
+                    onPress={() => toggleReaction(item.id, "dislike")}
+                    style={styles.iconButton}
+                  >
+                    <Ionicons
+                      name={
+                        item.userReaction === "dislike"
+                          ? "thumbs-down"
+                          : "thumbs-down-outline"
+                      }
+                      size={20}
+                      color="red"
+                    />
                     <Text>{item.dislikes}</Text>
                   </TouchableOpacity>
                 </View>
