@@ -9,33 +9,33 @@ The Racademic app is made by students for the students. With this app you can sh
 ## Installing the requirements to get started:
 1. Download python, pycharm, node.js, Docker desktop if you haven't already
 2. Start the Docker desktop up and login.
-5. clone this repository.
-6. Setup the virtual environment in Pycharm (see below for an instruction).
-7. In the .env file from the <b> root directory</b> choose a username, password and databasename to you liking, but remember them, because you will use it later! 
+3. clone this repository.
+4. Setup the virtual environment in Pycharm (see below for an instruction).
+5. In the .env file from the <b> root directory</b> choose a username, password and databasename to you liking, but remember them, because you will use it later! 
    >Should look like this: <br>
 POSTGRES_USER=testuser <br>
 POSTGRES_PASSWORD=testpassword <br>
 POSTGRES_DB=testdb
-8. In the .env file change the database url from the <b>backend folder </b>, add the user, password and database name from before. 
+6. In the .env file change the database url from the <b>backend folder </b>, add the user, password and database name from before. 
    >Should look like this: DATABASE_URL=postgresql+psycopg2://testuser:testpassword@db:5432/testdb
-9. Edit the docker-compose.yaml from the <b> root directory </b>:
+7. Edit the docker-compose.yaml from the <b> root directory </b>:
    In Test, you should add you username and database name.
    >Should look like this: \
     test: [ "CMD-SHELL", "pg_isready -U testuser -d testdb" ]
 8. Check your IPv4 address by typing "ipconfig" (for Windows) or "ipconfig getifaddr en0" (for MAC) in your terminal and write it down somewhere or copy it.
 9. Add this IPv4 address to the .env file from the <b>frontend folder. </b>
    >Should look like this: EXPO_PUBLIC_API_URL=http://192.123.4.56:8000/
-11. Download expo:
+10. Download expo:
     > "npm install -g expo-cli" to download expo.
-12. for webview download the webclient:
-    > npx expo install react-native-web react-dom @expo/metro-runtime
 11. Install all packages:
     > cd frontend ; npm install
-10. Start up docker by typing in the terminal: 
+12. for webview download the webclient:
+    > npx expo install react-native-web react-dom @expo/metro-runtime
+13. Start up docker by typing in the terminal: 
     > docker-compose up --build
-12. And then start up expo by typing in the terminal: 
+14. And then start up expo by typing in the terminal: 
     > npx expo start
-13. Finally scan the QR-code with your phone to enjoy the Racademic app!
+15. Finally scan the QR-code with your phone to enjoy the Racademic app!
 
 ## How to set up a virtual environment in Pycharm:
 1. In pycharm click on "File" and then "settings".
