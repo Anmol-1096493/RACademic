@@ -18,22 +18,38 @@ import {useNavigation} from '@react-navigation/native';
 import BasicButton from "@/components/Button";
 import {BASE_URL} from "@/src/constants";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {useUserId} from "@/src/hooks/useUserId";
 
 export default function AddSourceScreen() {
     const navigation = useNavigation();
-    const [userId, setUserId] = useState(null)
-    const [title, setTitle] = useState('');
-    const [description, setDescription] = useState('');
+    const userId = useUserId();
     const isWeb = Platform.OS === 'web';
 
-    //Afbeelding kiezen
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
     const [image, setImage] = useState<string | null>(null);
-    const deleteImage = isWeb ? () => {
-        }
-        : () => {
-            setImage(null);
-        };
+    const [tags, setTags] = useState<{ id: number; name: string }[]>([]);
+    const [selectId, setSelectId] = useState<number[]>([]);
+    const [url, setUrl] = useState('');
+    const [showUrl, setShowUrl] = useState(false);
+    const [type, setType] = useState('');
+    const [showIsbn, setShowIsbn] = useState(false);
+    const [isbn, setIsbn] = useState('');
 
+    // Tags laden
+    useEffect(() => {
+        (async () => {
+            const response = await fetch(`${BASE_URL}/tags`);
+            if (!response.ok) {
+                Alert.alert("Fout bij laden tags", `HTTP ${response.status}`);
+                return;
+            }
+            const data = await response.json();
+            setTags(data);
+        })();
+    }, []);
+
+    // Afbeelding kiezen op android
     const pickImage = isWeb ? () => {
         }
         : async () => {
@@ -48,11 +64,10 @@ export default function AddSourceScreen() {
                 setImage(result.assets[0].uri)
             }
         };
+    // Afbeelding verwijderen
+    const deleteImage = () => setImage(null);
 
-//Tags
-    const [tags, setTags] = useState<{ id: number; name: string }[]>([]);
-    const [selectId, setSelectId] = useState<number[]>([]);
-// Bijhouden van tag selectie
+    // Bijhouden van tag selectie
     const tagPress = (tagId: number) => {
         if (selectId.includes(tagId)) {
             setSelectId(prev => prev.filter(t => t !== tagId));
@@ -60,6 +75,7 @@ export default function AddSourceScreen() {
             setSelectId(prev => [...prev, tagId]);
         }
     };
+
 // Tags renderen
     const renderTag = (tag: { id: number; name: string }) => {
         const isSelected = selectId.includes(tag.id);
@@ -78,59 +94,7 @@ export default function AddSourceScreen() {
             </TouchableOpacity>
         );
     }
-    useEffect(() => {
-        (async () => {
-            try {
-                let token;
-                if (Platform.OS === 'web') {
-                    token = localStorage.getItem("accessToken");
-                } else {
-                    token = await AsyncStorage.getItem("accessToken");
-                }
-                if (!token) {
-                    Alert.alert('Geen token', 'Log opnieuw in.');
-                    return;
-                }
-                const response = await fetch(`${BASE_URL}/me`, {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                        'Content-Type': 'application/json'
-                    },
-                });
-                if (!response.ok) {
-                    Alert.alert('Ongeldige gebruiker', 'Log (opnieuw) in.');
-                    return;
-                }
-                const data = await response.json();
-                setUserId(data.id);
-            } catch (error) {
-                Alert.alert('Fout', 'Kan gebruiker niet ophalen.');
-            }
-        })();
-    }, []);
-
-// Tags laden
-    useEffect(() => {
-        (async () => {
-            const response = await fetch(`${BASE_URL}/tags`);
-            if (!response.ok) {
-                Alert.alert("Fout bij laden tags", `HTTP ${response.status}`);
-                return;
-            }
-            const data = await response.json();
-            setTags(data);
-        })();
-    }, []);
-
-// URL en ISBN
-    const [url, setUrl] = useState('');
-    const [showUrl, setShowUrl] = useState(false);
-    const addUrl = () => {
-        setShowUrl(prev => !prev);
-    };
-    const [type, setType] = useState('');
-    const [showIsbn, setShowIsbn] = useState(false);
-    const [isbn, setIsbn] = useState('');
+    // Formulier resetten na submit
     const resetForm = () => {
         setTitle('');
         setDescription('');
@@ -172,7 +136,6 @@ export default function AddSourceScreen() {
             beschrijving: description,
             tags: selectId,
             afbeelding: image_uri,
-            userId: userId
         };
         if (showUrl) {
             payload.url = url
@@ -432,7 +395,7 @@ const styles = StyleSheet.create({
         position: "absolute",
         top: 8,
         right: 8,
-        backgroundColor: "rgba(255,255,255,0.7)", // licht doorzichtige achtergrond zodat je ‘m op donkere en lichte foto's ziet
+        backgroundColor: "rgba(255,255,255,0.7)",
         borderRadius: 16,
         padding: 4,
     },

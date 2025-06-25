@@ -1,39 +1,49 @@
 import {
-    View, Text, StyleSheet, Alert
+    View,
+    Text,
+    StyleSheet,
+    Image,
+    Modal,
+    TouchableOpacity,
+    Alert,
+    Platform
 } from "react-native";
 import BasicButton from "../components/Button";
 import React, {useState, useEffect} from "react";
-import {Image, Modal, TouchableOpacity} from "react-native";
 import {BASE_URL} from "@/src/constants";
 import {useNavigation, useLocalSearchParams} from 'expo-router';
 import axios from 'axios';
 import {Picker} from '@react-native-picker/picker';
-import { Platform } from "react-native";
 import {Feather} from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+const getToken = async (key:string) => {
+    if (Platform.OS === 'web') {
+        return localStorage.getItem(key);
+    }
+    return await AsyncStorage.getItem(key);
+};
 
-export default function userScreen() {
+const getRole = async () => {
+    if (Platform.OS === 'web') {
+        return localStorage.getItem("userRole");
+    }
+    return await AsyncStorage.getItem("userRole");
+};
+export default function UserScreen() {
     const navigation = useNavigation();
     const {id} = useLocalSearchParams();
     const [rol, setRol] = useState("user");
     const [userData, setUserData] = useState({name: 'Naam', email: 'email@hr.nl'})
     const [modal, setModal] = useState(false);
-    const [reason, setReason] = useState<string | " ">(" ");
+    const [reason, setReason] = useState(" ");
     const [isBlocked, setIsBlocked] = useState(false);
 
     useEffect(() => {
         (async () => {
             try {
-                let temp_rol;
-                if (Platform.OS === 'web') {
-                    temp_rol = localStorage.getItem("userRole")
-                    console.log("Web rol:", temp_rol);
-                } else {
-                    temp_rol= await AsyncStorage.getItem("userRole");
-                }
-                setRol(temp_rol || "user");
-
+                const role = await getRole();
+                setRol(role || "user");
                 const userResponse = await axios.get(`${BASE_URL}/user/${id}`);
                 setUserData({
                     name: userResponse.data.displaynaam,
@@ -50,13 +60,7 @@ export default function userScreen() {
     const blockUser = async () => {
         if (!reason || reason.trim() === "") return Alert.alert("Geen reden opgegeven", "Selecteer een reden");
         try {
-            let token;
-            if (Platform.OS === 'web') {
-                token = localStorage.getItem("accessToken");
-            } else {
-                token = await AsyncStorage.getItem("accessToken");
-            }
-            console.log("JWT", token);
+            const token = await getToken("accessToken");
             await axios.post(`${BASE_URL}/block-user`, {
                 email: userData.email,
                 reden: reason,
@@ -78,13 +82,7 @@ export default function userScreen() {
 
     const unblockUser = async () => {
         try {
-            let token;
-            if (Platform.OS === 'web') {
-                token = localStorage.getItem("accessToken");
-            } else {
-                token = await AsyncStorage.getItem("accessToken");
-            }
-
+            const token = await getToken("accessToken");
             await axios.post(`${BASE_URL}/unblock-user`, {
                 email: userData.email,
             }, {
@@ -102,11 +100,6 @@ export default function userScreen() {
         }
     }
 
-    console.log("Verzend naar backend:", {
-  email: userData.email,
-  reden: reason,
-});
-console.log("Opgehaalde id uit URL:", id);
     return (
         <View style={styles.container}>
             <TouchableOpacity
