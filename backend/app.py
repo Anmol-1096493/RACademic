@@ -37,6 +37,64 @@ def get_me():
         "rol": claims.get('role')
     }), 200
 
+@app.route('/login', methods=['POST'])
+def login_user():
+    data = request.get_json()
+    email = data.get('email')
+    wachtwoord = data.get('wachtwoord')
+    gebruiker = Gebruiker.query.filter_by(email=email).first()
+    blocked = BlockedEmail.query.filter_by(email=email).first()
+    if blocked:
+        return jsonify({"message": "Geblokkeerd e-mailadres"}), 409
+    if not gebruiker:
+        return jsonify({"message": "Gebruiker niet gevonden."}), 404
+    if not check_password(gebruiker.wachtwoord_hash, wachtwoord):
+        return jsonify({"message": "Wachtwoord is onjuist."}), 404
+
+    additional_claims= {"role": "admin" if gebruiker.is_admin else "user"}
+    access_token = create_access_token(identity=str(gebruiker.id), additional_claims=additional_claims)
+
+    return jsonify({
+        "access_token": access_token,
+        "message": "Succesvol ingelogd",
+        "user": {
+            "id": gebruiker.id,
+            "email": gebruiker.email,
+            "displaynaam": gebruiker.displaynaam,
+            "rol": additional_claims['role']
+        }
+    }), 200
+
+@app.route('/register', methods=['POST'])
+def create_user():
+    data = request.get_json()
+    wachtwoord = data.get('wachtwoord')
+    displaynaam = data.get('displaynaam')
+    email = data.get('email')
+    is_admin = data.get('is_admin', False)
+    blocked = BlockedEmail.query.filter_by(email=email).first()
+
+    if blocked:
+        return jsonify({"message": "Geblokkeerd e-mailadres"}), 409
+    if not wachtwoord:
+        return jsonify({"message": "Wachtwoord ontbreekt"}), 400
+    if Gebruiker.query.filter_by(displaynaam=displaynaam).first():
+        return jsonify({"message": "Deze profielnaam is al in gebruik"}), 409
+    if Gebruiker.query.filter_by(email=email).first():
+        return jsonify({"message": "Deze e-mail is al in gebruik"}), 409
+
+    new_user = Gebruiker(
+        email=data.get('email'),
+        wachtwoord_hash=hash_password(wachtwoord),
+        displaynaam=data.get('displaynaam'),
+        is_admin = is_admin
+    )
+    db.session.add(new_user)
+    db.session.commit()
+    return jsonify({
+        "message": "Gebruiker toegevoegd"
+    }), 201
+
 @app.route('/sources', methods=['GET'])
 @jwt_required()
 def get_sources():
@@ -97,63 +155,6 @@ def add_source():
     db.session.commit()
     return jsonify({"message": "Bron succesvol toegevoegd"}), 201
 
-@app.route('/register', methods=['POST'])
-def create_user():
-    data = request.get_json()
-    wachtwoord = data.get('wachtwoord')
-    displaynaam = data.get('displaynaam')
-    email = data.get('email')
-    is_admin = data.get('is_admin', False)
-    blocked = BlockedEmail.query.filter_by(email=email).first()
-
-    if blocked:
-        return jsonify({"message": "Geblokkeerd e-mailadres"}), 409
-    if not wachtwoord:
-        return jsonify({"message": "Wachtwoord ontbreekt"}), 400
-    if Gebruiker.query.filter_by(displaynaam=displaynaam).first():
-        return jsonify({"message": "Deze profielnaam is al in gebruik"}), 409
-    if Gebruiker.query.filter_by(email=email).first():
-        return jsonify({"message": "Deze e-mail is al in gebruik"}), 409
-
-    new_user = Gebruiker(
-        email=data.get('email'),
-        wachtwoord_hash=hash_password(wachtwoord),
-        displaynaam=data.get('displaynaam'),
-        is_admin = is_admin
-    )
-    db.session.add(new_user)
-    db.session.commit()
-    return jsonify({
-        "message": "Gebruiker toegevoegd"
-    }), 201
-
-@app.route('/login', methods=['POST'])
-def login_user():
-    data = request.get_json()
-    email = data.get('email')
-    wachtwoord = data.get('wachtwoord')
-    gebruiker = Gebruiker.query.filter_by(email=email).first()
-    blocked = BlockedEmail.query.filter_by(email=email).first()
-    if blocked:
-        return jsonify({"message": "Geblokkeerd e-mailadres"}), 409
-    if not gebruiker:
-        return jsonify({"message": "Gebruiker niet gevonden."}), 404
-    if not check_password(gebruiker.wachtwoord_hash, wachtwoord):
-        return jsonify({"message": "Wachtwoord is onjuist."}), 404
-
-    additional_claims= {"role": "admin" if gebruiker.is_admin else "user"}
-    access_token = create_access_token(identity=str(gebruiker.id), additional_claims=additional_claims)
-
-    return jsonify({
-        "access_token": access_token,
-        "message": "Succesvol ingelogd",
-        "user": {
-            "id": gebruiker.id,
-            "email": gebruiker.email,
-            "displaynaam": gebruiker.displaynaam,
-            "rol": additional_claims['role']
-        }
-    }), 200
 
 @app.route('/profile', methods=['GET'])
 def get_user():
@@ -247,12 +248,6 @@ def update_account():
 
     db.session.commit()
     return jsonify({"message": "Accountgegevens succesvol bijgewerkt."}), 200
-
-@app.before_request
-def log_headers():
-    print("---- Headers ontvangen ----")
-    for key, value in request.headers.items():
-        print(f"{key}: {value}")
 
 @app.route('/block-user', methods=['POST'])
 @jwt_required()

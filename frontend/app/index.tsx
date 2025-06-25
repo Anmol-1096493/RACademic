@@ -1,8 +1,7 @@
-import {Link} from "expo-router";
 import {
     View, TextInput, ScrollView, KeyboardAvoidingView,
-    Text, StyleSheet, TouchableWithoutFeedback, TouchableOpacity,
-    Alert, Platform, Keyboard, Linking
+    Text, StyleSheet, TouchableOpacity,
+    Alert, Platform
 } from "react-native";
 import BasicButton from "../components/Button";
 import {Feather} from "@expo/vector-icons";
