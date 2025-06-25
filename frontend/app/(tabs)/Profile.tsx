@@ -120,7 +120,7 @@ export default function ProfileScreen() {
                     source={require("../../assets/images/admintools.png")}
                     style={{ width: 22, height: 22, marginRight: 15, resizeMode: "contain" }}
                   />
-                  <Text style={styles.rowText}>Admin tools</Text>
+                  <Text style={styles.rowText}>Admin toevoegen</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={20} color="gray" />
               </Pressable>
