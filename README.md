@@ -45,10 +45,12 @@ Beware! It is <b> case-sensitive! </b> :
 
 
 ><b>Sidenotes: </b>
-> The Racademic app is specifically made for Android. 
+<br> 
+> - The Racademic app is specifically made for Android. 
 The app may <b> not </b> fully function properly on IOS or Expo web, if you do then you might encounter bugs.
 > You can add pictures on Android, but since we didn't get to add it to the sources, it is just there.. :D It does save to the database.
-
+<br>
+> - Alerts will not pop-up on web, but it does on android.
 
 ## Sources
 Abdullah, E. (2022, October 3). How to Interact with Databases using SQLAlchemy with PostgreSQL - CoderPad. https://coderpad.io/blog/development/sqlalchemy-with-postgresql/ \
