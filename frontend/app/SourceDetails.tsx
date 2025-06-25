@@ -233,10 +233,6 @@ export default function SourceDetailScreen() {
 
           <View style={styles.statsRow}>
             <View style={styles.stat}>
-              <Feather name="eye" size={16} color="#444" />
-              <Text style={styles.statText}>125</Text>
-            </View>
-            <View style={styles.stat}>
               <Feather name="thumbs-up" size={16} color="#444" />
               <Text style={styles.statText}>{likeCount}</Text>
             </View>
