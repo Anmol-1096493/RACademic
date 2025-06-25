@@ -14,13 +14,11 @@ The Racademic app is made by students for the students. With this app you can sh
 5. Check your IPv4 address by typing "ipconfig" (for Windows) or "ipconfig getifaddr en0" (for MAC) in your terminal and write it down somewhere or copy it.
 6. Add this IPv4 address to the .env file from the <b>frontend folder. </b>
    >Should look like this: EXPO_PUBLIC_API_URL=http://192.123.4.56:8000/
-7. Install all packages:
-    > cd frontend ; npm install
-8. Start up docker by typing in the terminal: 
+7. Start up docker by typing in the terminal: 
     > docker-compose up --build
-9. And then start up expo by typing in the terminal: 
-    > npx expo start
-10. Finally scan the QR-code with your phone to enjoy the Racademic app!
+8. Download npm and start up expo by typing in the terminal: 
+    > cd frontend ; npm install ; npx expo start
+9. Finally scan the QR-code with your phone to enjoy the Racademic app!
 
 ## How to set up a virtual environment in Pycharm:
 1. In pycharm click on "File" and then "settings".
