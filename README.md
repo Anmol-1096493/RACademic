@@ -15,7 +15,7 @@ The Racademic app is made by students for the students. With this app you can sh
 6. Add this IPv4 address to the .env file from the <b>frontend folder. </b>
    >Should look like this: EXPO_PUBLIC_API_URL=http://192.123.4.56:8000/
 7. Start up docker by typing in the terminal: 
-    > docker-compose up --build
+    > docker compose up --build
 8. Download npm and start up expo by typing in the terminal: 
     > cd frontend ; npm install ; npx expo start
 9. Finally scan the QR-code with your phone to enjoy the Racademic app!
@@ -49,6 +49,7 @@ The app may <b> not </b> fully function properly on IOS or Expo web, if you do t
 > You can add pictures on Android, but since we didn't get to add it to the sources, it is just there.. :D It does save to the database.
 <br>
 > - Alerts will not pop-up on web, but it does on android.
+> - Darkmode doesn't work flawlessly.
 
 ## Sources
 Abdullah, E. (2022, October 3). How to Interact with Databases using SQLAlchemy with PostgreSQL - CoderPad. https://coderpad.io/blog/development/sqlalchemy-with-postgresql/ \
