@@ -1,4 +1,4 @@
-# 🎓 RACademic — Werkplekopdracht Hogeschool Rotterdam
+# RACademic — Werkplekopdracht Hogeschool Rotterdam
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![Flask](https://img.shields.io/badge/Backend-Flask-red?logo=flask)
